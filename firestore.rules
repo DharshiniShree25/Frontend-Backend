@@ -1,0 +1,39 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /users/{userId}/backups/{backupId} {
+      allow read, write: if request.auth != null
+                         && request.auth.uid == userId
+                         && backupId == 'scadnav';
+    }
+
+    match /feedback/{feedbackId} {
+      allow create: if request.auth != null
+                    && request.resource.data.userId == request.auth.uid
+                    && request.resource.data.message is string
+                    && request.resource.data.message.size() >= 4
+                    && request.resource.data.message.size() <= 2000
+                    && request.resource.data.contactEmail is string
+                    && request.resource.data.contactEmail.size() >= 5
+                    && request.resource.data.contactEmail.size() <= 254
+                    && request.resource.data.ownerReply == '';
+      allow read: if request.auth != null
+                  && (resource.data.userId == request.auth.uid
+                      || (request.auth.token.email == 'scadnav.feedback@gmail.com'
+                          && request.auth.token.email_verified == true));
+      allow update: if request.auth != null
+                    && request.auth.token.email == 'scadnav.feedback@gmail.com'
+                    && request.auth.token.email_verified == true
+                    && request.resource.data.ownerReply is string
+                    && request.resource.data.ownerReply.size() <= 2000
+                    && request.resource.data.status == 'replied'
+                    && request.resource.data.diff(resource.data).affectedKeys()
+                        .hasOnly(['ownerReply', 'repliedAtUtcTicks', 'status']);
+      allow delete: if false;
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

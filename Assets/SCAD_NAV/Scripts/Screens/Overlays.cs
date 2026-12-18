@@ -4,6 +4,7 @@ using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
 using SCADNav.Core;
+using SCADNav.Managers;
 
 namespace SCADNav.UI.Screens
 {
@@ -185,22 +186,28 @@ namespace SCADNav.UI.Screens
             return prt;
         }
 
-        /// <summary>Styled single-line TMP_InputField for modals.</summary>
+        /// <summary>Styled single-line TMP_InputField for modals (inactive during setup so TMP initializes text & keyboard cleanly on Android).</summary>
         public static TMP_InputField ModalInput(Transform parent, string hint, string initialValue = "", float height = 108f)
         {
             var field = UIFactory.RoundRect(parent, "InputField", ColorRole.InputField, 28f);
             field.raycastTarget = true;
             field.Layout(height);
-            var area = UIFactory.Rect(field.transform, "TextArea").Fill(26f, 12f, 26f, 12f);
+            field.gameObject.SetActive(false);
+
+            var area = UIFactory.Rect(field.transform, "TextArea").Fill(26f, 10f, 26f, 10f);
             area.gameObject.AddComponent<RectMask2D>();
-            var placeholder = UIFactory.Text(area, hint, TextSize.BodySmall, FontWeight.Regular, ColorRole.TextMuted);
+            var placeholder = UIFactory.Text(area, hint, TextSize.BodySmall, FontWeight.Regular, ColorRole.TextMuted,
+                TextAlignmentOptions.MidlineLeft, "Placeholder");
             placeholder.rectTransform.Fill();
             placeholder.SingleLine();
             placeholder.raycastTarget = false;
-            var text = UIFactory.Text(area, "", TextSize.BodySmall, FontWeight.Regular, ColorRole.TextPrimary);
+            var text = UIFactory.Text(area, "", TextSize.BodySmall, FontWeight.Regular, ColorRole.TextPrimary,
+                TextAlignmentOptions.MidlineLeft, "Text");
             text.rectTransform.Fill();
-            text.SingleLine();
+            text.enableWordWrapping = false;
+            text.overflowMode = TextOverflowModes.Overflow;
             text.raycastTarget = false;
+
             var input = field.gameObject.AddComponent<TMP_InputField>();
             input.targetGraphic = field;
             input.textViewport = area;
@@ -210,10 +217,16 @@ namespace SCADNav.UI.Screens
             input.pointSize = TextSize.BodySmall;
             input.lineType = TMP_InputField.LineType.SingleLine;
             input.contentType = TMP_InputField.ContentType.Standard;
-            input.shouldHideMobileInput = true;
+            input.customCaretColor = true;
+            input.caretColor = ThemeManager.Color(ColorRole.Primary);
+            input.caretWidth = 4;
+            input.selectionColor = ThemeManager.Color(ColorRole.Primary) * new Color(1, 1, 1, 0.35f);
+            input.onFocusSelectAll = false;
+            input.shouldHideMobileInput = false;
             input.interactable = true;
             input.characterLimit = 120;
-            if (!string.IsNullOrEmpty(initialValue)) input.text = initialValue;
+            field.gameObject.SetActive(true);
+            if (!string.IsNullOrEmpty(initialValue)) input.SetTextWithoutNotify(initialValue);
             return input;
         }
 

@@ -105,6 +105,14 @@ namespace SCADNav.Managers
 
         public bool IsCustomClassroom(string id) { return !string.IsNullOrEmpty(id) && _customIds.Contains(id); }
 
+        public CustomClassroomRecord GetCustomRecord(string id)
+        {
+            if (string.IsNullOrEmpty(id)) return null;
+            foreach (var rec in _userData.customClassrooms)
+                if (rec != null && rec.id == id) return rec;
+            return null;
+        }
+
         public bool HasSubjectOverride(string id)
         {
             if (string.IsNullOrEmpty(id)) return false;
@@ -176,14 +184,16 @@ namespace SCADNav.Managers
             if (Changed != null) Changed();
         }
 
-        public Destination AddCustomClassroom(string roomNumber, string subject, string category, string floorId, string anchorNodeId)
+        public Destination AddCustomClassroom(string roomNumber, string subject, string category, string floorId, string anchorNodeId,
+            string placeKind = "Classroom", string[] hashes = null, string mediaType = "", string localPhotoPath = "",
+            string cloudMediaUrl = "", int videoFrameCount = 0, string customId = null)
         {
             string cleanRoom = (roomNumber ?? "").Trim();
             string cleanSubject = (subject ?? "").Trim();
             if (string.IsNullOrEmpty(cleanRoom)) cleanRoom = "Room " + (_userData.customClassrooms.Count + 1);
             if (string.IsNullOrEmpty(cleanSubject)) cleanSubject = cleanRoom;
-            string cleanCat = category == "laboratory" ? "laboratory" : "classroom";
-            string id = "custom_" + DateTime.UtcNow.Ticks.ToString("x");
+            string cleanCat = category == "laboratory" ? "laboratory" : (category == "facility" ? "facility" : "classroom");
+            string id = string.IsNullOrEmpty(customId) ? ("custom_" + DateTime.UtcNow.Ticks.ToString("x")) : customId;
 
             var rec = new CustomClassroomRecord
             {
@@ -191,19 +201,49 @@ namespace SCADNav.Managers
                 roomNumber = cleanRoom,
                 subject = cleanSubject,
                 category = cleanCat,
+                placeKind = string.IsNullOrEmpty(placeKind) ? "Classroom" : placeKind,
                 floorId = string.IsNullOrEmpty(floorId) ? "G" : floorId,
                 anchorNodeId = anchorNodeId ?? "",
-                description = "Added room · Subject: " + cleanSubject
+                description = (placeKind == "Environment" ? "Captured environment: " : "Added room · Subject: ") + cleanSubject,
+                hashes = hashes ?? new string[0],
+                mediaType = mediaType ?? "",
+                localPhotoPath = localPhotoPath ?? "",
+                cloudMediaUrl = cloudMediaUrl ?? "",
+                videoFrameCount = videoFrameCount,
+                updatedAtUtcTicks = DateTime.UtcNow.Ticks,
+                createdBy = "student"
             };
 
+            return UpsertCustomRecord(rec);
+        }
+
+        public Destination UpsertCustomRecord(CustomClassroomRecord rec)
+        {
+            if (rec == null || string.IsNullOrEmpty(rec.id)) return null;
+            for (int i = _userData.customClassrooms.Count - 1; i >= 0; i--)
+                if (_userData.customClassrooms[i].id == rec.id)
+                    _userData.customClassrooms.RemoveAt(i);
             _userData.customClassrooms.Add(rec);
+
             var dest = BuildDestinationFromRecord(rec);
+            for (int i = _db.destinations.Count - 1; i >= 0; i--)
+                if (_db.destinations[i].id == dest.id)
+                    _db.destinations.RemoveAt(i);
             _db.destinations.Add(dest);
             _byId[dest.id] = dest;
             _customIds.Add(dest.id);
             JsonStore.Save(UserFile, _userData);
             if (Changed != null) Changed();
             return dest;
+        }
+
+        public void UpdateCloudMediaUrl(string id, string url)
+        {
+            var rec = GetCustomRecord(id);
+            if (rec == null || string.IsNullOrEmpty(url)) return;
+            rec.cloudMediaUrl = url;
+            rec.updatedAtUtcTicks = DateTime.UtcNow.Ticks;
+            JsonStore.Save(UserFile, _userData);
         }
 
         public void RemoveCustomClassroom(string destinationId)
@@ -226,19 +266,21 @@ namespace SCADNav.Managers
 
         static Destination BuildDestinationFromRecord(CustomClassroomRecord rec)
         {
+            string cat = rec.category == "laboratory" ? "laboratory" : (rec.category == "facility" ? "facility" : "classroom");
+            string icon = cat == "laboratory" ? "science" : (cat == "facility" ? "apartment" : "school");
             return new Destination
             {
                 id = rec.id,
                 name = rec.subject,
-                category = rec.category == "laboratory" ? "laboratory" : "classroom",
+                category = cat,
                 department = "SCAD Building",
                 roomNumber = rec.roomNumber,
                 floorId = rec.floorId,
                 description = string.IsNullOrEmpty(rec.description) ? ("Scheduled subject: " + rec.subject) : rec.description,
-                icon = rec.category == "laboratory" ? "science" : "school",
+                icon = icon,
                 nodeId = "custom_door_" + rec.id,
                 popular = false,
-                tags = new[] { rec.subject ?? "", rec.roomNumber ?? "", rec.floorId ?? "", rec.category ?? "", "custom" }
+                tags = new[] { rec.subject ?? "", rec.roomNumber ?? "", rec.floorId ?? "", cat, rec.placeKind ?? "", "custom" }
             };
         }
 

@@ -99,13 +99,37 @@ namespace SCADNav.UI.Screens
             AddGroup("Classrooms & subjects", g =>
             {
                 int customCount = AppManager.Destinations.CustomClassrooms.Count;
+                LinkRow(g, "photo_camera", "Capture classroom / environment",
+                    "Camera photo or video",
+                    () => AppManager.Screens.Push(ScreenId.CapturePlace));
+                Divider(g);
                 LinkRow(g, "add", "Add new classroom or lab",
-                    customCount > 0 ? customCount + " added" : "Any floor",
+                    customCount > 0 ? customCount + " added" : "Manual form",
                     () => ShowAddClassroomDialog(Render));
                 Divider(g);
                 LinkRow(g, "menu_book", "Edit classroom subjects",
                     "Editable by everyone",
                     () => ShowEditSubjectsDialog(Render));
+            });
+
+            AddGroup("Online & AWS Cloud", g =>
+            {
+                var places = AppManager.CloudPlaces;
+                string awsLabel = places != null && places.HasAwsEndpoint ? "Configured" : "Set API URL";
+                LinkRow(g, "settings", "AWS API endpoint (S3 + DynamoDB)", awsLabel, () => ShowAwsConfigDialog(Render));
+                Divider(g);
+                LinkRow(g, "refresh", "Sync online classrooms",
+                    places != null ? places.LastStatus : "Pull from cloud",
+                    () =>
+                    {
+                        if (places == null) return;
+                        Overlays.Toast("Syncing online places…", "refresh");
+                        places.FetchOnlinePlaces((ok, count, msg) =>
+                        {
+                            Overlays.Toast(msg, ok ? "check_circle" : "error_outline");
+                            Render();
+                        });
+                    });
             });
 
             AddGroup("Stranger Things experience", g =>
@@ -466,10 +490,50 @@ namespace SCADNav.UI.Screens
                 UIFactory.Button(body, "Remove custom classroom", ButtonStyle.Danger, () =>
                 {
                     AppManager.Destinations.RemoveCustomClassroom(room.id);
+                    if (AppManager.CloudPlaces != null) AppManager.CloudPlaces.DeleteOnlinePlace(room.id, null);
                     Overlays.CloseTop();
                     Overlays.Toast("Removed custom classroom", "delete");
                     if (onChanged != null) onChanged();
                 }, "delete", 112f);
+            }
+        }
+
+        static void ShowAwsConfigDialog(Action refresh)
+        {
+            var places = AppManager.CloudPlaces;
+            string current = places != null ? places.AwsEndpointUrl : "";
+            RectTransform body;
+            Overlays.ScrollModal("AWS Cloud Backend", out body, 0.62f);
+            UIFactory.Text(body, "Paste your AWS API Gateway base URL (from AWSBackend SAM deployment) to upload captured photos/videos to S3 & DynamoDB:",
+                TextSize.Caption, FontWeight.Regular, ColorRole.TextSecondary).Layout(86f);
+            UIFactory.Text(body, "AWS API Gateway URL", TextSize.Caption, FontWeight.SemiBold, ColorRole.TextSecondary).Layout(42f);
+            var urlInput = Overlays.ModalInput(body, "https://xxxx.execute-api.region.amazonaws.com", current);
+
+            UIFactory.Spacer(body, 6f);
+            UIFactory.Button(body, "Save AWS URL & Sync", ButtonStyle.Primary, () =>
+            {
+                if (places != null)
+                {
+                    places.SetAwsEndpointUrl(urlInput.text);
+                    places.FetchOnlinePlaces((ok, count, msg) =>
+                    {
+                        Overlays.Toast(msg, ok ? "check_circle" : "settings");
+                        if (refresh != null) refresh();
+                    });
+                }
+                Overlays.CloseTop();
+                if (refresh != null) refresh();
+            }, "check_circle", 118f);
+
+            if (!string.IsNullOrEmpty(current))
+            {
+                UIFactory.Button(body, "Clear AWS URL", ButtonStyle.Secondary, () =>
+                {
+                    if (places != null) places.SetAwsEndpointUrl("");
+                    Overlays.CloseTop();
+                    Overlays.Toast("Cleared AWS URL", "delete");
+                    if (refresh != null) refresh();
+                }, "delete", 108f);
             }
         }
     }

@@ -57,17 +57,39 @@ namespace SCADNav.UI.Screens
             else
                 foreach (var entry in timed) BuildTimedEntry(entry);
 
-            UIFactory.SectionHeader(_list, "Room & lab subject directory", "Edit in Settings",
-                () => AppManager.Screens.Push(ScreenId.Settings, null));
+            if (AppManager.Schedule.HiddenBuiltInCount > 0)
+            {
+                UIFactory.Button(_list, "Restore hidden default classes (" + AppManager.Schedule.HiddenBuiltInCount + ")", ButtonStyle.Ghost, () =>
+                {
+                    AppManager.Schedule.RestoreBuiltInEntries();
+                    Overlays.Toast("Restored default timetable classes", "refresh");
+                    Render();
+                }, "refresh", 100f);
+            }
+
+            UIFactory.SectionHeader(_list, "Room & lab subject directory", "Capture / Add",
+                () => AppManager.Screens.Push(ScreenId.CapturePlace, new CapturePlaceScreen.Args { floorId = _floorId }));
             var places = new List<Destination>();
             foreach (var d in AppManager.Destinations.All)
-                if (d.floorId == _floorId && (d.category == "classroom" || d.category == "laboratory")) places.Add(d);
+                if (d.floorId == _floorId && (d.category == "classroom" || d.category == "laboratory" || AppManager.Destinations.IsCustomClassroom(d.id)))
+                    places.Add(d);
             places.Sort((a, b) => string.Compare(a.roomNumber, b.roomNumber, StringComparison.OrdinalIgnoreCase));
             foreach (var d in places)
             {
                 string id = d.id;
-                string sub = d.roomNumber + "  ·  " + AppManager.Destinations.CategoryName(d.category);
+                bool isCustom = AppManager.Destinations.IsCustomClassroom(id);
+                string sub = d.roomNumber + "  ·  " + AppManager.Destinations.CategoryName(d.category) + (isCustom ? "  ·  Added" : "");
                 Widgets.DestinationRow(_list, d, () => AppManager.Screens.Push(ScreenId.Details, id), sub, null, "chevron_right");
+                if (isCustom)
+                {
+                    UIFactory.Button(_list, "Remove added place (" + d.roomNumber + ")", ButtonStyle.Ghost, () =>
+                    {
+                        AppManager.Destinations.RemoveCustomClassroom(id);
+                        if (AppManager.CloudPlaces != null) AppManager.CloudPlaces.DeleteOnlinePlace(id, null);
+                        Overlays.Toast("Removed " + d.roomNumber, "delete");
+                        Render();
+                    }, "delete", 92f);
+                }
             }
             UIFactory.Button(_list, "Open floor map", ButtonStyle.Secondary,
                 () => AppManager.Screens.Push(ScreenId.Map, null), "map");
@@ -112,23 +134,21 @@ namespace SCADNav.UI.Screens
                 UIFactory.Button(actions, "Navigate", ButtonStyle.Secondary,
                     () => AppManager.Screens.Push(ScreenId.Details, id), "navigation", 108f);
             }
-            if (entry.userAdded)
+            var captured = entry;
+            UIFactory.Button(actions, "Remove", ButtonStyle.Secondary, () =>
             {
-                var captured = entry;
-                UIFactory.Button(actions, "Remove", ButtonStyle.Secondary, () =>
-                {
-                    AppManager.Schedule.RemoveEntry(captured);
-                    Overlays.Toast("Removed from your schedule", "delete");
-                    Render();
-                }, "delete", 108f);
-            }
+                AppManager.Schedule.RemoveEntry(captured);
+                Overlays.Toast("Removed " + captured.subject + " from timetable", "delete");
+                Render();
+            }, "delete", 108f);
         }
 
         void ShowAddScheduleModal()
         {
             var rooms = new List<Destination>();
             foreach (var d in AppManager.Destinations.All)
-                if (d.category == "classroom" || d.category == "laboratory") rooms.Add(d);
+                if (d.category == "classroom" || d.category == "laboratory" || AppManager.Destinations.IsCustomClassroom(d.id))
+                    rooms.Add(d);
             rooms.Sort((a, b) =>
             {
                 int fcmp = string.Compare(a.floorId, b.floorId, StringComparison.OrdinalIgnoreCase);
@@ -140,7 +160,7 @@ namespace SCADNav.UI.Screens
             if (selectedRoom == null && rooms.Count > 0) selectedRoom = rooms[0];
 
             RectTransform body;
-            Overlays.ScrollModal("Add to my schedule", out body, 0.80f);
+            Overlays.ScrollModal("Add to my schedule", out body, 0.84f);
 
             UIFactory.Text(body, "Classroom or Lab", TextSize.Caption, FontWeight.SemiBold, ColorRole.TextSecondary).Layout(44f);
             var roomBtn = UIFactory.Button(body,
@@ -148,7 +168,7 @@ namespace SCADNav.UI.Screens
                 ButtonStyle.Secondary, null, "meeting_room", 112f);
             var roomBtnLabel = roomBtn.transform.Find("Row/Label").GetComponent<TextMeshProUGUI>();
 
-            UIFactory.Text(body, "Subject name", TextSize.Caption, FontWeight.SemiBold, ColorRole.TextSecondary).Layout(44f);
+            UIFactory.Text(body, "Subject name (tap to type)", TextSize.Caption, FontWeight.SemiBold, ColorRole.TextSecondary).Layout(44f);
             var subjectInput = Overlays.ModalInput(body, "e.g. App Development", selectedRoom != null ? selectedRoom.name : "");
 
             roomBtn.onClick.RemoveAllListeners();
@@ -159,20 +179,31 @@ namespace SCADNav.UI.Screens
                 {
                     selectedRoom = picked;
                     roomBtnLabel.text = picked.roomNumber + " · " + picked.name + " (" + AppManager.Map.FloorName(picked.floorId) + ")";
-                    if (string.IsNullOrEmpty(subjectInput.text) || subjectInput.text == "")
-                        subjectInput.text = picked.name;
-                    else
-                        subjectInput.text = picked.name;
+                    subjectInput.text = picked.name;
                 });
             });
 
-            UIFactory.Text(body, "Class time (Start & End)", TextSize.Caption, FontWeight.SemiBold, ColorRole.TextSecondary).Layout(44f);
+            UIFactory.Text(body, "Class time (type or tap a slot)", TextSize.Caption, FontWeight.SemiBold, ColorRole.TextSecondary).Layout(44f);
             var timeRow = UIFactory.Rect(body, "TimeRow");
             var th = timeRow.HStack(16f);
             th.childForceExpandWidth = true;
             timeRow.Layout(108f);
-            var startInput = Overlays.ModalInput(timeRow, "Start (e.g. 09:00)", "09:00", 108f);
-            var endInput = Overlays.ModalInput(timeRow, "End (e.g. 10:00)", "10:00", 108f);
+            var startInput = Overlays.ModalInput(timeRow, "Start (09:00)", "09:00", 108f);
+            var endInput = Overlays.ModalInput(timeRow, "End (10:00)", "10:00", 108f);
+
+            var presetRow = UIFactory.Rect(body, "TimePresets");
+            var ph = presetRow.HStack(10f);
+            ph.childForceExpandWidth = true;
+            presetRow.Layout(88f);
+            foreach (var slot in new[] { new[] { "08:00", "09:00" }, new[] { "10:45", "11:45" }, new[] { "13:30", "14:30" } })
+            {
+                string st = slot[0], en = slot[1];
+                UIFactory.Button(presetRow, st + "–" + en, ButtonStyle.Secondary, () =>
+                {
+                    startInput.text = st;
+                    endInput.text = en;
+                }, null, 84f);
+            }
 
             UIFactory.Spacer(body, 8f);
             UIFactory.Button(body, "Save class", ButtonStyle.Primary, () =>
@@ -292,6 +323,7 @@ namespace SCADNav.UI.Screens
             var field = UIFactory.RoundRect(form.transform, "FeedbackField", ColorRole.InputField, 32f);
             field.raycastTarget = true;
             field.Layout(300f);
+            field.gameObject.SetActive(false);
             var area = UIFactory.Rect(field.transform, "TextArea").Fill(28f, 24f, 28f, 24f);
             area.gameObject.AddComponent<RectMask2D>();
             var placeholder = UIFactory.Text(area, "Tell us what happened…", TextSize.BodySmall, FontWeight.Regular, ColorRole.TextMuted);
@@ -310,9 +342,10 @@ namespace SCADNav.UI.Screens
             _message.pointSize = TextSize.BodySmall;
             _message.lineType = TMP_InputField.LineType.MultiLineNewline;
             _message.contentType = TMP_InputField.ContentType.Standard;
-            _message.shouldHideMobileInput = true;
+            _message.shouldHideMobileInput = false;
             _message.interactable = true;
             _message.characterLimit = 2000;
+            field.gameObject.SetActive(true);
             UIFactory.Button(form.transform, "Send feedback by email", ButtonStyle.Primary, SendReport, "arrow_forward", 120f);
             UIFactory.Text(form.transform, "Your email app will open with the report addressed to " + FeedbackSupport.Email + ". You choose whether to send it.",
                 TextSize.Micro, FontWeight.Regular, ColorRole.TextMuted);
@@ -374,15 +407,17 @@ namespace SCADNav.UI.Screens
             var field = UIFactory.RoundRect(parent, name, ColorRole.InputField, 30f);
             field.raycastTarget = true;
             field.Layout(height);
+            field.gameObject.SetActive(false);
             var area = UIFactory.Rect(field.transform, "TextArea").Fill(28f, 12f, 28f, 12f);
             area.gameObject.AddComponent<RectMask2D>();
-            var placeholder = UIFactory.Text(area, hint, TextSize.BodySmall, FontWeight.Regular, ColorRole.TextMuted);
+            var placeholder = UIFactory.Text(area, hint, TextSize.BodySmall, FontWeight.Regular, ColorRole.TextMuted, TextAlignmentOptions.MidlineLeft);
             placeholder.rectTransform.Fill();
             placeholder.SingleLine();
             placeholder.raycastTarget = false;
-            var text = UIFactory.Text(area, "", TextSize.BodySmall, FontWeight.Regular, ColorRole.TextPrimary);
+            var text = UIFactory.Text(area, "", TextSize.BodySmall, FontWeight.Regular, ColorRole.TextPrimary, TextAlignmentOptions.MidlineLeft);
             text.rectTransform.Fill();
-            text.SingleLine();
+            text.enableWordWrapping = false;
+            text.overflowMode = TextOverflowModes.Overflow;
             text.raycastTarget = false;
             var input = field.gameObject.AddComponent<TMP_InputField>();
             input.targetGraphic = field;
@@ -393,9 +428,11 @@ namespace SCADNav.UI.Screens
             input.pointSize = TextSize.BodySmall;
             input.lineType = TMP_InputField.LineType.SingleLine;
             input.contentType = contentType;
-            input.shouldHideMobileInput = true;
+            input.shouldHideMobileInput = false;
+            input.onFocusSelectAll = false;
             input.interactable = true;
             input.characterLimit = 180;
+            field.gameObject.SetActive(true);
             return input;
         }
 

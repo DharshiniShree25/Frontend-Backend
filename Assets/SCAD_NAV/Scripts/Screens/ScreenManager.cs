@@ -82,6 +82,7 @@ namespace SCADNav.UI.Screens
                 case ScreenId.Feedback: return go.AddComponent<FeedbackScreen>();
                 case ScreenId.QRScanner: return go.AddComponent<QRScannerScreen>();
                 case ScreenId.StartPointRecognition: return go.AddComponent<StartPointRecognitionScreen>();
+                case ScreenId.CapturePlace: return go.AddComponent<CapturePlaceScreen>();
                 default: throw new ArgumentOutOfRangeException("id", id, null);
             }
         }

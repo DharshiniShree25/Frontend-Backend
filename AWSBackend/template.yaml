@@ -1,0 +1,81 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: >
+  SCAD NAV Serverless Backend — Amazon API Gateway + AWS Lambda + DynamoDB + Amazon S3
+  Stores user-captured classrooms, labs, and campus environments with photos/video-frame visual hashes.
+
+Globals:
+  Function:
+    Timeout: 15
+    MemorySize: 256
+    Runtime: python3.12
+
+Resources:
+  ScadNavPlacesTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      TableName: scadnav-places
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - AttributeName: id
+          AttributeType: S
+      KeySchema:
+        - AttributeName: id
+          KeyType: HASH
+
+  ScadNavEnvironmentMediaBucket:
+    Type: AWS::S3::Bucket
+    Properties:
+      CorsConfiguration:
+        CorsRules:
+          - AllowedHeaders: ['*']
+            AllowedMethods: [GET, PUT, POST]
+            AllowedOrigins: ['*']
+            MaxAge: 3600
+
+  ScadNavPlacesFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      Handler: handler.lambda_handler
+      CodeUri: .
+      Environment:
+        Variables:
+          PLACES_TABLE: !Ref ScadNavPlacesTable
+          MEDIA_BUCKET: !Ref ScadNavEnvironmentMediaBucket
+      Policies:
+        - DynamoDBCrudPolicy:
+            TableName: !Ref ScadNavPlacesTable
+        - S3CrudPolicy:
+            BucketName: !Ref ScadNavEnvironmentMediaBucket
+      Events:
+        GetPlaces:
+          Type: HttpApi
+          Properties:
+            Path: /places
+            Method: GET
+        CreatePlace:
+          Type: HttpApi
+          Properties:
+            Path: /places
+            Method: POST
+        DeletePlace:
+          Type: HttpApi
+          Properties:
+            Path: /places/{id}
+            Method: DELETE
+        MediaUploadUrl:
+          Type: HttpApi
+          Properties:
+            Path: /media-upload-url
+            Method: POST
+
+Outputs:
+  PlacesApiUrl:
+    Description: Paste this base URL into SCAD NAV -> Settings -> Online & AWS Cloud -> AWS API Endpoint
+    Value: !Sub "https://${ServerlessHttpApi}.execute-api.${AWS::Region}.amazonaws.com"
+  MediaBucketName:
+    Description: S3 Bucket storing captured classroom/environment photos
+    Value: !Ref ScadNavEnvironmentMediaBucket
+  DynamoTableName:
+    Description: DynamoDB table storing campus classrooms and visual hashes
+    Value: !Ref ScadNavPlacesTable

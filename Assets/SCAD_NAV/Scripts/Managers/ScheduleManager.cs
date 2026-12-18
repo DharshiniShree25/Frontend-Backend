@@ -25,6 +25,7 @@ namespace SCADNav.Managers
         public int DurationMonths { get { return _data.durationMonths > 0 ? _data.durationMonths : 3; } }
         public bool IsActive { get { return DateTime.UtcNow < StartDate.AddMonths(DurationMonths); } }
         public IList<ScheduleEntry> Entries { get { return _data.entries; } }
+        public int HiddenBuiltInCount { get { return _userData.hiddenBuiltInKeys != null ? _userData.hiddenBuiltInKeys.Count : 0; } }
         DateTime StartDate
         {
             get
@@ -126,6 +127,15 @@ namespace SCADNav.Managers
                 }
             }
             if (!modified) return;
+            JsonStore.Save(UserFile, _userData);
+            RebuildMergedEntries();
+            if (Changed != null) Changed();
+        }
+
+        public void RestoreBuiltInEntries()
+        {
+            if (_userData.hiddenBuiltInKeys.Count == 0) return;
+            _userData.hiddenBuiltInKeys.Clear();
             JsonStore.Save(UserFile, _userData);
             RebuildMergedEntries();
             if (Changed != null) Changed();

@@ -69,6 +69,7 @@ namespace SCADNav.UI.Screens
 
             BuildLocationStatus(c);
             BuildTimetableCard(c);
+            BuildCapturePlaceCard(c);
             if (AppManager.Destinations.IsFixture) Widgets.FixtureBanner(c, "Development sample data is active.");
             else if (AppManager.Map.IsApproximate) Widgets.FixtureBanner(c, "Measured corridor map · some interior positions are approximate.");
             BuildMapCard(c);
@@ -176,10 +177,25 @@ namespace SCADNav.UI.Screens
             var texts = UIFactory.Rect(card.rectTransform, "ScheduleText");
             texts.VStack(4f, null, TextAnchor.MiddleLeft);
             texts.Layout(-1, -1, 1);
-            UIFactory.Text(texts, "Mike’s weekly timetable", TextSize.Body, FontWeight.SemiBold).SingleLine();
-            UIFactory.Text(texts, "Monday–Friday · classes, rooms & labs", TextSize.Micro, FontWeight.Regular, ColorRole.TextSecondary);
+            UIFactory.Text(texts, "Timetable & My Schedule", TextSize.Body, FontWeight.SemiBold).SingleLine();
+            UIFactory.Text(texts, "Add or remove classes · rooms & labs", TextSize.Micro, FontWeight.Regular, ColorRole.TextSecondary);
             UIFactory.Icon(card.rectTransform, "chevron_right", 54f, ColorRole.TextSecondary);
             UIFactory.MakeClickable(card, () => AppManager.Screens.Push(ScreenId.Schedule, null), 0.98f);
+        }
+
+        void BuildCapturePlaceCard(RectTransform parent)
+        {
+            var card = UIFactory.Card(parent, "CapturePlaceCard", ColorRole.Surface);
+            card.rectTransform.HStack(26f, UIFactory.Pad(32f, 30f, 22f, 22f));
+            var icon = Widgets.IconTile(card.rectTransform, "photo_camera", 100f, ColorRole.Primary, ColorRole.OnPrimary);
+            icon.Layout(100f, 100f, 0);
+            var texts = UIFactory.Rect(card.rectTransform, "CaptureText");
+            texts.VStack(4f, null, TextAnchor.MiddleLeft);
+            texts.Layout(-1, -1, 1);
+            UIFactory.Text(texts, "Capture & Add Place Online", TextSize.Body, FontWeight.SemiBold).SingleLine();
+            UIFactory.Text(texts, "Snap photo/video of new room or environment · AWS sync", TextSize.Micro, FontWeight.Regular, ColorRole.TextSecondary);
+            UIFactory.Icon(card.rectTransform, "chevron_right", 54f, ColorRole.TextSecondary);
+            UIFactory.MakeClickable(card, () => AppManager.Screens.Push(ScreenId.CapturePlace, null), 0.98f);
         }
 
         void BuildCategoryCard(RectTransform row, CategoryInfo cat)

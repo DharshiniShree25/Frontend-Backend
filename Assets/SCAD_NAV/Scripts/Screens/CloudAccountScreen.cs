@@ -171,15 +171,17 @@ namespace SCADNav.UI.Screens
             var bg = UIFactory.RoundRect(parent, "Field_" + name, ColorRole.InputField, 32f);
             bg.raycastTarget = true;
             bg.Layout(112f);
+            bg.gameObject.SetActive(false);
             var area = UIFactory.Rect(bg.transform, "TextArea").Fill(28f, 12f, 28f, 12f);
             area.gameObject.AddComponent<RectMask2D>();
-            var placeholder = UIFactory.Text(area, hint, TextSize.BodySmall, FontWeight.Regular, ColorRole.TextMuted);
+            var placeholder = UIFactory.Text(area, hint, TextSize.BodySmall, FontWeight.Regular, ColorRole.TextMuted, TextAlignmentOptions.MidlineLeft);
             placeholder.rectTransform.Fill();
             placeholder.SingleLine();
             placeholder.raycastTarget = false;
-            var text = UIFactory.Text(area, "", TextSize.BodySmall, FontWeight.Regular, ColorRole.TextPrimary);
+            var text = UIFactory.Text(area, "", TextSize.BodySmall, FontWeight.Regular, ColorRole.TextPrimary, TextAlignmentOptions.MidlineLeft);
             text.rectTransform.Fill();
-            text.SingleLine();
+            text.enableWordWrapping = false;
+            text.overflowMode = TextOverflowModes.Overflow;
             text.raycastTarget = false;
             var input = bg.gameObject.AddComponent<TMP_InputField>();
             input.targetGraphic = bg;
@@ -191,8 +193,10 @@ namespace SCADNav.UI.Screens
             input.lineType = TMP_InputField.LineType.SingleLine;
             input.contentType = contentType;
             input.interactable = true;
-            input.shouldHideMobileInput = true;
+            input.shouldHideMobileInput = false;
+            input.onFocusSelectAll = false;
             input.characterLimit = contentType == TMP_InputField.ContentType.Password ? 128 : 200;
+            bg.gameObject.SetActive(true);
             return input;
         }
 

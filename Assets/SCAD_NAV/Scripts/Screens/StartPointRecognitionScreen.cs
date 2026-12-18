@@ -166,9 +166,49 @@ namespace SCADNav.UI.Screens
                 if (!byId.TryGetValue(id, out s)) byId[id] = s = new Score { id = id };
                 if (distance < s.distance) s.distance = distance;
             }
+
+            // Also score user-captured classrooms & environments synced locally or from AWS/Cloud
+            string floor = _args != null ? _args.floorId : "G";
+            if (AppManager.Destinations != null && AppManager.Map != null)
+            {
+                foreach (var rec in AppManager.Destinations.CustomClassrooms)
+                {
+                    if (rec == null || rec.floorId != floor || rec.hashes == null || rec.hashes.Length == 0) continue;
+                    string mappedStart = NearestStartPointForFloor(rec.floorId, rec.anchorNodeId);
+                    if (string.IsNullOrEmpty(mappedStart)) continue;
+                    foreach (var bin in rec.hashes)
+                    {
+                        if (string.IsNullOrEmpty(bin)) continue;
+                        ulong reference;
+                        try { reference = Convert.ToUInt64(bin, 2); } catch { continue; }
+                        int distance = BestOrientationDistance(hash, reference);
+                        Score s;
+                        if (!byId.TryGetValue(mappedStart, out s)) byId[mappedStart] = s = new Score { id = mappedStart };
+                        if (distance < s.distance) s.distance = distance;
+                    }
+                }
+            }
+
             var list = new List<Score>(byId.Values);
             list.Sort((a, b) => a.distance.CompareTo(b.distance));
             return list.ToArray();
+        }
+
+        static string NearestStartPointForFloor(string floorId, string anchorNodeId)
+        {
+            var anchor = !string.IsNullOrEmpty(anchorNodeId) && AppManager.Map.Graph != null
+                ? AppManager.Map.Graph.GetNode(anchorNodeId)
+                : null;
+            string bestId = null;
+            float bestDist = float.MaxValue;
+            foreach (var sp in AppManager.Map.StartPoints)
+            {
+                var n = AppManager.Map.Graph != null ? AppManager.Map.Graph.GetNode(sp.nodeId) : null;
+                if (n == null || n.floorId != floorId) continue;
+                float d = anchor != null ? Mathf.Pow(n.x - anchor.x, 2f) + Mathf.Pow(n.y - anchor.y, 2f) : 0f;
+                if (d < bestDist) { bestDist = d; bestId = sp.id; }
+            }
+            return bestId;
         }
 
         string MapToSelectedFloor(string templateId)

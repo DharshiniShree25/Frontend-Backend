@@ -9,7 +9,7 @@ namespace SCADNav.UI.Screens
     public enum ScreenId
     {
         Splash, Onboarding, Permission, Home, Search, Assistant, Details, Map, Camera, Arrival,
-        Favorites, History, Settings, Account, Help, About, Privacy, Schedule, Feedback, QRScanner, StartPointRecognition
+        Favorites, History, Settings, Account, Help, About, Privacy, Schedule, Feedback, QRScanner, StartPointRecognition, CapturePlace
     }
 
     /// <summary>

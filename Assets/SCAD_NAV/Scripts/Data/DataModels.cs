@@ -212,10 +212,18 @@ namespace SCADNav.Data
         public string id;
         public string roomNumber;
         public string subject;
-        public string category;
+        public string category;        // classroom | laboratory | facility
+        public string placeKind;       // Classroom | Lab | Environment
         public string floorId;
         public string anchorNodeId;
         public string description;
+        public string[] hashes = new string[0];
+        public string mediaType;       // photo | video
+        public string localPhotoPath;
+        public string cloudMediaUrl;
+        public int videoFrameCount;
+        public long updatedAtUtcTicks;
+        public string createdBy;
     }
 
     [Serializable]

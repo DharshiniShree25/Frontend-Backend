@@ -16,7 +16,7 @@ namespace SCADNav.Core
     [DefaultExecutionOrder(-1000)]
     public class AppManager : MonoBehaviour
     {
-        public const string Version = "1.0.38";
+        public const string Version = "1.0.39";
 
         public static AppManager Instance { get; private set; }
 
@@ -31,6 +31,7 @@ namespace SCADNav.Core
         public static PermissionManager Permissions { get; private set; }
         public static HapticsManager Haptics { get; private set; }
         public static CloudAccountService CloudAccount { get; private set; }
+        public static CloudPlaceService CloudPlaces { get; private set; }
         public static CameraManager Camera { get; private set; }
         public static ScreenManager Screens { get; private set; }
 
@@ -94,6 +95,7 @@ namespace SCADNav.Core
             GuideSpeech.Initialize();
 
             CloudAccount = CloudAccountService.Create(transform);
+            CloudPlaces = CloudPlaceService.Create(transform);
             Favorites.Changed += () => { if (CloudAccount != null) CloudAccount.ScheduleSync(); };
             History.Changed += () => { if (CloudAccount != null) CloudAccount.ScheduleSync(); };
             Search.Changed += () => { if (CloudAccount != null) CloudAccount.ScheduleSync(); };

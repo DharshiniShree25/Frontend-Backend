@@ -16,7 +16,7 @@ namespace SCADNav.Core
     [DefaultExecutionOrder(-1000)]
     public class AppManager : MonoBehaviour
     {
-        public const string Version = "1.0.35";
+        public const string Version = "1.0.36";
 
         public static AppManager Instance { get; private set; }
 

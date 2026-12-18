@@ -33,8 +33,8 @@ namespace SCADNav.EditorTools
         public const string PackageId = "edu.simats.scadnav";
         public const string ProductName = "SCAD NAV";
         // 1.0.26 limits QR checkpoints to the SCAD and SCLAS entrances.
-        public const string Version = "1.0.35";
-        public const int VersionCode = 36;
+        public const string Version = "1.0.36";
+        public const int VersionCode = 37;
         public const string OutputFolder = "Builds/Android";
 
         static readonly string[] FontNames = { "Inter-Regular", "Inter-Medium", "Inter-SemiBold", "Inter-Bold" };
@@ -101,6 +101,96 @@ namespace SCADNav.EditorTools
             if (Application.isBatchMode) EditorApplication.Exit(path != null ? 0 : 1);
         }
 
+        public static void EnsureGuidePrefabs()
+        {
+            const string sourceDir = "Assets/SCAD_NAV/Art/Models/Guides";
+            const string outDir = "Assets/SCAD_NAV/Resources/Models/Guides";
+            const string matDir = outDir + "/Materials";
+            const string texDir = sourceDir + "/Textures";
+
+            Shader shader = AssetDatabase.LoadAssetAtPath<Shader>("Assets/SCAD_NAV/Resources/Shaders/ARGuideTextured.shader");
+            if (shader == null) shader = Shader.Find("SCADNav/ARGuideTextured");
+            if (shader == null)
+            {
+                Debug.LogError("[SCAD NAV] Missing shader Assets/SCAD_NAV/Resources/Shaders/ARGuideTextured.shader");
+                return;
+            }
+
+            Directory.CreateDirectory(outDir);
+            Directory.CreateDirectory(matDir);
+
+            foreach (var guide in new[] { "Eleven", "Hopper" })
+            {
+                string fbxPath = sourceDir + "/" + guide + ".fbx";
+                var fbx = AssetDatabase.LoadAssetAtPath<GameObject>(fbxPath);
+                if (fbx == null)
+                {
+                    Debug.LogWarning("[SCAD NAV] Guide FBX not found at " + fbxPath);
+                    continue;
+                }
+
+                var instance = (GameObject)PrefabUtility.InstantiatePrefab(fbx);
+                foreach (var cam in instance.GetComponentsInChildren<Camera>(true)) UnityEngine.Object.DestroyImmediate(cam.gameObject);
+                foreach (var light in instance.GetComponentsInChildren<Light>(true)) UnityEngine.Object.DestroyImmediate(light.gameObject);
+
+                var renderers = instance.GetComponentsInChildren<Renderer>(true);
+                for (int rIndex = 0; rIndex < renderers.Length; rIndex++)
+                {
+                    var renderer = renderers[rIndex];
+                    var srcMats = renderer.sharedMaterials;
+                    var dstMats = new Material[srcMats.Length];
+                    for (int mIndex = 0; mIndex < srcMats.Length; mIndex++)
+                    {
+                        var src = srcMats[mIndex];
+                        string rawName = src != null ? src.name : (guide + "_Mat" + mIndex);
+                        string safeName = string.Concat(rawName.Where(c => char.IsLetterOrDigit(c) || c == '_' || c == '-'));
+                        if (string.IsNullOrEmpty(safeName)) safeName = "Mat" + mIndex;
+                        string matPath = matDir + "/" + guide + "_" + safeName + ".mat";
+
+                        var mat = AssetDatabase.LoadAssetAtPath<Material>(matPath);
+                        if (mat == null)
+                        {
+                            mat = new Material(shader);
+                            AssetDatabase.CreateAsset(mat, matPath);
+                        }
+                        else
+                        {
+                            mat.shader = shader;
+                        }
+
+                        Texture tex = src != null && src.HasProperty("_MainTex") ? src.GetTexture("_MainTex") : null;
+                        bool isLashes = rawName.IndexOf("lash", StringComparison.OrdinalIgnoreCase) >= 0;
+                        if (tex == null && isLashes)
+                            tex = AssetDatabase.LoadAssetAtPath<Texture>(texDir + "/T_Lashes_A.png");
+                        if (tex == null && guide == "Hopper")
+                            tex = AssetDatabase.LoadAssetAtPath<Texture>(texDir + "/Hawkins Police Officer - Hopper_d.png");
+
+                        mat.SetTexture("_MainTex", tex);
+                        if (isLashes)
+                        {
+                            mat.SetColor("_Color", new Color(0.10f, 0.06f, 0.05f, 1f));
+                            mat.EnableKeyword("_ALPHATEST_ON");
+                            mat.SetFloat("_Cutoff", 0.35f);
+                        }
+                        else
+                        {
+                            mat.SetColor("_Color", Color.white);
+                            mat.DisableKeyword("_ALPHATEST_ON");
+                        }
+                        EditorUtility.SetDirty(mat);
+                        dstMats[mIndex] = mat;
+                    }
+                    renderer.sharedMaterials = dstMats;
+                }
+
+                string prefabPath = outDir + "/" + guide + ".prefab";
+                PrefabUtility.SaveAsPrefabAsset(instance, prefabPath);
+                UnityEngine.Object.DestroyImmediate(instance);
+                Debug.Log("[SCAD NAV] Built guide prefab: " + prefabPath);
+            }
+            AssetDatabase.SaveAssets();
+        }
+
         // ------------------------------------------------------------------ setup
 
         public static bool IsSetupComplete()
@@ -130,6 +220,7 @@ namespace SCADNav.EditorTools
                 return;
             }
             CreateFontAssets();
+            EnsureGuidePrefabs();
             if (!File.Exists(ScenePath)) CreateScene();
             RegisterScene();
             ApplyPlayerSettings();
@@ -335,6 +426,17 @@ namespace SCADNav.EditorTools
     {
         void OnPreprocessTexture()
         {
+            if (assetPath.StartsWith("Assets/SCAD_NAV/Art/Models/Guides/Textures/"))
+            {
+                var tex = (TextureImporter)assetImporter;
+                tex.textureType = assetPath.EndsWith("_N.png", StringComparison.OrdinalIgnoreCase)
+                    ? TextureImporterType.NormalMap
+                    : TextureImporterType.Default;
+                tex.mipmapEnabled = true;
+                tex.textureCompression = TextureImporterCompression.CompressedHQ;
+                tex.maxTextureSize = 1024;
+                return;
+            }
             if (!assetPath.StartsWith("Assets/SCAD_NAV/Resources/Art/")) return;
             var importer = (TextureImporter)assetImporter;
             importer.textureType = TextureImporterType.Sprite;
@@ -350,7 +452,8 @@ namespace SCADNav.EditorTools
 
         void OnPreprocessModel()
         {
-            if (!assetPath.StartsWith("Assets/SCAD_NAV/Resources/Models/Guides/")) return;
+            if (!assetPath.StartsWith("Assets/SCAD_NAV/Art/Models/Guides/") &&
+                !assetPath.StartsWith("Assets/SCAD_NAV/Resources/Models/Guides/")) return;
             var model = (ModelImporter)assetImporter;
             model.materialImportMode = ModelImporterMaterialImportMode.ImportStandard;
             model.materialLocation = ModelImporterMaterialLocation.InPrefab;

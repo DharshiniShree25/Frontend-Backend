@@ -40,23 +40,25 @@ namespace SCADNav.UI.Screens
         void Render()
         {
             UIFactory.Clear(_list);
-            UIFactory.Text(_list, "MIKE · WEEKLY TIMETABLE", TextSize.Micro, FontWeight.SemiBold, ColorRole.Primary).Layout(56f);
+            UIFactory.Text(_list, "TIMETABLE & MY SCHEDULE", TextSize.Micro, FontWeight.SemiBold, ColorRole.Primary).Layout(56f);
             UIFactory.Text(_list, "Same schedule Monday to Friday for " + AppManager.Schedule.DurationMonths + " months", TextSize.BodySmall, FontWeight.Regular, ColorRole.TextSecondary).Layout(52f);
             if (!AppManager.Schedule.IsActive)
                 UIFactory.Text(_list, "This timetable period has ended. Ask the department for an updated schedule.",
                     TextSize.Caption, FontWeight.Medium, ColorRole.Warning).Layout(76f);
+            UIFactory.Button(_list, "Add class to my schedule", ButtonStyle.Primary, ShowAddScheduleModal, "add");
             UIFactory.Text(_list, "Dustin’s floor board · choose a floor to see its subjects and room numbers", TextSize.Caption, FontWeight.Medium, ColorRole.TextPrimary).Layout(76f);
             BuildFloorPicker();
 
-            UIFactory.SectionHeader(_list, "Classes on " + AppManager.Map.FloorName(_floorId));
+            UIFactory.SectionHeader(_list, "Classes on " + AppManager.Map.FloorName(_floorId), "Add", ShowAddScheduleModal);
             var timed = AppManager.Schedule.ForFloor(_floorId);
             if (timed.Count == 0)
-                UIFactory.Text(_list, "No Mike timetable periods are assigned to this floor. The directory below still shows the subjects assigned to its rooms and labs.",
-                    TextSize.Caption, FontWeight.Regular, ColorRole.TextSecondary).Layout(88f);
+                UIFactory.Text(_list, "No timetable periods are assigned to this floor yet. Tap Add above to add your class, or browse the room & lab directory below.",
+                    TextSize.Caption, FontWeight.Regular, ColorRole.TextSecondary).Layout(96f);
             else
                 foreach (var entry in timed) BuildTimedEntry(entry);
 
-            UIFactory.SectionHeader(_list, "Room & lab subject directory");
+            UIFactory.SectionHeader(_list, "Room & lab subject directory", "Edit in Settings",
+                () => AppManager.Screens.Push(ScreenId.Settings, null));
             var places = new List<Destination>();
             foreach (var d in AppManager.Destinations.All)
                 if (d.floorId == _floorId && (d.category == "classroom" || d.category == "laboratory")) places.Add(d);
@@ -96,16 +98,140 @@ namespace SCADNav.UI.Screens
             var destination = AppManager.Destinations.Get(entry.destinationId);
             var card = UIFactory.Card(_list, "Schedule_" + entry.start);
             card.rectTransform.VStack(10f, UIFactory.Pad(28f, 28f, 24f, 24f));
-            UIFactory.Text(card.rectTransform, entry.start + "–" + entry.end, TextSize.Micro, FontWeight.SemiBold, ColorRole.Primary).SingleLine();
+            string timeLabel = entry.start + "–" + entry.end + (entry.userAdded ? "  ·  MY SCHEDULE" : "");
+            UIFactory.Text(card.rectTransform, timeLabel, TextSize.Micro, FontWeight.SemiBold, ColorRole.Primary).SingleLine();
             UIFactory.Text(card.rectTransform, entry.subject, TextSize.Body, FontWeight.SemiBold);
             UIFactory.Text(card.rectTransform, destination != null ? destination.roomNumber + " · " + AppManager.Map.FloorName(destination.floorId) : entry.kind,
                 TextSize.Caption, FontWeight.Regular, ColorRole.TextSecondary).SingleLine();
+            var actions = UIFactory.Rect(card.rectTransform, "Actions");
+            actions.HStack(16f);
+            actions.Layout(108f);
             if (destination != null)
             {
                 string id = destination.id;
-                UIFactory.Button(card.rectTransform, "Navigate to class", ButtonStyle.Secondary,
+                UIFactory.Button(actions, "Navigate", ButtonStyle.Secondary,
                     () => AppManager.Screens.Push(ScreenId.Details, id), "navigation", 108f);
             }
+            if (entry.userAdded)
+            {
+                var captured = entry;
+                UIFactory.Button(actions, "Remove", ButtonStyle.Secondary, () =>
+                {
+                    AppManager.Schedule.RemoveEntry(captured);
+                    Overlays.Toast("Removed from your schedule", "delete");
+                    Render();
+                }, "delete", 108f);
+            }
+        }
+
+        void ShowAddScheduleModal()
+        {
+            var rooms = new List<Destination>();
+            foreach (var d in AppManager.Destinations.All)
+                if (d.category == "classroom" || d.category == "laboratory") rooms.Add(d);
+            rooms.Sort((a, b) =>
+            {
+                int fcmp = string.Compare(a.floorId, b.floorId, StringComparison.OrdinalIgnoreCase);
+                return fcmp != 0 ? fcmp : string.Compare(a.roomNumber, b.roomNumber, StringComparison.OrdinalIgnoreCase);
+            });
+            Destination selectedRoom = null;
+            foreach (var d in rooms)
+                if (d.floorId == _floorId) { selectedRoom = d; break; }
+            if (selectedRoom == null && rooms.Count > 0) selectedRoom = rooms[0];
+
+            RectTransform body;
+            Overlays.ScrollModal("Add to my schedule", out body, 0.80f);
+
+            UIFactory.Text(body, "Classroom or Lab", TextSize.Caption, FontWeight.SemiBold, ColorRole.TextSecondary).Layout(44f);
+            var roomBtn = UIFactory.Button(body,
+                selectedRoom != null ? selectedRoom.roomNumber + " · " + selectedRoom.name + " (" + AppManager.Map.FloorName(selectedRoom.floorId) + ")" : "Pick a classroom",
+                ButtonStyle.Secondary, null, "meeting_room", 112f);
+            var roomBtnLabel = roomBtn.transform.Find("Row/Label").GetComponent<TextMeshProUGUI>();
+
+            UIFactory.Text(body, "Subject name", TextSize.Caption, FontWeight.SemiBold, ColorRole.TextSecondary).Layout(44f);
+            var subjectInput = Overlays.ModalInput(body, "e.g. App Development", selectedRoom != null ? selectedRoom.name : "");
+
+            roomBtn.onClick.RemoveAllListeners();
+            roomBtn.onClick.AddListener(() =>
+            {
+                AppManager.Haptics.Tap();
+                PickRoomForSchedule(rooms, picked =>
+                {
+                    selectedRoom = picked;
+                    roomBtnLabel.text = picked.roomNumber + " · " + picked.name + " (" + AppManager.Map.FloorName(picked.floorId) + ")";
+                    if (string.IsNullOrEmpty(subjectInput.text) || subjectInput.text == "")
+                        subjectInput.text = picked.name;
+                    else
+                        subjectInput.text = picked.name;
+                });
+            });
+
+            UIFactory.Text(body, "Class time (Start & End)", TextSize.Caption, FontWeight.SemiBold, ColorRole.TextSecondary).Layout(44f);
+            var timeRow = UIFactory.Rect(body, "TimeRow");
+            var th = timeRow.HStack(16f);
+            th.childForceExpandWidth = true;
+            timeRow.Layout(108f);
+            var startInput = Overlays.ModalInput(timeRow, "Start (e.g. 09:00)", "09:00", 108f);
+            var endInput = Overlays.ModalInput(timeRow, "End (e.g. 10:00)", "10:00", 108f);
+
+            UIFactory.Spacer(body, 8f);
+            UIFactory.Button(body, "Save class", ButtonStyle.Primary, () =>
+            {
+                if (selectedRoom == null)
+                {
+                    Overlays.Toast("Please pick a classroom or lab", "error_outline");
+                    return;
+                }
+                string subj = (subjectInput.text ?? "").Trim();
+                if (string.IsNullOrEmpty(subj)) subj = selectedRoom.name;
+                AppManager.Schedule.AddEntry(startInput.text, endInput.text, subj, selectedRoom.id, "class");
+                _floorId = selectedRoom.floorId;
+                Overlays.CloseTop();
+                AppManager.Haptics.Success();
+                Overlays.Toast("Added to your schedule", "check_circle");
+                Render();
+            }, "check_circle", 120f);
+        }
+
+        void PickRoomForSchedule(List<Destination> rooms, Action<Destination> onPick)
+        {
+            string filterFloor = _floorId;
+            RectTransform listBody;
+            Overlays.ScrollModal("Select classroom / lab", out listBody, 0.82f);
+
+            Action renderPicker = null;
+            renderPicker = () =>
+            {
+                UIFactory.Clear(listBody);
+                var floors = AppManager.Map.Floors;
+                for (int r = 0; r < floors.Count; r += 3)
+                {
+                    var row = UIFactory.Rect(listBody, "PickFloorRow_" + r);
+                    var h = row.HStack(12f);
+                    h.childForceExpandWidth = true;
+                    row.Layout(96f);
+                    for (int i = r; i < Mathf.Min(r + 3, floors.Count); i++)
+                    {
+                        var fl = floors[i];
+                        string fid = fl.id;
+                        UIFactory.Button(row, fl.shortName == "G" ? "Ground" : "F" + fl.shortName,
+                            fid == filterFloor ? ButtonStyle.Primary : ButtonStyle.Secondary,
+                            () => { filterFloor = fid; renderPicker(); }, null, 92f);
+                    }
+                }
+                UIFactory.Divider(listBody);
+                foreach (var d in rooms)
+                {
+                    if (d.floorId != filterFloor) continue;
+                    var picked = d;
+                    var btn = UIFactory.Button(listBody, picked.roomNumber + " · " + picked.name, ButtonStyle.Secondary, () =>
+                    {
+                        Overlays.CloseTop();
+                        if (onPick != null) onPick(picked);
+                    }, picked.category == "laboratory" ? "science" : "school", 112f);
+                }
+            };
+            renderPicker();
         }
     }
 

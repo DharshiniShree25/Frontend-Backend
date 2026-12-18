@@ -33,8 +33,8 @@ namespace SCADNav.EditorTools
         public const string PackageId = "edu.simats.scadnav";
         public const string ProductName = "SCAD NAV";
         // 1.0.26 limits QR checkpoints to the SCAD and SCLAS entrances.
-        public const string Version = "1.0.37";
-        public const int VersionCode = 38;
+        public const string Version = "1.0.38";
+        public const int VersionCode = 39;
         public const string OutputFolder = "Builds/Android";
 
         static readonly string[] FontNames = { "Inter-Regular", "Inter-Medium", "Inter-SemiBold", "Inter-Bold" };

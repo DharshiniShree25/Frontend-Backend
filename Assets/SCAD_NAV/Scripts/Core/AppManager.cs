@@ -16,7 +16,7 @@ namespace SCADNav.Core
     [DefaultExecutionOrder(-1000)]
     public class AppManager : MonoBehaviour
     {
-        public const string Version = "1.0.37";
+        public const string Version = "1.0.38";
 
         public static AppManager Instance { get; private set; }
 
@@ -85,6 +85,8 @@ namespace SCADNav.Core
 
             Destinations.Load();
             Map.Load();
+            Map.ApplyCustomClassrooms(Destinations.CustomClassrooms);
+            Destinations.Changed += () => { Map.ApplyCustomClassrooms(Destinations.CustomClassrooms); };
             Favorites.Load();
             History.Load();
             Search.Load();

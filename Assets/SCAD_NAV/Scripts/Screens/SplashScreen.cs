@@ -121,6 +121,8 @@ namespace SCADNav.UI.Screens
         {
             AppManager.Destinations.Load();
             AppManager.Map.Load();
+            AppManager.Map.ApplyCustomClassrooms(AppManager.Destinations.CustomClassrooms);
+            AppManager.Schedule.Load();
             _status.color = Muted;
             Begin();
         }

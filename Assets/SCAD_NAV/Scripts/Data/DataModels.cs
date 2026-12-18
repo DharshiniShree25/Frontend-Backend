@@ -182,11 +182,46 @@ namespace SCADNav.Data
     [Serializable]
     public class ScheduleEntry
     {
+        public string id;
         public string profile;
         public string start;
         public string end;
         public string subject;
         public string destinationId;
         public string kind;
+        public bool userAdded;
+    }
+
+    [Serializable]
+    public class CustomScheduleData
+    {
+        public List<ScheduleEntry> customEntries = new List<ScheduleEntry>();
+        public List<string> hiddenBuiltInKeys = new List<string>();
+    }
+
+    [Serializable]
+    public class ClassroomSubjectOverride
+    {
+        public string destinationId;
+        public string subject;
+    }
+
+    [Serializable]
+    public class CustomClassroomRecord
+    {
+        public string id;
+        public string roomNumber;
+        public string subject;
+        public string category;
+        public string floorId;
+        public string anchorNodeId;
+        public string description;
+    }
+
+    [Serializable]
+    public class CustomDestinationsData
+    {
+        public List<ClassroomSubjectOverride> subjectOverrides = new List<ClassroomSubjectOverride>();
+        public List<CustomClassroomRecord> customClassrooms = new List<CustomClassroomRecord>();
     }
 }

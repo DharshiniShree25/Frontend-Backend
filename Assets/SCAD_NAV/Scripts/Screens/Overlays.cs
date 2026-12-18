@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
+using SCADNav.Core;
 
 namespace SCADNav.UI.Screens
 {
@@ -154,6 +155,66 @@ namespace SCADNav.UI.Screens
             Vector2 target = Vector2.zero;
             prt.anchoredPosition = new Vector2(0, -200f);
             Tween.Run(0.24f, t => { if (prt != null) prt.anchoredPosition = Vector2.Lerp(new Vector2(0, -200f), target, Ease.OutCubic(t)); });
+        }
+
+        /// <summary>Scrollable centered modal form/list card with a close button.</summary>
+        public static RectTransform ScrollModal(string title, out RectTransform content, float maxHeightRatio = 0.80f)
+        {
+            var root = Scrim("ScrollModal");
+            var panel = UIFactory.RoundRect(root, "Panel", ColorRole.Surface, Metrics.CardRadius);
+            panel.raycastTarget = true;
+            var prt = panel.rectTransform;
+            prt.anchorMin = new Vector2(0.05f, 0.5f - maxHeightRatio * 0.5f);
+            prt.anchorMax = new Vector2(0.95f, 0.5f + maxHeightRatio * 0.5f);
+            prt.pivot = new Vector2(0.5f, 0.5f);
+            prt.offsetMin = Vector2.zero;
+            prt.offsetMax = Vector2.zero;
+            prt.VStack(18f, UIFactory.Pad(40f, 40f, 34f, 34f));
+
+            var header = UIFactory.Rect(prt, "Header");
+            header.HStack(16f, null, TextAnchor.MiddleCenter);
+            header.Layout(96f);
+            var titleTmp = UIFactory.Text(header, title, TextSize.Title, FontWeight.Bold);
+            titleTmp.Layout(-1, -1, 1);
+            titleTmp.SingleLine();
+            UIFactory.IconButton(header, "close", () => CloseTop(), ColorRole.Elevated, ColorRole.TextPrimary, 88f);
+            UIFactory.Divider(prt);
+
+            var scroll = UIFactory.ScrollList(prt, out content, 20f, UIFactory.Pad(0f, 0f, 6f, 16f));
+            scroll.Layout(-1, -1, 1);
+            return prt;
+        }
+
+        /// <summary>Styled single-line TMP_InputField for modals.</summary>
+        public static TMP_InputField ModalInput(Transform parent, string hint, string initialValue = "", float height = 108f)
+        {
+            var field = UIFactory.RoundRect(parent, "InputField", ColorRole.InputField, 28f);
+            field.raycastTarget = true;
+            field.Layout(height);
+            var area = UIFactory.Rect(field.transform, "TextArea").Fill(26f, 12f, 26f, 12f);
+            area.gameObject.AddComponent<RectMask2D>();
+            var placeholder = UIFactory.Text(area, hint, TextSize.BodySmall, FontWeight.Regular, ColorRole.TextMuted);
+            placeholder.rectTransform.Fill();
+            placeholder.SingleLine();
+            placeholder.raycastTarget = false;
+            var text = UIFactory.Text(area, "", TextSize.BodySmall, FontWeight.Regular, ColorRole.TextPrimary);
+            text.rectTransform.Fill();
+            text.SingleLine();
+            text.raycastTarget = false;
+            var input = field.gameObject.AddComponent<TMP_InputField>();
+            input.targetGraphic = field;
+            input.textViewport = area;
+            input.textComponent = text;
+            input.placeholder = placeholder;
+            input.fontAsset = Fonts.Get(FontWeight.Regular);
+            input.pointSize = TextSize.BodySmall;
+            input.lineType = TMP_InputField.LineType.SingleLine;
+            input.contentType = TMP_InputField.ContentType.Standard;
+            input.shouldHideMobileInput = true;
+            input.interactable = true;
+            input.characterLimit = 120;
+            if (!string.IsNullOrEmpty(initialValue)) input.text = initialValue;
+            return input;
         }
 
         /// <summary>Short message near the bottom of the screen.</summary>

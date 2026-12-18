@@ -24,7 +24,8 @@ namespace SCADNav.CameraPreview
         const float AutoPlaceDelaySeconds = 1.35f;
         const float FloatingChevronHeight = 0.56f;
 
-        GameObject _rig, _floorRoot, _avatar, _beacon;
+        GameObject _rig, _floorRoot, _avatar, _beacon, _upsideDownRoot;
+        Light _rigLight;
         Camera _camera, _previousMainCamera;
         XROrigin _origin;
         ARPlaneManager _planes;
@@ -37,10 +38,18 @@ namespace SCADNav.CameraPreview
         Material _arrowMaterial;
         Material _arrowPulseMaterial;
         Material _beaconMaterial;
+        Material _upsideDownArrowMaterial;
+        Material _upsideDownPulseMaterial;
+        Material _upsideDownBeaconMaterial;
+        Material _sporeMaterial;
+        Material _tendrilMaterial;
         readonly List<Material> _trackedMaterials = new List<Material>();
         readonly List<Transform> _arrowTransforms = new List<Transform>();
         readonly List<Renderer> _arrowRenderers = new List<Renderer>();
         readonly List<Vector3> _arrowBasePos = new List<Vector3>();
+        readonly List<Quaternion> _arrowBaseRot = new List<Quaternion>();
+        readonly List<Transform> _spores = new List<Transform>();
+        readonly List<Vector3> _sporeBasePos = new List<Vector3>();
         readonly List<Vector3> _walkPath = new List<Vector3>();
         readonly List<int> _walkPathNodeIndices = new List<int>();
         readonly List<float> _walkCumulativeDistances = new List<float>();
@@ -50,12 +59,12 @@ namespace SCADNav.CameraPreview
         float _startedAt;
         float _trackingStartedAt;
         Vector3 _lastTrackedCameraPosition;
-        float _offPathSeconds, _backwardSeconds;
+        float _offPathSeconds, _backwardSeconds, _recoverSeconds;
         bool _placed;
         bool _placedFromEstimate;
         bool _error;
         bool _fallbackOverlayMode;
-        bool _hasCameraSample, _deviationRaised;
+        bool _hasCameraSample, _deviationRaised, _upsideDown;
         bool _pathEndsAtFloorChange;
         bool _receivedCameraFrame;
         XRManagerSettings _xrManager;
@@ -84,9 +93,41 @@ namespace SCADNav.CameraPreview
         }
 
         public bool HasError { get { return _error; } }
+        public bool IsUpsideDownActive { get { return _upsideDown; } }
         public string Status { get; private set; } = "Starting ARCore…";
         public event Action RouteDeviationDetected;
+        public event Action RouteRecovered;
         public event Action<int> AutoStepIndexChanged;
+
+        public void SetUpsideDownMode(bool active)
+        {
+            if (_upsideDown == active && (active == (_upsideDownRoot != null && _upsideDownRoot.activeSelf)))
+                return;
+            _upsideDown = active;
+            if (!active)
+            {
+                _deviationRaised = false;
+                _offPathSeconds = 0f;
+                _backwardSeconds = 0f;
+                _recoverSeconds = 0f;
+            }
+
+            if (_rigLight != null)
+                _rigLight.color = active ? new Color(1f, 0.32f, 0.40f) : Color.white;
+
+            if (_beacon != null && _beacon.transform.childCount >= 2)
+            {
+                var pinRenderer = _beacon.transform.GetChild(0).GetComponent<Renderer>();
+                if (pinRenderer != null)
+                    pinRenderer.sharedMaterial = active && _upsideDownBeaconMaterial != null ? _upsideDownBeaconMaterial : _beaconMaterial;
+                var haloRenderer = _beacon.transform.GetChild(1).GetComponent<Renderer>();
+                if (haloRenderer != null)
+                    haloRenderer.sharedMaterial = active && _upsideDownPulseMaterial != null ? _upsideDownPulseMaterial : _arrowPulseMaterial;
+            }
+
+            EnsureUpsideDownWorldVisuals(active);
+            Status = active ? "UPSIDE DOWN · Wrong route detected" : (_guideName + " walking with you");
+        }
 
         public void Begin(string guideName)
         {
@@ -287,10 +328,14 @@ namespace SCADNav.CameraPreview
             _floorRoot = null;
             _avatar = null;
             _beacon = null;
+            _upsideDownRoot = null;
             _avatarSmoothInit = false;
             _arrowTransforms.Clear();
             _arrowRenderers.Clear();
             _arrowBasePos.Clear();
+            _arrowBaseRot.Clear();
+            _spores.Clear();
+            _sporeBasePos.Clear();
             _walkPath.Clear();
             _walkPathNodeIndices.Clear();
             _walkCumulativeDistances.Clear();
@@ -299,7 +344,7 @@ namespace SCADNav.CameraPreview
             _placedFromEstimate = false;
             _hasCameraSample = false;
             _deviationRaised = false;
-            _offPathSeconds = _backwardSeconds = 0f;
+            _offPathSeconds = _backwardSeconds = _recoverSeconds = 0f;
             _lastSuggestedStep = -1;
         }
 
@@ -309,9 +354,11 @@ namespace SCADNav.CameraPreview
             if (_rig != null) _rig.SetActive(false);
             if (_rig != null) Destroy(_rig);
             _rig = null;
+            _rigLight = null;
             _floorRoot = null;
             _avatar = null;
             _beacon = null;
+            _upsideDownRoot = null;
             _camera = null;
             _origin = null;
             _planes = null;
@@ -321,6 +368,9 @@ namespace SCADNav.CameraPreview
             _arrowTransforms.Clear();
             _arrowRenderers.Clear();
             _arrowBasePos.Clear();
+            _arrowBaseRot.Clear();
+            _spores.Clear();
+            _sporeBasePos.Clear();
             if (_overlayTexture != null)
             {
                 _overlayTexture.Release();
@@ -333,6 +383,14 @@ namespace SCADNav.CameraPreview
             _arrowMaterial = null;
             _arrowPulseMaterial = null;
             _beaconMaterial = null;
+            _upsideDownArrowMaterial = null;
+            _upsideDownPulseMaterial = null;
+            _upsideDownBeaconMaterial = null;
+            _sporeMaterial = null;
+            _tendrilMaterial = null;
+            _upsideDown = false;
+            _deviationRaised = false;
+            _offPathSeconds = _backwardSeconds = _recoverSeconds = 0f;
             if (_previousMainCamera != null) _previousMainCamera.enabled = true;
             _previousMainCamera = null;
             if (_xrManager != null && _startedXrSubsystems)
@@ -369,6 +427,7 @@ namespace SCADNav.CameraPreview
                 AnimateFloatingArrows();
                 AnimateBeacon();
                 AnimateAvatar();
+                AnimateUpsideDownWorld();
                 return;
             }
 
@@ -425,10 +484,11 @@ namespace SCADNav.CameraPreview
             if (_placedFromEstimate)
                 TrySnapEstimatedFloorToPlane();
 
-            Status = _guideName + " walking with you · AR active";
+            Status = _upsideDown ? "UPSIDE DOWN · Wrong route detected" : (_guideName + " walking with you · AR active");
             AnimateFloatingArrows();
             AnimateBeacon();
             AnimateAvatar();
+            AnimateUpsideDownWorld();
             UpdateAutoStep();
             DetectRouteDeviation();
         }
@@ -576,6 +636,7 @@ namespace SCADNav.CameraPreview
             CreateFloatingChevrons();
             CreateDestinationBeacon();
             CreateGuideAvatar();
+            if (_upsideDown) EnsureUpsideDownWorldVisuals(true);
             _placed = true;
             _placedFromEstimate = estimated;
             return true;
@@ -628,7 +689,7 @@ namespace SCADNav.CameraPreview
 
         void DetectRouteDeviation()
         {
-            if (_fallbackOverlayMode || _camera == null || _walkPath.Count < 2 || _deviationRaised) return;
+            if (_fallbackOverlayMode || _camera == null || _walkPath.Count < 2) return;
             Vector3 cameraPosition = _camera.transform.position;
             if (!_hasCameraSample)
             {
@@ -645,6 +706,7 @@ namespace SCADNav.CameraPreview
             {
                 _offPathSeconds = Mathf.Max(0f, _offPathSeconds - dt * 1.5f);
                 _backwardSeconds = Mathf.Max(0f, _backwardSeconds - dt * 1.5f);
+                _recoverSeconds = Mathf.Max(0f, _recoverSeconds - dt * 0.5f);
                 return;
             }
 
@@ -657,16 +719,30 @@ namespace SCADNav.CameraPreview
                 return;
             }
 
-            bool movingAwayFromRoute = nearestDistance > 2.8f;
+            bool movingAwayFromRoute = nearestDistance > 2.2f;
             bool movingBackwards = expectedDirection.sqrMagnitude > 0.5f &&
-                                   Vector3.Dot(movement.normalized, expectedDirection) < -0.55f;
+                                   Vector3.Dot(movement.normalized, expectedDirection) < -0.5f;
+
+            if (_deviationRaised)
+            {
+                bool backOnRoute = nearestDistance <= 1.5f && !movingBackwards;
+                _recoverSeconds = backOnRoute ? _recoverSeconds + dt : Mathf.Max(0f, _recoverSeconds - dt * 1.5f);
+                if (_recoverSeconds >= 1.2f)
+                {
+                    SetUpsideDownMode(false);
+                    if (RouteRecovered != null) RouteRecovered();
+                }
+                return;
+            }
+
             _offPathSeconds = movingAwayFromRoute ? _offPathSeconds + dt : Mathf.Max(0f, _offPathSeconds - dt * 2f);
             _backwardSeconds = movingBackwards ? _backwardSeconds + dt : Mathf.Max(0f, _backwardSeconds - dt * 2f);
 
-            if (_offPathSeconds >= 4.0f || _backwardSeconds >= 3.0f)
+            if (_offPathSeconds >= 2.5f || _backwardSeconds >= 2.0f)
             {
                 _deviationRaised = true;
-                Status = "Route may have changed · check your map";
+                _recoverSeconds = 0f;
+                SetUpsideDownMode(true);
                 if (RouteDeviationDetected != null) RouteDeviationDetected();
             }
         }
@@ -681,6 +757,7 @@ namespace SCADNav.CameraPreview
             _arrowTransforms.Clear();
             _arrowRenderers.Clear();
             _arrowBasePos.Clear();
+            _arrowBaseRot.Clear();
             if (_walkPath.Count < 2) return;
 
             Mesh chevronMesh = FloatingChevronMesh();
@@ -703,16 +780,18 @@ namespace SCADNav.CameraPreview
             Vector3 worldPos = groundPos + Vector3.up * FloatingChevronHeight;
             chevron.transform.position = worldPos;
             // Upright floating chevron slightly tilted forward along the path (like the sample video)
-            chevron.transform.rotation = Quaternion.LookRotation(direction, Vector3.up) * Quaternion.Euler(22f, 0f, 0f);
+            Quaternion baseRot = Quaternion.LookRotation(direction, Vector3.up) * Quaternion.Euler(22f, 0f, 0f);
+            chevron.transform.rotation = _upsideDown ? baseRot * Quaternion.Euler(0f, 0f, 180f) : baseRot;
 
             var filter = chevron.AddComponent<MeshFilter>();
             filter.sharedMesh = chevronMesh;
             var renderer = chevron.AddComponent<MeshRenderer>();
-            renderer.sharedMaterial = _arrowMaterial;
+            renderer.sharedMaterial = _upsideDown && _upsideDownArrowMaterial != null ? _upsideDownArrowMaterial : _arrowMaterial;
 
             _arrowTransforms.Add(chevron.transform);
             _arrowRenderers.Add(renderer);
             _arrowBasePos.Add(worldPos);
+            _arrowBaseRot.Add(baseRot);
         }
 
         void AnimateFloatingArrows()
@@ -720,22 +799,96 @@ namespace SCADNav.CameraPreview
             int count = _arrowTransforms.Count;
             if (count == 0 || _arrowMaterial == null || _arrowPulseMaterial == null) return;
             float t = Time.unscaledTime;
-            float waveHead = (t * 4.2f) % count;
+            Material baseMat = _upsideDown && _upsideDownArrowMaterial != null ? _upsideDownArrowMaterial : _arrowMaterial;
+            Material pulseMat = _upsideDown && _upsideDownPulseMaterial != null ? _upsideDownPulseMaterial : _arrowPulseMaterial;
+            float waveHead = _upsideDown
+                ? (count - ((t * 4.6f) % count))
+                : ((t * 4.2f) % count);
 
             for (int i = 0; i < count; i++)
             {
                 var tr = _arrowTransforms[i];
                 if (tr == null) continue;
-                float bob = Mathf.Sin(t * 2.6f - i * 0.45f) * 0.045f;
+                float bob = _upsideDown
+                    ? Mathf.Sin(t * 3.2f + i * 0.6f) * 0.065f
+                    : Mathf.Sin(t * 2.6f - i * 0.45f) * 0.045f;
                 tr.position = _arrowBasePos[i] + Vector3.up * bob;
+                if (i < _arrowBaseRot.Count)
+                {
+                    tr.rotation = _upsideDown
+                        ? _arrowBaseRot[i] * Quaternion.Euler(Mathf.Sin(t * 4.0f + i) * 7f, 0f, 180f + Mathf.Cos(t * 3.1f + i) * 5f)
+                        : _arrowBaseRot[i];
+                }
 
                 float diff = Mathf.Abs(i - waveHead);
                 if (diff > count * 0.5f) diff = count - diff;
                 bool lit = diff <= 1.6f;
                 var ren = _arrowRenderers[i];
-                if (ren != null) ren.sharedMaterial = lit ? _arrowPulseMaterial : _arrowMaterial;
+                if (ren != null) ren.sharedMaterial = lit ? pulseMat : baseMat;
                 float scale = lit ? 1.15f : 1.0f;
                 tr.localScale = Vector3.one * scale;
+            }
+        }
+
+        void EnsureUpsideDownWorldVisuals(bool active)
+        {
+            if (!active)
+            {
+                if (_upsideDownRoot != null) _upsideDownRoot.SetActive(false);
+                return;
+            }
+            if (_floorRoot == null) return;
+
+            if (_upsideDownRoot != null)
+            {
+                _upsideDownRoot.SetActive(true);
+                return;
+            }
+
+            _upsideDownRoot = new GameObject("Upside Down Dimension");
+            _upsideDownRoot.transform.SetParent(_floorRoot.transform, false);
+            _spores.Clear();
+            _sporeBasePos.Clear();
+
+            // Place crimson/ash floating spores and dark tendrils along the visible corridor & around start
+            int pathSamples = Mathf.Min(_walkPath.Count, 12);
+            for (int s = 0; s < 36; s++)
+            {
+                Vector3 center = pathSamples > 0 ? _walkPath[s % pathSamples] : _floorRoot.transform.position;
+                float angle = s * 2.39996f;
+                float radius = 0.55f + (s % 5) * 0.42f;
+                Vector3 worldPos = center + new Vector3(Mathf.Cos(angle) * radius, 0.25f + (s % 6) * 0.34f, Mathf.Sin(angle) * radius);
+                Transform spore = Part(_upsideDownRoot.transform, "UpsideDownSpore_" + s, PrimitiveType.Sphere,
+                    _upsideDownRoot.transform.InverseTransformPoint(worldPos), Vector3.one * (0.028f + (s % 3) * 0.014f), _sporeMaterial);
+                _spores.Add(spore);
+                _sporeBasePos.Add(spore.localPosition);
+            }
+
+            for (int t = 0; t < 8; t++)
+            {
+                Vector3 center = pathSamples > 0 ? _walkPath[(t * 2) % pathSamples] : _floorRoot.transform.position;
+                float side = (t % 2 == 0) ? 1.15f : -1.15f;
+                Vector3 worldPos = center + new Vector3(side, 0.05f, (t - 3) * 0.45f);
+                Part(_upsideDownRoot.transform, "UpsideDownTendril_" + t, PrimitiveType.Capsule,
+                    _upsideDownRoot.transform.InverseTransformPoint(worldPos),
+                    new Vector3(0.09f, 0.55f + (t % 3) * 0.18f, 0.09f), _tendrilMaterial,
+                    new Vector3(24f * (t % 2 == 0 ? 1f : -1f), t * 35f, 38f * (t % 2 == 0 ? -1f : 1f)));
+            }
+        }
+
+        void AnimateUpsideDownWorld()
+        {
+            if (!_upsideDown || _upsideDownRoot == null || !_upsideDownRoot.activeSelf) return;
+            float t = Time.unscaledTime;
+            for (int i = 0; i < _spores.Count; i++)
+            {
+                var tr = _spores[i];
+                if (tr == null) continue;
+                Vector3 b = _sporeBasePos[i];
+                float lift = Mathf.Repeat(t * 0.24f + i * 0.23f, 2.1f) - 0.35f;
+                float swayX = Mathf.Sin(t * 1.4f + i * 0.7f) * 0.18f;
+                float swayZ = Mathf.Cos(t * 1.1f + i * 0.9f) * 0.18f;
+                tr.localPosition = new Vector3(b.x + swayX, Mathf.Max(0.05f, b.y + lift), b.z + swayZ);
             }
         }
 
@@ -753,14 +906,14 @@ namespace SCADNav.CameraPreview
             pin.transform.localPosition = Vector3.zero;
             pin.transform.localRotation = Quaternion.Euler(45f, 45f, 0f);
             pin.transform.localScale = new Vector3(0.24f, 0.24f, 0.24f);
-            ApplyMaterial(pin, _beaconMaterial);
+            ApplyMaterial(pin, _upsideDown && _upsideDownBeaconMaterial != null ? _upsideDownBeaconMaterial : _beaconMaterial);
 
             var halo = GameObject.CreatePrimitive(PrimitiveType.Cylinder);
             halo.name = "BeaconFloorRing";
             halo.transform.SetParent(_beacon.transform, false);
             halo.transform.localPosition = new Vector3(0f, -0.92f, 0f);
             halo.transform.localScale = new Vector3(0.60f, 0.01f, 0.60f);
-            ApplyMaterial(halo, _arrowPulseMaterial);
+            ApplyMaterial(halo, _upsideDown && _upsideDownPulseMaterial != null ? _upsideDownPulseMaterial : _arrowPulseMaterial);
         }
 
         void AnimateBeacon()
@@ -989,17 +1142,22 @@ namespace SCADNav.CameraPreview
             _arrowMaterial = TrackMaterial(MakeMaterial(new Color(0.08f, 0.78f, 1f, 1f), true, 0.38f));
             _arrowPulseMaterial = TrackMaterial(MakeMaterial(new Color(0.45f, 0.94f, 1f, 1f), true, 0.65f));
             _beaconMaterial = TrackMaterial(MakeMaterial(new Color(0.12f, 0.85f, 1f, 1f), true, 0.55f));
+            _upsideDownArrowMaterial = TrackMaterial(MakeMaterial(new Color(0.95f, 0.12f, 0.22f, 1f), true, 0.65f));
+            _upsideDownPulseMaterial = TrackMaterial(MakeMaterial(new Color(1f, 0.34f, 0.40f, 1f), true, 0.95f));
+            _upsideDownBeaconMaterial = TrackMaterial(MakeMaterial(new Color(1f, 0.15f, 0.25f, 1f), true, 0.85f));
+            _sporeMaterial = TrackMaterial(MakeMaterial(new Color(0.88f, 0.34f, 0.40f, 1f), true, 0.55f));
+            _tendrilMaterial = TrackMaterial(MakeMaterial(new Color(0.28f, 0.04f, 0.08f, 1f), true, 0.25f));
         }
 
-        static void CreateRigLight(Transform parent)
+        void CreateRigLight(Transform parent)
         {
             var lightGo = new GameObject("AR Guide Light");
             lightGo.transform.SetParent(parent, false);
             lightGo.transform.rotation = Quaternion.Euler(48f, -25f, 0f);
-            var light = lightGo.AddComponent<Light>();
-            light.type = LightType.Directional;
-            light.intensity = 1.05f;
-            light.color = Color.white;
+            _rigLight = lightGo.AddComponent<Light>();
+            _rigLight.type = LightType.Directional;
+            _rigLight.intensity = 1.05f;
+            _rigLight.color = _upsideDown ? new Color(1f, 0.32f, 0.40f) : Color.white;
         }
 
         Material TrackMaterial(Material material)

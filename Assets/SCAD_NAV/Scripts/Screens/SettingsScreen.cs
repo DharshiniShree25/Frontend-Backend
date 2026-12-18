@@ -1,8 +1,10 @@
 using System;
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
 using SCADNav.Core;
+using SCADNav.Data;
 using SCADNav.Managers;
 
 namespace SCADNav.UI.Screens
@@ -94,9 +96,21 @@ namespace SCADNav.UI.Screens
                 LinkRow(g, "face", "Student character", s.StudentAvatar, () => PickAvatar(s, Render));
             });
 
+            AddGroup("Classrooms & subjects", g =>
+            {
+                int customCount = AppManager.Destinations.CustomClassrooms.Count;
+                LinkRow(g, "add", "Add new classroom or lab",
+                    customCount > 0 ? customCount + " added" : "Any floor",
+                    () => ShowAddClassroomDialog(Render));
+                Divider(g);
+                LinkRow(g, "menu_book", "Edit classroom subjects",
+                    "Editable by everyone",
+                    () => ShowEditSubjectsDialog(Render));
+            });
+
             AddGroup("Stranger Things experience", g =>
             {
-                ToggleRow(g, "flare", "Upside Down wrong-turn effect", "On by default. Use a spooky warning for the Wrong turn button and AR movement alerts.",
+                ToggleRow(g, "error_outline", "Upside Down wrong-turn effect", "On by default. Triggers Upside Down 3D world and Vecna visuals when taking a wrong route.",
                     s.SpookyEffects, on => { s.SpookyEffects = on; Render(); });
             });
 
@@ -236,6 +250,227 @@ namespace SCADNav.UI.Screens
                     onPick = () => { settings.StudentAvatar = choice; if (refresh != null) refresh(); } });
             }
             Overlays.Sheet("Choose your student character", items);
+        }
+
+        static void ShowAddClassroomDialog(Action refresh)
+        {
+            var floors = AppManager.Map.Floors;
+            string selectedFloor = floors.Count > 0 ? floors[0].id : "G";
+            string selectedCategory = "classroom";
+            string selectedAnchorId = "";
+
+            RectTransform body;
+            Overlays.ScrollModal("Add new classroom or lab", out body, 0.84f);
+
+            UIFactory.Text(body, "Room / Lab number", TextSize.Caption, FontWeight.SemiBold, ColorRole.TextSecondary).Layout(42f);
+            var roomInput = Overlays.ModalInput(body, "e.g. Room 209 or Lab 208");
+
+            UIFactory.Text(body, "Subject / Class name", TextSize.Caption, FontWeight.SemiBold, ColorRole.TextSecondary).Layout(42f);
+            var subjectInput = Overlays.ModalInput(body, "e.g. Robotics Studio");
+
+            UIFactory.Text(body, "Room type", TextSize.Caption, FontWeight.SemiBold, ColorRole.TextSecondary).Layout(42f);
+            var typeRow = UIFactory.Rect(body, "TypeRow");
+            var th = typeRow.HStack(14f);
+            th.childForceExpandWidth = true;
+            typeRow.Layout(100f);
+
+            UIFactory.Text(body, "Select floor", TextSize.Caption, FontWeight.SemiBold, ColorRole.TextSecondary).Layout(42f);
+            var floorHolder = UIFactory.Rect(body, "FloorButtons");
+            floorHolder.VStack(12f);
+
+            UIFactory.Text(body, "Corridor location on floor", TextSize.Caption, FontWeight.SemiBold, ColorRole.TextSecondary).Layout(42f);
+            var anchorBtn = UIFactory.Button(body, "Near 1st Staircase / SCAD side (Default)", ButtonStyle.Secondary, null, "place", 104f);
+            var anchorLabel = anchorBtn.transform.Find("Row/Label").GetComponent<TextMeshProUGUI>();
+
+            Action updateAnchorDefault = () =>
+            {
+                var stops = AppManager.Map.CorridorStopsForFloor(selectedFloor);
+                selectedAnchorId = stops.Count > 0 ? stops[0].id : "";
+                anchorLabel.text = stops.Count > 0 && !string.IsNullOrEmpty(stops[0].label)
+                    ? "Near " + stops[0].label
+                    : "SCAD side corridor (" + AppManager.Map.FloorName(selectedFloor) + ")";
+            };
+
+            Action renderSelectors = null;
+            renderSelectors = () =>
+            {
+                UIFactory.Clear(typeRow);
+                UIFactory.Button(typeRow, "Classroom", selectedCategory == "classroom" ? ButtonStyle.Primary : ButtonStyle.Secondary,
+                    () => { selectedCategory = "classroom"; renderSelectors(); }, "school", 96f);
+                UIFactory.Button(typeRow, "Laboratory", selectedCategory == "laboratory" ? ButtonStyle.Primary : ButtonStyle.Secondary,
+                    () => { selectedCategory = "laboratory"; renderSelectors(); }, "science", 96f);
+
+                UIFactory.Clear(floorHolder);
+                for (int r = 0; r < floors.Count; r += 3)
+                {
+                    var fRow = UIFactory.Rect(floorHolder, "FloorRow_" + r);
+                    var fh = fRow.HStack(12f);
+                    fh.childForceExpandWidth = true;
+                    fRow.Layout(96f);
+                    for (int i = r; i < Mathf.Min(r + 3, floors.Count); i++)
+                    {
+                        var fl = floors[i];
+                        string fid = fl.id;
+                        UIFactory.Button(fRow, fl.shortName == "G" ? "Ground" : "F" + fl.shortName,
+                            fid == selectedFloor ? ButtonStyle.Primary : ButtonStyle.Secondary,
+                            () => { selectedFloor = fid; updateAnchorDefault(); renderSelectors(); }, null, 92f);
+                    }
+                }
+            };
+
+            updateAnchorDefault();
+            renderSelectors();
+
+            anchorBtn.onClick.RemoveAllListeners();
+            anchorBtn.onClick.AddListener(() =>
+            {
+                AppManager.Haptics.Tap();
+                var stops = AppManager.Map.CorridorStopsForFloor(selectedFloor);
+                var choices = new List<Overlays.SheetItem>();
+                foreach (var st in stops)
+                {
+                    var captured = st;
+                    string title = string.IsNullOrEmpty(captured.label) ? captured.id : captured.label;
+                    choices.Add(new Overlays.SheetItem
+                    {
+                        icon = "place",
+                        title = title,
+                        subtitle = Mathf.RoundToInt(captured.y) + " m from SCLAS entrance",
+                        selected = captured.id == selectedAnchorId,
+                        onPick = () =>
+                        {
+                            selectedAnchorId = captured.id;
+                            anchorLabel.text = "Near " + title;
+                        }
+                    });
+                }
+                if (choices.Count > 12) choices.RemoveRange(12, choices.Count - 12);
+                Overlays.Sheet("Nearest corridor point", choices);
+            });
+
+            UIFactory.Spacer(body, 8f);
+            UIFactory.Button(body, "Save classroom", ButtonStyle.Primary, () =>
+            {
+                string rNum = (roomInput.text ?? "").Trim();
+                string subj = (subjectInput.text ?? "").Trim();
+                if (string.IsNullOrEmpty(rNum) && string.IsNullOrEmpty(subj))
+                {
+                    Overlays.Toast("Enter a room number and subject", "error_outline");
+                    return;
+                }
+                if (string.IsNullOrEmpty(rNum)) rNum = subj;
+                if (string.IsNullOrEmpty(subj)) subj = rNum;
+
+                var created = AppManager.Destinations.AddCustomClassroom(rNum, subj, selectedCategory, selectedFloor, selectedAnchorId);
+                Overlays.CloseTop();
+                AppManager.Haptics.Success();
+                Overlays.Toast(created.roomNumber + " added to map & search", "check_circle");
+                if (refresh != null) refresh();
+            }, "check_circle", 120f);
+        }
+
+        static void ShowEditSubjectsDialog(Action refresh)
+        {
+            var floors = AppManager.Map.Floors;
+            string floorId = floors.Count > 0 ? floors[0].id : "G";
+
+            RectTransform body;
+            Overlays.ScrollModal("Edit classroom subjects", out body, 0.84f);
+
+            Action renderList = null;
+            renderList = () =>
+            {
+                UIFactory.Clear(body);
+                UIFactory.Text(body, "Tap any room or lab below to edit its subject name. Visible to everyone on this device.",
+                    TextSize.Caption, FontWeight.Regular, ColorRole.TextSecondary).Layout(72f);
+
+                for (int r = 0; r < floors.Count; r += 3)
+                {
+                    var fRow = UIFactory.Rect(body, "SubjFloorRow_" + r);
+                    var fh = fRow.HStack(12f);
+                    fh.childForceExpandWidth = true;
+                    fRow.Layout(96f);
+                    for (int i = r; i < Mathf.Min(r + 3, floors.Count); i++)
+                    {
+                        var fl = floors[i];
+                        string fid = fl.id;
+                        UIFactory.Button(fRow, fl.shortName == "G" ? "Ground" : "F" + fl.shortName,
+                            fid == floorId ? ButtonStyle.Primary : ButtonStyle.Secondary,
+                            () => { floorId = fid; renderList(); }, null, 92f);
+                    }
+                }
+                UIFactory.Divider(body);
+
+                var rooms = new List<Destination>();
+                foreach (var d in AppManager.Destinations.All)
+                    if (d.floorId == floorId && (d.category == "classroom" || d.category == "laboratory"))
+                        rooms.Add(d);
+                rooms.Sort((a, b) => string.Compare(a.roomNumber, b.roomNumber, StringComparison.OrdinalIgnoreCase));
+
+                foreach (var room in rooms)
+                {
+                    var captured = room;
+                    bool isCustom = AppManager.Destinations.IsCustomClassroom(captured.id);
+                    bool edited = AppManager.Destinations.HasSubjectOverride(captured.id);
+                    string badge = isCustom ? " (Custom)" : (edited ? " (Edited)" : "");
+                    UIFactory.Button(body, captured.roomNumber + " · " + captured.name + badge, ButtonStyle.Secondary,
+                        () => ShowEditSingleSubjectDialog(captured, () => { renderList(); if (refresh != null) refresh(); }),
+                        captured.category == "laboratory" ? "science" : "school", 112f);
+                }
+            };
+            renderList();
+        }
+
+        static void ShowEditSingleSubjectDialog(Destination room, Action onChanged)
+        {
+            if (room == null) return;
+            bool isCustom = AppManager.Destinations.IsCustomClassroom(room.id);
+            bool hasOverride = AppManager.Destinations.HasSubjectOverride(room.id);
+
+            RectTransform body;
+            Overlays.ScrollModal(room.roomNumber + " subject", out body, 0.56f);
+            UIFactory.Text(body, AppManager.Map.FloorName(room.floorId) + " · " + AppManager.Destinations.CategoryName(room.category),
+                TextSize.Caption, FontWeight.Medium, ColorRole.TextSecondary).Layout(48f);
+
+            UIFactory.Text(body, "Subject name", TextSize.Caption, FontWeight.SemiBold, ColorRole.TextSecondary).Layout(42f);
+            var input = Overlays.ModalInput(body, "Enter subject name", room.name);
+
+            UIFactory.Spacer(body, 6f);
+            UIFactory.Button(body, "Save subject", ButtonStyle.Primary, () =>
+            {
+                string next = (input.text ?? "").Trim();
+                if (string.IsNullOrEmpty(next))
+                {
+                    Overlays.Toast("Subject name cannot be empty", "error_outline");
+                    return;
+                }
+                AppManager.Destinations.SetClassroomSubject(room.id, next);
+                Overlays.CloseTop();
+                AppManager.Haptics.Success();
+                Overlays.Toast(room.roomNumber + " updated to " + next, "check_circle");
+                if (onChanged != null) onChanged();
+            }, "check_circle", 116f);
+
+            if (!isCustom && hasOverride)
+            {
+                UIFactory.Button(body, "Reset to default (" + AppManager.Destinations.DefaultSubject(room.id) + ")", ButtonStyle.Secondary, () =>
+                {
+                    AppManager.Destinations.ResetClassroomSubject(room.id);
+                    Overlays.CloseTop();
+                    Overlays.Toast("Restored default subject", "refresh");
+                    if (onChanged != null) onChanged();
+                }, "refresh", 112f);
+            }
+            else if (isCustom)
+            {
+                UIFactory.Button(body, "Remove custom classroom", ButtonStyle.Danger, () =>
+                {
+                    AppManager.Destinations.RemoveCustomClassroom(room.id);
+                    Overlays.CloseTop();
+                    Overlays.Toast("Removed custom classroom", "delete");
+                    if (onChanged != null) onChanged();
+                }, "delete", 112f);
+            }
         }
     }
 }

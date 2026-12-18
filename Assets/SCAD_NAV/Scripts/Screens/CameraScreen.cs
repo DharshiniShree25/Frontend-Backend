@@ -79,6 +79,18 @@ namespace SCADNav.UI.Screens
         Image _stepIcon;
         CameraStatus _shownStatus = (CameraStatus)(-1);
 
+        // Upside Down wrong-route overlay state
+        RectTransform _upsideDownLayer;
+        Image _upsideDownWash;
+        Image _upsideDownLightning;
+        readonly List<RectTransform> _upsideDownMotes = new List<RectTransform>();
+        readonly List<Vector2> _upsideDownMoteSeeds = new List<Vector2>();
+        RectTransform _upsideDownBanner;
+        TextMeshProUGUI _upsideDownBannerTitle;
+        TextMeshProUGUI _upsideDownBannerSubtitle;
+        bool _upsideDownActive;
+        float _nextLightningAt;
+
         protected override void Build()
         {
             _cameraBackdrop = UIFactory.Image(Root, "Black", ColorRole.Background).Fixed(Color.black);
@@ -102,6 +114,8 @@ namespace SCADNav.UI.Screens
             _arOverlay.raycastTarget = false;
             _arOverlay.color = Color.white;
             _arOverlay.gameObject.SetActive(false);
+
+            BuildUpsideDownOverlay();
 
             // Top bar: close, status, torch
             var top = UIFactory.Rect(Content, "Top").TopBar(170f, 0, Metrics.Margin - 8f, Metrics.Margin - 8f);
@@ -146,6 +160,7 @@ namespace SCADNav.UI.Screens
             BuildDestinationPanel(bottom);
             BuildPathCue();
             BuildGuideCompanion("Eleven");
+            BuildUpsideDownBanner();
 
             // Loading overlay
             _loading = UIFactory.Rect(Content, "Loading").Fill();
@@ -176,6 +191,97 @@ namespace SCADNav.UI.Screens
             _errorPrimary = UIFactory.Button(_error, "Retry", ButtonStyle.Primary, () => { if (_errorAction != null) _errorAction(); }, null, 132f);
             _errorPrimaryLabel = _errorPrimary.transform.Find("Row/Label").GetComponent<TextMeshProUGUI>();
             UIFactory.Button(_error, "Close camera", ButtonStyle.Secondary, Close, null, 132f);
+        }
+
+        void BuildUpsideDownOverlay()
+        {
+            _upsideDownLayer = UIFactory.Rect(Root, "UpsideDownWorldLayer").Fill();
+            _upsideDownLayer.SetSiblingIndex(3);
+
+            _upsideDownWash = UIFactory.Image(_upsideDownLayer, "CrimsonWash", ColorRole.Background).Fixed(new Color(0.24f, 0.01f, 0.04f, 0.42f));
+            _upsideDownWash.rectTransform.Fill();
+            _upsideDownWash.raycastTarget = false;
+
+            // Dark crimson vignette edges framing the Upside Down atmosphere
+            Color edgeCol = new Color(0.04f, 0.005f, 0.015f, 0.72f);
+            AddVignetteEdge(_upsideDownLayer, "VignetteTop", new Vector2(0f, 0.84f), Vector2.one, edgeCol);
+            AddVignetteEdge(_upsideDownLayer, "VignetteBottom", Vector2.zero, new Vector2(1f, 0.16f), edgeCol);
+            AddVignetteEdge(_upsideDownLayer, "VignetteLeft", Vector2.zero, new Vector2(0.09f, 1f), edgeCol);
+            AddVignetteEdge(_upsideDownLayer, "VignetteRight", new Vector2(0.91f, 0f), Vector2.one, edgeCol);
+
+            _upsideDownLightning = UIFactory.Image(_upsideDownLayer, "VecnaLightning", ColorRole.White).Fixed(new Color(1f, 0.16f, 0.24f, 0f));
+            _upsideDownLightning.rectTransform.Fill();
+            _upsideDownLightning.raycastTarget = false;
+
+            _upsideDownMotes.Clear();
+            _upsideDownMoteSeeds.Clear();
+            for (int i = 0; i < 24; i++)
+            {
+                float size = 10f + (i % 4) * 5f;
+                var mote = UIFactory.Circle(_upsideDownLayer, "AshMote_" + i, ColorRole.White, size);
+                mote.Fixed(i % 3 == 0 ? new Color(1f, 0.30f, 0.36f, 0.75f) : new Color(0.84f, 0.78f, 0.82f, 0.55f));
+                mote.raycastTarget = false;
+                var rt = mote.rectTransform;
+                float xFrac = ((i * 37 + 11) % 94 + 3) / 100f;
+                float yFrac = ((i * 53 + 17) % 94 + 3) / 100f;
+                rt.anchorMin = rt.anchorMax = new Vector2(xFrac, yFrac);
+                rt.pivot = new Vector2(0.5f, 0.5f);
+                rt.sizeDelta = new Vector2(size, size);
+                _upsideDownMotes.Add(rt);
+                _upsideDownMoteSeeds.Add(new Vector2(xFrac, yFrac));
+            }
+            _upsideDownLayer.gameObject.SetActive(false);
+        }
+
+        static void AddVignetteEdge(Transform parent, string name, Vector2 min, Vector2 max, Color color)
+        {
+            var img = UIFactory.Image(parent, name, ColorRole.Background).Fixed(color);
+            img.raycastTarget = false;
+            var rt = img.rectTransform;
+            rt.anchorMin = min;
+            rt.anchorMax = max;
+            rt.offsetMin = Vector2.zero;
+            rt.offsetMax = Vector2.zero;
+        }
+
+        void BuildUpsideDownBanner()
+        {
+            var card = UIFactory.RoundRect(Content, "UpsideDownBanner", ColorRole.Background, Metrics.CardRadius)
+                .Fixed(new Color(0.14f, 0.015f, 0.04f, 0.94f));
+            _upsideDownBanner = card.rectTransform;
+            _upsideDownBanner.anchorMin = new Vector2(0f, 1f);
+            _upsideDownBanner.anchorMax = new Vector2(1f, 1f);
+            _upsideDownBanner.pivot = new Vector2(0.5f, 1f);
+            _upsideDownBanner.offsetMin = new Vector2(Metrics.Margin - 8f, 0f);
+            _upsideDownBanner.offsetMax = new Vector2(-(Metrics.Margin - 8f), 0f);
+            _upsideDownBanner.anchoredPosition = new Vector2(0f, -280f);
+            _upsideDownBanner.VStack(14f, UIFactory.Pad(30f, 30f, 24f, 24f), TextAnchor.UpperCenter);
+            var fit = card.gameObject.AddComponent<ContentSizeFitter>();
+            fit.verticalFit = ContentSizeFitter.FitMode.PreferredSize;
+
+            var badgeRow = UIFactory.Rect(_upsideDownBanner, "BadgeRow");
+            badgeRow.HStack(12f, null, TextAnchor.MiddleCenter);
+            badgeRow.Layout(48f);
+            var warnIcon = UIFactory.Icon(badgeRow, "error_outline", 40f, ColorRole.Danger).Fixed(Red);
+            warnIcon.Layout(40f, 40f, 0);
+            _upsideDownBannerTitle = UIFactory.Text(badgeRow, "WRONG ROUTE · THE UPSIDE DOWN", TextSize.Caption, FontWeight.Bold).Fixed(Red).SingleLine();
+
+            _upsideDownBannerSubtitle = UIFactory.Text(_upsideDownBanner,
+                "You stepped off the glowing path. Follow the inverted red chevrons back or check the floor map.",
+                TextSize.Caption, FontWeight.Medium, ColorRole.TextPrimary, TextAlignmentOptions.Center).Fixed(White);
+
+            var btnRow = UIFactory.Rect(_upsideDownBanner, "BannerButtons");
+            var bh = btnRow.HStack(14f);
+            bh.childForceExpandWidth = true;
+            btnRow.Layout(96f);
+            UIFactory.Button(btnRow, "Return to Route", ButtonStyle.Primary, () =>
+            {
+                SetUpsideDownActive(false, false);
+                RealignRoute();
+            }, "refresh", 92f);
+            UIFactory.Button(btnRow, "Floor Map", ButtonStyle.Secondary, OpenMap, "map", 92f);
+
+            _upsideDownBanner.gameObject.SetActive(false);
         }
 
         void BuildEntranceCard()
@@ -496,10 +602,12 @@ namespace SCADNav.UI.Screens
             AppManager.Camera.StopPreview();
             if (_arWorld != null)
             {
-                _arWorld.RouteDeviationDetected -= ReportWrongTurn;
+                _arWorld.RouteDeviationDetected -= OnArRouteDeviation;
+                _arWorld.RouteRecovered -= OnRouteRecovered;
                 _arWorld.AutoStepIndexChanged -= OnAutoStepIndex;
                 _arWorld.Stop();
             }
+            SetUpsideDownActive(false, false);
             if (_sampleRt != null) { _sampleRt.Release(); Destroy(_sampleRt); _sampleRt = null; }
             if (_sampleReadback != null) { Destroy(_sampleReadback); _sampleReadback = null; }
             _entrancePromptActive = false;
@@ -524,6 +632,7 @@ namespace SCADNav.UI.Screens
 
         void Update()
         {
+            AnimateUpsideDownScreen();
             if (_entrancePromptActive)
             {
                 if (AppManager.Camera.IsActive)
@@ -550,8 +659,10 @@ namespace SCADNav.UI.Screens
                     StartFallbackCameraWith3D();
                     return;
                 }
-                _statusText.text = CampusLocalization.T(_arWorld.Status);
-                _statusDot.color = _arWorld.IsTracking ? new Color(0.24f, 0.86f, 0.59f) : Cyan;
+                _statusText.text = _upsideDownActive
+                    ? CampusLocalization.T("UPSIDE DOWN · Wrong route")
+                    : CampusLocalization.T(_arWorld.Status);
+                _statusDot.color = _upsideDownActive ? Red : (_arWorld.IsTracking ? new Color(0.24f, 0.86f, 0.59f) : Cyan);
                 _loading.gameObject.SetActive(!_arWorld.IsTracking);
                 if (_loadingText != null)
                     _loadingText.text = CampusLocalization.T(_arWorld.Status);
@@ -606,10 +717,13 @@ namespace SCADNav.UI.Screens
             _loading.gameObject.SetActive(true);
             _statusText.text = CampusLocalization.T("Starting ARCore…");
             if (_arWorld == null) _arWorld = GetComponent<ARWorldGuide>() ?? gameObject.AddComponent<ARWorldGuide>();
-            _arWorld.RouteDeviationDetected -= ReportWrongTurn;
-            _arWorld.RouteDeviationDetected += ReportWrongTurn;
+            _arWorld.RouteDeviationDetected -= OnArRouteDeviation;
+            _arWorld.RouteDeviationDetected += OnArRouteDeviation;
+            _arWorld.RouteRecovered -= OnRouteRecovered;
+            _arWorld.RouteRecovered += OnRouteRecovered;
             _arWorld.AutoStepIndexChanged -= OnAutoStepIndex;
             _arWorld.AutoStepIndexChanged += OnAutoStepIndex;
+            SetUpsideDownActive(false, false);
             _arWorld.Begin(AppManager.Settings.GuideCharacter);
         }
 
@@ -920,15 +1034,89 @@ namespace SCADNav.UI.Screens
             else AppManager.Screens.Replace(ScreenId.Map, new RouteMapScreen.Args { destinationId = _dest.id });
         }
 
-        void ReportWrongTurn()
+        void OnArRouteDeviation()
+        {
+            SetUpsideDownActive(true, true);
+        }
+
+        void OnRouteRecovered()
+        {
+            if (!_upsideDownActive) return;
+            SetUpsideDownActive(false, false);
+            AppManager.Haptics.Success();
+            Overlays.Toast("Back on route! Exited the Upside Down.", "check_circle");
+        }
+
+        void SetUpsideDownActive(bool active, bool autoDetected)
         {
             bool spooky = AppManager.Settings.SpookyEffects;
-            string title = CampusLocalization.T(spooky ? "Vecna shifted the route" : "Check your route alignment");
-            string message = CampusLocalization.T(spooky
-                ? "Vecna’s signal changed. Check the floor map and nearby signs; reset your start point if needed."
-                : "AR movement suggests you may be off route. Check the map and signs; alignment may be approximate.");
-            if (spooky) GuideSpeech.Speak(CampusLocalization.Speech("The route signal shifted. Check the map and choose a landmark you can see."));
-            Overlays.Confirm(title, message, CampusLocalization.T("Open floor map"), OpenMap, CampusLocalization.T("Dismiss"));
+            _upsideDownActive = active;
+            if (_arWorld != null) _arWorld.SetUpsideDownMode(active);
+
+            if (_upsideDownLayer != null) _upsideDownLayer.gameObject.SetActive(active);
+            if (_upsideDownBanner != null)
+            {
+                _upsideDownBanner.gameObject.SetActive(active);
+                if (active) _upsideDownBanner.SetAsLastSibling();
+            }
+
+            if (active && _upsideDownBannerTitle != null && _upsideDownBannerSubtitle != null)
+            {
+                _upsideDownBannerTitle.text = CampusLocalization.T(spooky
+                    ? "WRONG ROUTE · ENTERED THE UPSIDE DOWN"
+                    : "WRONG ROUTE DETECTED");
+                _upsideDownBannerSubtitle.text = CampusLocalization.T(spooky
+                    ? (autoDetected
+                        ? "You walked off the path into Vecna's Upside Down. Turn back toward the glowing route or tap Floor Map."
+                        : "Upside Down World active. Follow the inverted red chevrons back or tap Floor Map.")
+                    : "Movement suggests you are off route. Follow the corridor back or open the floor map.");
+            }
+
+            if (active)
+            {
+                _nextLightningAt = Time.unscaledTime + 0.1f;
+                AppManager.Haptics.Tap();
+                if (spooky)
+                    GuideSpeech.Speak(CampusLocalization.Speech("Warning. You took a wrong turn and entered the Upside Down. Turn back toward the corridor route or check the floor map."));
+            }
+        }
+
+        void AnimateUpsideDownScreen()
+        {
+            if (!_upsideDownActive || _upsideDownLayer == null || !_upsideDownLayer.gameObject.activeSelf) return;
+            float t = Time.unscaledTime;
+            bool spooky = AppManager.Settings.SpookyEffects;
+
+            if (_upsideDownWash != null)
+            {
+                float baseAlpha = spooky ? 0.42f : 0.24f;
+                float pulse = Mathf.Sin(t * 2.2f) * 0.06f;
+                _upsideDownWash.color = new Color(0.24f, 0.01f, 0.04f, baseAlpha + pulse);
+            }
+
+            if (_upsideDownLightning != null)
+            {
+                if (spooky && t >= _nextLightningAt)
+                    _nextLightningAt = t + 2.6f + (Mathf.Abs(Mathf.Sin(t * 7.1f)) * 2.0f);
+                float sinceFlash = _nextLightningAt - t;
+                float flashAlpha = (spooky && sinceFlash > 2.35f) ? Mathf.PingPong((t * 18f), 0.26f) : 0f;
+                _upsideDownLightning.color = new Color(1f, 0.14f, 0.24f, flashAlpha);
+            }
+
+            for (int i = 0; i < _upsideDownMotes.Count; i++)
+            {
+                var rt = _upsideDownMotes[i];
+                if (rt == null) continue;
+                Vector2 seed = _upsideDownMoteSeeds[i];
+                float y = (seed.y + t * (0.045f + (i % 4) * 0.015f)) % 1.0f;
+                float x = Mathf.Clamp01(seed.x + Mathf.Sin(t * 1.1f + i * 0.8f) * 0.03f);
+                rt.anchorMin = rt.anchorMax = new Vector2(x, y);
+            }
+        }
+
+        void ReportWrongTurn()
+        {
+            SetUpsideDownActive(!_upsideDownActive, false);
         }
 
         void Close()

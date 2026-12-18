@@ -1,0 +1,76 @@
+{
+  "profiles": [
+    "Mike",
+    "Eleven",
+    "Hopper",
+    "Dustin",
+    "Will",
+    "Steve",
+    "Robin",
+    "Nancy",
+    "Max",
+    "Jonathan"
+  ],
+  "defaultProfile": "Mike",
+  "recurrence": "Monday-Friday weekly",
+  "durationMonths": 3,
+  "note": "Mike is the only personal timetable. Dustin's floor board is the floor-by-floor room and lab subject directory.",
+  "entries": [
+    {
+      "profile": "Mike",
+      "start": "08:00",
+      "end": "09:00",
+      "subject": "App Development",
+      "destinationId": "lab_003",
+      "kind": "class"
+    },
+    {
+      "profile": "Mike",
+      "start": "09:15",
+      "end": "10:15",
+      "subject": "AI",
+      "destinationId": "room_504",
+      "kind": "class"
+    },
+    {
+      "profile": "Mike",
+      "start": "10:15",
+      "end": "10:45",
+      "subject": "Break",
+      "destinationId": "",
+      "kind": "break"
+    },
+    {
+      "profile": "Mike",
+      "start": "10:45",
+      "end": "11:45",
+      "subject": "Full Stack Development",
+      "destinationId": "room_308",
+      "kind": "class"
+    },
+    {
+      "profile": "Mike",
+      "start": "12:00",
+      "end": "13:00",
+      "subject": "EVS",
+      "destinationId": "room_402",
+      "kind": "class"
+    },
+    {
+      "profile": "Mike",
+      "start": "13:00",
+      "end": "14:00",
+      "subject": "Lunch",
+      "destinationId": "",
+      "kind": "break"
+    },
+    {
+      "profile": "Mike",
+      "start": "14:00",
+      "end": "15:00",
+      "subject": "Augmented Reality and Virtual Reality",
+      "destinationId": "lab_206",
+      "kind": "class"
+    }
+  ]
+}

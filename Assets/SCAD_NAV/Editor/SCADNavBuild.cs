@@ -33,8 +33,8 @@ namespace SCADNav.EditorTools
         public const string PackageId = "edu.simats.scadnav";
         public const string ProductName = "SCAD NAV";
         // 1.0.26 limits QR checkpoints to the SCAD and SCLAS entrances.
-        public const string Version = "1.0.32";
-        public const int VersionCode = 33;
+        public const string Version = "1.0.35";
+        public const int VersionCode = 36;
         public const string OutputFolder = "Builds/Android";
 
         static readonly string[] FontNames = { "Inter-Regular", "Inter-Medium", "Inter-SemiBold", "Inter-Bold" };
@@ -346,6 +346,16 @@ namespace SCADNav.EditorTools
             importer.spritePixelsPerUnit = 100f;
             importer.textureCompression = TextureImporterCompression.CompressedHQ;
             importer.maxTextureSize = assetPath.Contains("/Backgrounds/") ? 2048 : 1024;
+        }
+
+        void OnPreprocessModel()
+        {
+            if (!assetPath.StartsWith("Assets/SCAD_NAV/Resources/Models/Guides/")) return;
+            var model = (ModelImporter)assetImporter;
+            model.materialImportMode = ModelImporterMaterialImportMode.ImportStandard;
+            model.materialLocation = ModelImporterMaterialLocation.InPrefab;
+            model.importAnimation = false;
+            model.isReadable = false;
         }
     }
 }

@@ -219,6 +219,13 @@ namespace SCADNav.UI.Screens
         public static void Show(System.Action onChanged)
         {
             var floors = new List<Overlays.SheetItem>();
+            floors.Add(new Overlays.SheetItem
+            {
+                icon = "qr_code_scanner",
+                title = "Scan entrance QR code",
+                subtitle = "SCAD Entrance or SCLAS Entrance",
+                onPick = () => AppManager.Screens.Push(ScreenId.QRScanner)
+            });
             foreach (var floor in AppManager.Map.Floors)
             {
                 string floorId = floor.id;
@@ -230,13 +237,23 @@ namespace SCADNav.UI.Screens
                 });
             }
             Overlays.Sheet("Choose your current floor", floors,
-                "Then choose the entrance, staircase or lift lobby nearest to you.");
+                "Or scan an entrance QR label, or choose the staircase or lift lobby nearest to you.");
         }
 
         static void ShowFloor(string floorId, System.Action onChanged)
         {
             var current = AppManager.Navigation.CurrentStartPoint;
             var items = new List<Overlays.SheetItem>();
+            if (floorId == "G")
+            {
+                items.Add(new Overlays.SheetItem
+                {
+                    icon = "qr_code_scanner",
+                    title = "Scan entrance QR code",
+                    subtitle = "Use the SCAD or SCLAS entrance QR label",
+                    onPick = () => AppManager.Screens.Push(ScreenId.QRScanner)
+                });
+            }
             items.Add(new Overlays.SheetItem
             {
                 icon = "photo_camera",

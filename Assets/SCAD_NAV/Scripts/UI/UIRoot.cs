@@ -16,6 +16,7 @@ namespace SCADNav.UI
         public RectTransform ModalLayer { get; private set; }
         public RectTransform ToastLayer { get; private set; }
         public Image InputBlocker { get; private set; }
+        public Image AppBackground { get; private set; }
 
         public static UIRoot Instance { get; private set; }
 
@@ -43,9 +44,10 @@ namespace SCADNav.UI
             go.AddComponent<GraphicRaycaster>();
             root.CanvasRect = (RectTransform)go.transform;
 
-            // App background (behind everything, full bleed)
+            // App background (behind everything, full bleed; hidden when a transparent camera/AR screen is active)
             var bg = UIFactory.Image(go.transform, "AppBackground", ColorRole.Background);
             bg.rectTransform.Fill();
+            root.AppBackground = bg;
 
             root.ScreensLayer = UIFactory.Rect(go.transform, "Screens").Fill();
             root.NavLayer = UIFactory.Rect(go.transform, "Navigation").Fill();
@@ -67,6 +69,11 @@ namespace SCADNav.UI
         {
             InputBlocker.gameObject.SetActive(block);
             InputBlocker.transform.SetAsLastSibling();
+        }
+
+        public void SetAppBackgroundVisible(bool visible)
+        {
+            if (AppBackground != null) AppBackground.gameObject.SetActive(visible);
         }
     }
 }

@@ -462,7 +462,7 @@ namespace SCADNav.UI.Screens
         }
     }
 
-    /// <summary>Android QR checkpoint scan entry point with a manual start-point fallback.</summary>
+    /// <summary>Android QR checkpoint scan entry point with quick entrance check-in and manual fallback.</summary>
     public class QRScannerScreen : ScreenBase
     {
         public override ScreenId Id { get { return ScreenId.QRScanner; } }
@@ -471,9 +471,6 @@ namespace SCADNav.UI.Screens
         {
             BuildHeader("Scan an entrance QR", true);
             var body = BodyBelowHeader();
-            // This screen is not a ScrollView, so stretch the content region beneath the
-            // header. Leaving a new RectTransform at its default 100x100 size clips the
-            // instructions and scan button on phones, leaving only the centered QR glyph.
             var content = UIFactory.Rect(body, "QRContent").Fill();
             content.VStack(20f, UIFactory.Pad(Metrics.Margin, Metrics.Margin, 28f, 28f), TextAnchor.MiddleCenter);
             var iconHolder = UIFactory.Rect(content, "QRMarkHolder");
@@ -483,14 +480,31 @@ namespace SCADNav.UI.Screens
             mark.Layout(184f, 184f, 0);
             var icon = UIFactory.Icon(mark.transform, "qr_code_scanner", 96f, ColorRole.Primary);
             icon.rectTransform.Anchor(new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(96f, 96f));
-            var text = UIFactory.Text(content, "Scan the QR code at the SCAD Entrance or SCLAS Entrance to set your starting point.",
+            var text = UIFactory.Text(content, "Scan the QR label at the SCAD Entrance or SCLAS Entrance to set your starting point.",
                 TextSize.Body, FontWeight.Regular, ColorRole.TextSecondary, TextAlignmentOptions.Center);
             text.Layout(120f);
             UIFactory.Button(content, "Start QR scanner", ButtonStyle.Primary, QRScannerBridge.StartScan, "qr_code_scanner");
-            UIFactory.Button(content, "Choose start point manually", ButtonStyle.Secondary,
+
+            var quickRow = UIFactory.Rect(content, "QuickEntrances");
+            var qh = quickRow.HStack(16f);
+            qh.childForceExpandWidth = true;
+            quickRow.Layout(112f);
+            UIFactory.Button(quickRow, "SCAD Entrance", ButtonStyle.Secondary, () => PickEntrance("start_scad_entrance"), "door_front", 108f);
+            UIFactory.Button(quickRow, "SCLAS Entrance", ButtonStyle.Secondary, () => PickEntrance("start_sclas_entrance"), "door_front", 108f);
+
+            UIFactory.Button(content, "Choose any floor / stairs / lift", ButtonStyle.Ghost,
                 () => StartPointPicker.Show(() => { if (AppManager.Screens != null) AppManager.Screens.Back(); }), "my_location");
-            UIFactory.Text(content, "Entrance QR labels: SCADNAV:start_scad_entrance or SCADNAV:start_sclas_entrance. For stairs and lifts, choose a start point manually.",
+            UIFactory.Text(content, "Supported QR payloads: SCADNAV:start_scad_entrance and SCADNAV:start_sclas_entrance.",
                 TextSize.Micro, FontWeight.Regular, ColorRole.TextMuted, TextAlignmentOptions.Center);
+        }
+
+        static void PickEntrance(string startPointId)
+        {
+            var point = AppManager.Map.GetStartPoint(startPointId);
+            if (point == null) return;
+            AppManager.Navigation.SetStartPoint(point.id);
+            if (AppManager.Screens != null) AppManager.Screens.SwitchTab(ScreenId.Home);
+            Overlays.Toast("Start point set: " + point.label, "my_location");
         }
     }
 }

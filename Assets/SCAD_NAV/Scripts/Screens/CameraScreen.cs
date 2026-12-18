@@ -11,10 +11,9 @@ using SCADNav.UI;
 namespace SCADNav.UI.Screens
 {
     /// <summary>
-    /// SCREEN 08 — live AR navigation view. Direction markers and the chosen guide are rendered in
-    /// tracked world space; the route step controls remain screen-space UI.
-    /// Close button, flashlight, camera status/error states, destination and step instruction panels.
-    /// Camera resources are released when the screen is left or the app is paused.
+    /// SCREEN 08 — live AR navigation view. Renders ARCore camera + 3D world-space floor arrows and
+    /// Hopper/Eleven guide, and falls back to the Camera2/WebCam feed with a 3D gyro-assisted overlay
+    /// if ARCore is unavailable on the device.
     /// </summary>
     public class CameraScreen : ScreenBase
     {
@@ -30,8 +29,11 @@ namespace SCADNav.UI.Screens
         Destination _dest;
         RectTransform _previewHolder;
         RawImage _preview;
+        RawImage _arOverlay;
         Image _cameraBackdrop;
         ARWorldGuide _arWorld;
+        bool _usingFallbackCamera;
+
         RectTransform _loading;
         TextMeshProUGUI _loadingText;
         RectTransform _error;
@@ -43,12 +45,12 @@ namespace SCADNav.UI.Screens
         TextMeshProUGUI _statusText;
         Button _torch;
         Image _torchIcon;
+        TextMeshProUGUI _guidePillLabel;
         TextMeshProUGUI _destName, _destMeta;
         RectTransform _instructions;
         RectTransform _pathCue;
         Image[] _pathArrows;
         RectTransform _guideRoot;
-        RectTransform _guideHome;
         RectTransform[] _guideArms = new RectTransform[2];
         RectTransform[] _guideLegs = new RectTransform[2];
         string _guideCharacter;
@@ -58,11 +60,12 @@ namespace SCADNav.UI.Screens
 
         protected override void Build()
         {
-            // Black full-bleed backdrop + preview (outside the safe area so it covers the whole display)
+            // Full-bleed backdrop + Camera2 fallback preview + transparent 3D overlay (outside safe area)
             _cameraBackdrop = UIFactory.Image(Root, "Black", ColorRole.Background).Fixed(Color.black);
             _cameraBackdrop.rectTransform.Fill();
             _cameraBackdrop.raycastTarget = false;
             _cameraBackdrop.transform.SetAsFirstSibling();
+
             _previewHolder = UIFactory.Rect(Root, "PreviewHolder").Fill();
             _previewHolder.SetSiblingIndex(1);
             _previewHolder.gameObject.AddComponent<RectMask2D>();
@@ -72,6 +75,13 @@ namespace SCADNav.UI.Screens
             _preview = pr.gameObject.AddComponent<RawImage>();
             _preview.raycastTarget = false;
             _preview.color = Color.white;
+
+            var overlayRt = UIFactory.Rect(Root, "AR3DOverlay").Fill();
+            overlayRt.SetSiblingIndex(2);
+            _arOverlay = overlayRt.gameObject.AddComponent<RawImage>();
+            _arOverlay.raycastTarget = false;
+            _arOverlay.color = Color.white;
+            _arOverlay.gameObject.SetActive(false);
 
             // Top bar: close, status, torch
             var top = UIFactory.Rect(Content, "Top").TopBar(170f, 0, Metrics.Margin - 8f, Metrics.Margin - 8f);
@@ -92,6 +102,12 @@ namespace SCADNav.UI.Screens
             ((RectTransform)_torch.transform).Anchor(new Vector2(1, 0.5f), new Vector2(1, 0.5f), Vector2.zero, new Vector2(120f, 120f));
             FixButton(_torch.transform);
             _torchIcon = _torch.transform.GetChild(0).GetComponent<Image>();
+
+            // Quick AR controls row below top bar: Guide switcher (Eleven / Hopper) + Re-align 3D route
+            var quickRow = UIFactory.Rect(Content, "QuickARControls").TopBar(92f, 176f, Metrics.Margin - 8f, Metrics.Margin - 8f);
+            quickRow.HStack(18f, null, TextAnchor.MiddleCenter);
+            _guidePillLabel = BuildQuickPill(quickRow, "person", "Guide: Eleven", ToggleGuide);
+            BuildQuickPill(quickRow, "refresh", "Re-align 3D", RealignRoute);
 
             // Bottom: instruction panel + destination panel
             var bottom = UIFactory.Rect(Content, "Bottom");
@@ -136,6 +152,20 @@ namespace SCADNav.UI.Screens
             _errorPrimary = UIFactory.Button(_error, "Retry", ButtonStyle.Primary, () => { if (_errorAction != null) _errorAction(); }, null, 132f);
             _errorPrimaryLabel = _errorPrimary.transform.Find("Row/Label").GetComponent<TextMeshProUGUI>();
             UIFactory.Button(_error, "Close camera", ButtonStyle.Secondary, Close, null, 132f);
+        }
+
+        static TextMeshProUGUI BuildQuickPill(RectTransform parent, string icon, string text, System.Action onClick)
+        {
+            var pill = UIFactory.RoundRect(parent, "Pill_" + text, ColorRole.Background, 40f).Fixed(Glass);
+            pill.rectTransform.HStack(12f, UIFactory.Pad(28f, 28f, 0f, 0f), TextAnchor.MiddleCenter);
+            pill.Layout(84f);
+            var csf = pill.gameObject.AddComponent<ContentSizeFitter>();
+            csf.horizontalFit = ContentSizeFitter.FitMode.PreferredSize;
+            var ic = UIFactory.Icon(pill.transform, icon, 40f, ColorRole.Primary).Fixed(Cyan);
+            ic.Layout(40f, 40f, 0);
+            var label = UIFactory.Text(pill.transform, text, TextSize.Caption, FontWeight.SemiBold).Fixed(White).SingleLine();
+            UIFactory.MakeClickable(pill, onClick, 0.94f);
+            return label;
         }
 
         static void FixButton(Transform button)
@@ -198,6 +228,7 @@ namespace SCADNav.UI.Screens
         public override void OnShow(object args)
         {
             BuildGuideCompanion(AppManager.Settings.GuideCharacter);
+            UpdateGuidePill();
             _dest = args as Destination;
             if (_dest == null && args is string) _dest = AppManager.Destinations.Get((string)args);
             if (_dest == null && AppManager.Navigation.Current != null) _dest = AppManager.Navigation.Current.destination;
@@ -212,7 +243,10 @@ namespace SCADNav.UI.Screens
             RenderStep();
             _preview.texture = null;
             _preview.enabled = false;
+            _arOverlay.texture = null;
+            _arOverlay.gameObject.SetActive(false);
             _shownStatus = (CameraStatus)(-1);
+            _usingFallbackCamera = false;
 
             Screen.sleepTimeout = SleepTimeout.NeverSleep;
             if (!AppManager.Permissions.HasCamera)
@@ -229,45 +263,62 @@ namespace SCADNav.UI.Screens
             AppManager.Camera.StopPreview();
             if (_arWorld != null) _arWorld.RouteDeviationDetected -= ReportWrongTurn;
             if (_arWorld != null) _arWorld.Stop();
+            _usingFallbackCamera = false;
             Screen.sleepTimeout = SleepTimeout.SystemSetting;
             if (_cameraBackdrop != null) _cameraBackdrop.color = Color.black;
             if (_previewHolder != null) _previewHolder.gameObject.SetActive(true);
+            if (_arOverlay != null) { _arOverlay.texture = null; _arOverlay.gameObject.SetActive(false); }
             _preview.texture = null;
             _preview.material = null;
         }
 
         public override void OnFocusRegained()
         {
-            // Returning from Android Settings after granting the permission.
-            if ((_arWorld == null || _arWorld.HasError) && AppManager.Permissions.HasCamera) StartAR();
+            if (AppManager.Permissions.HasCamera && ((_arWorld == null && !_usingFallbackCamera) || (_arWorld != null && _arWorld.HasError)))
+                StartAR();
         }
 
         void Update()
         {
-            if (_arWorld != null)
+            if (!_usingFallbackCamera && _arWorld != null)
             {
-                _statusText.text = CampusLocalization.T(_arWorld.Status);
-                _statusDot.color = _arWorld.IsTracking ? new Color(0.24f, 0.86f, 0.59f) : Cyan;
-                // Keep the live camera visible while ARCore searches for a floor plane.
-                // The full-screen loader is only for provider/session startup.
-                _loading.gameObject.SetActive(!_arWorld.IsTracking && !_arWorld.HasError);
-                if (_loadingText != null)
-                    _loadingText.text = CampusLocalization.T("Starting AR tracking…");
-                _error.gameObject.SetActive(_arWorld.HasError);
-                _pathCue.gameObject.SetActive(false);
-                bool showFallbackGuide = _arWorld.IsTracking && !_arWorld.IsReady
-                    && AppManager.Navigation.Current != null && AppManager.Navigation.Current.HasRoute;
-                if (_guideRoot != null) _guideRoot.gameObject.SetActive(showFallbackGuide);
-                if (showFallbackGuide) AnimateGuide();
                 if (_arWorld.HasError)
                 {
-                    _errorTitle.text = "AR tracking unavailable";
-                    _errorText.text = CampusLocalization.T(_arWorld.Status);
-                    _errorPrimaryLabel.text = "Retry AR";
-                    _errorAction = StartAR;
+                    Debug.LogWarning("[SCAD NAV] ARCore unavailable (" + _arWorld.Status + "), switching to Camera2 + 3D overlay fallback.");
+                    StartFallbackCameraWith3D();
+                    return;
+                }
+                _statusText.text = CampusLocalization.T(_arWorld.Status);
+                _statusDot.color = _arWorld.IsTracking ? new Color(0.24f, 0.86f, 0.59f) : Cyan;
+                _loading.gameObject.SetActive(!_arWorld.IsTracking);
+                if (_loadingText != null)
+                    _loadingText.text = CampusLocalization.T(_arWorld.Status);
+                _error.gameObject.SetActive(false);
+                if (_pathCue != null) _pathCue.gameObject.SetActive(false);
+                if (_guideRoot != null) _guideRoot.gameObject.SetActive(false);
+                return;
+            }
+
+            if (_usingFallbackCamera)
+            {
+                if (!AppManager.Camera.IsActive) return;
+                RefreshStatus(false);
+                if (AppManager.Camera.Status == CameraStatus.Running)
+                {
+                    FitPreview();
+                    if (_arWorld != null && _arWorld.FallbackOverlayTexture != null)
+                    {
+                        _arOverlay.texture = _arWorld.FallbackOverlayTexture;
+                        if (!_arOverlay.gameObject.activeSelf) _arOverlay.gameObject.SetActive(true);
+                    }
+                    else
+                    {
+                        AnimateGuide();
+                    }
                 }
                 return;
             }
+
             AnimateGuide();
             if (!AppManager.Camera.IsActive) return;
             RefreshStatus(false);
@@ -277,9 +328,12 @@ namespace SCADNav.UI.Screens
         void StartAR()
         {
             if (!AppManager.Permissions.HasCamera) { ShowPermissionError(); return; }
+            _usingFallbackCamera = false;
             AppManager.Camera.StopPreview();
             _cameraBackdrop.color = new Color(0f, 0f, 0f, 0f);
             _previewHolder.gameObject.SetActive(false);
+            _arOverlay.texture = null;
+            _arOverlay.gameObject.SetActive(false);
             _pathCue.gameObject.SetActive(false);
             if (_guideRoot != null) _guideRoot.gameObject.SetActive(false);
             _torch.gameObject.SetActive(false);
@@ -292,6 +346,48 @@ namespace SCADNav.UI.Screens
             _arWorld.Begin(AppManager.Settings.GuideCharacter);
         }
 
+        void StartFallbackCameraWith3D()
+        {
+            _usingFallbackCamera = true;
+            _shownStatus = (CameraStatus)(-1);
+            if (_arWorld != null)
+            {
+                _arWorld.Stop();
+                _arWorld.BeginFallback3DOverlay(AppManager.Settings.GuideCharacter);
+            }
+            _cameraBackdrop.color = Color.black;
+            _previewHolder.gameObject.SetActive(true);
+            _error.gameObject.SetActive(false);
+            AppManager.Camera.StartRear();
+            RefreshStatus(true);
+        }
+
+        void ToggleGuide()
+        {
+            string next = AppManager.Settings.GuideCharacter == "Hopper" ? "Eleven" : "Hopper";
+            AppManager.Settings.GuideCharacter = next;
+            BuildGuideCompanion(next);
+            UpdateGuidePill();
+            if (_arWorld != null) _arWorld.SetGuide(next);
+            RenderStep();
+            Overlays.Toast(next + " is now guiding you", "person");
+        }
+
+        void UpdateGuidePill()
+        {
+            if (_guidePillLabel != null)
+                _guidePillLabel.text = "Guide: " + (AppManager.Settings.GuideCharacter == "Hopper" ? "Hopper" : "Eleven");
+        }
+
+        void RealignRoute()
+        {
+            if (_arWorld != null)
+            {
+                _arWorld.RealignRoute();
+                Overlays.Toast("3D route re-aligned ahead", "refresh");
+            }
+        }
+
         void RefreshStatus(bool force)
         {
             var s = AppManager.Camera.Status;
@@ -299,16 +395,19 @@ namespace SCADNav.UI.Screens
             _shownStatus = s;
             _loading.gameObject.SetActive(s == CameraStatus.Starting || s == CameraStatus.Idle);
             _error.gameObject.SetActive(s == CameraStatus.Error);
+            bool has3DOverlay = _usingFallbackCamera && _arWorld != null && _arWorld.FallbackOverlayTexture != null;
+            if (_arOverlay != null)
+                _arOverlay.gameObject.SetActive(s == CameraStatus.Running && has3DOverlay);
             if (_pathCue != null)
-                _pathCue.gameObject.SetActive(s == CameraStatus.Running
+                _pathCue.gameObject.SetActive(!has3DOverlay && s == CameraStatus.Running
                     && AppManager.Navigation.Current != null && AppManager.Navigation.Current.HasRoute);
             if (_guideRoot != null)
-                _guideRoot.gameObject.SetActive(s == CameraStatus.Running
+                _guideRoot.gameObject.SetActive(!has3DOverlay && s == CameraStatus.Running
                     && AppManager.Navigation.Current != null && AppManager.Navigation.Current.HasRoute);
             switch (s)
             {
                 case CameraStatus.Running:
-                    _statusText.text = "Camera Active";
+                    _statusText.text = has3DOverlay ? (AppManager.Settings.GuideCharacter + " guiding · Live Camera") : "Camera Active";
                     _statusDot.color = new Color(0.24f, 0.86f, 0.59f);
                     _preview.texture = AppManager.Camera.Texture;
                     _preview.material = AppManager.Camera.Material;
@@ -322,10 +421,9 @@ namespace SCADNav.UI.Screens
                     _errorTitle.text = "Camera unavailable";
                     _errorText.text = AppManager.Camera.Error ?? "The camera could not be started.";
                     _errorPrimaryLabel.text = "Retry";
-                    _errorAction = () => { AppManager.Camera.StartRear(); RefreshStatus(true); };
+                    _errorAction = StartAR;
                     break;
                 default:
-                    // Starting, or released while the app was in the background: hide the stale frame.
                     _statusText.text = "Starting camera";
                     _statusDot.color = Cyan;
                     _preview.enabled = false;
@@ -466,7 +564,6 @@ namespace SCADNav.UI.Screens
                 : new Color(0.17f, 0.16f, 0.14f, 1f);
             Color shoes = new Color(0.075f, 0.055f, 0.055f, 1f);
 
-            // Draw from the feet upward so the original, stylised guide reads clearly over the live scene.
             _guideLegs[0] = GuidePart("LeftLeg", new Vector2(31f, 68f), new Vector2(-19f, -83f), pants, false).rectTransform;
             _guideLegs[1] = GuidePart("RightLeg", new Vector2(31f, 68f), new Vector2(19f, -83f), pants, false).rectTransform;
             GuidePart("LeftShoe", new Vector2(38f, 18f), new Vector2(-24f, -122f), shoes, false);

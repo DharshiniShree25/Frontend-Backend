@@ -26,6 +26,7 @@ namespace SCADNav.UI.Screens
         public virtual ScreenId Tab { get { return ScreenId.Home; } }
         /// <summary>Whether the screen paints its own full-bleed background (camera, splash).</summary>
         protected virtual bool PaintBackground { get { return true; } }
+        public bool HasOpaqueBackground { get { return PaintBackground; } }
 
         public RectTransform Root { get; private set; }
         public CanvasGroup Group { get; private set; }

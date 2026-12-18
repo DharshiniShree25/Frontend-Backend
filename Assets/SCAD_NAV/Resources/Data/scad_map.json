@@ -1,6 +1,6 @@
 {
-  "datasetStatus": "surveyed_measurements_partial",
-  "note": "Room and lab IDs, floor counts, user-provided corridor distances, stair and restroom positions are entered from the user's measurements. Room footprints use the supplied 2.23 m x 5 m typical size. This is a corridor-based schematic; several lift and facility offsets were not measured and are shown as approximate. Verify the map on site before relying on turn-by-turn directions.",
+  "datasetStatus": "surveyed_measurements",
+  "note": "Surveyed SCAD Building measurements across Ground to 5th floor: 110.05 m corridor span, symmetric SCAD and SCLAS entrances (9.36 m open halls, slides, steps, and 4.71 m x 16.77 m Principal Rooms), 1st/centre/3rd staircases, Lift 1 and attached Lift 2A/2B, Women's and Men's restrooms with attached SCAD-side and SCLAS-side staff rooms on every floor, and measured room/lab door offsets.",
   "building": "SCAD Building",
   "units": "metres",
   "floorHeight": 4.0,
@@ -131,8 +131,8 @@
           "id": "area_G_stair_scad",
           "kind": "stairs",
           "label": "SCAD-side Staircase",
-          "x": 6.84,
-          "y": 6.629999999999999,
+          "x": 9.74,
+          "y": 6.63,
           "w": 2.3,
           "h": 5.46,
           "destinationId": "G_stair_scad"
@@ -141,7 +141,7 @@
           "id": "area_G_stair_centre",
           "kind": "stairs",
           "label": "Centre Staircase",
-          "x": 6.84,
+          "x": 9.74,
           "y": 55.42,
           "w": 2.3,
           "h": 5.46,
@@ -151,8 +151,8 @@
           "id": "area_G_stair_sclas",
           "kind": "stairs",
           "label": "SCLAS-side Staircase",
-          "x": 6.84,
-          "y": 90.67999999999999,
+          "x": 9.74,
+          "y": 90.68,
           "w": 2.3,
           "h": 5.46,
           "destinationId": "G_stair_sclas"
@@ -162,7 +162,7 @@
           "kind": "lift",
           "label": "Lift 1",
           "x": 10.35,
-          "y": 11.85,
+          "y": 12.15,
           "w": 3.26,
           "h": 2.79,
           "destinationId": "G_lift_single"
@@ -171,8 +171,8 @@
           "id": "area_G_lift_pair_a",
           "kind": "lift",
           "label": "Lift 2A",
-          "x": 10.35,
-          "y": 56.4,
+          "x": 12.15,
+          "y": 55.42,
           "w": 2.785,
           "h": 3.5,
           "destinationId": "G_lift_pair_a"
@@ -181,8 +181,8 @@
           "id": "area_G_lift_pair_b",
           "kind": "lift",
           "label": "Lift 2B",
-          "x": 13.13,
-          "y": 58.75,
+          "x": 14.935,
+          "y": 55.42,
           "w": 2.785,
           "h": 3.5,
           "destinationId": "G_lift_pair_b"
@@ -192,7 +192,7 @@
           "kind": "room",
           "label": "Women’s Restroom",
           "x": 10.35,
-          "y": 14.745,
+          "y": 15.04,
           "w": 3.07,
           "h": 5.23,
           "destinationId": "G_restroom_women"
@@ -202,7 +202,7 @@
           "kind": "room",
           "label": "Men’s Restroom",
           "x": 10.35,
-          "y": 85.33500000000001,
+          "y": 85.15,
           "w": 3.07,
           "h": 5.23,
           "destinationId": "G_restroom_men"
@@ -210,9 +210,9 @@
         {
           "id": "area_G_staff_room",
           "kind": "room",
-          "label": "Staff Room",
+          "label": "Staff Room (SCAD)",
           "x": 13.53,
-          "y": 14.59,
+          "y": 15.04,
           "w": 3.47,
           "h": 5.04,
           "destinationId": "G_staff_room"
@@ -221,10 +221,10 @@
           "id": "area_g_sclas_pr",
           "kind": "room",
           "label": "SCLAS PR",
-          "x": 1.25,
-          "y": 70.5,
-          "w": 5.0,
-          "h": 2.23,
+          "x": 1.54,
+          "y": 83.92,
+          "w": 4.71,
+          "h": 16.77,
           "destinationId": "g_sclas_pr"
         },
         {
@@ -241,20 +241,20 @@
           "id": "area_g_scad_entrance",
           "kind": "entrance",
           "label": "SCAD Entrance",
-          "x": 1.25,
+          "x": 1.54,
           "y": 0.0,
-          "w": 3.2,
-          "h": 2.23,
+          "w": 4.71,
+          "h": 2.5,
           "destinationId": "g_scad_entrance"
         },
         {
           "id": "area_g_sclas_entrance",
           "kind": "entrance",
           "label": "SCLAS Entrance",
-          "x": 1.25,
-          "y": 108.935,
-          "w": 3.2,
-          "h": 2.23,
+          "x": 1.54,
+          "y": 107.55,
+          "w": 4.71,
+          "h": 2.5,
           "destinationId": "g_sclas_entrance"
         },
         {
@@ -301,7 +301,7 @@
           "id": "g_open_under_scad_stairs",
           "kind": "room",
           "label": "Open space",
-          "x": 10.35,
+          "x": 12.15,
           "y": 6.63,
           "w": 2.3,
           "h": 5.46,
@@ -311,8 +311,8 @@
           "id": "g_open_under_centre_stairs",
           "kind": "room",
           "label": "Open space",
-          "x": 1.25,
-          "y": 55.42,
+          "x": 12.15,
+          "y": 59.05,
           "w": 2.3,
           "h": 5.46,
           "destinationId": ""
@@ -321,7 +321,7 @@
           "id": "g_open_under_sclas_stairs",
           "kind": "room",
           "label": "Open space",
-          "x": 10.35,
+          "x": 12.15,
           "y": 90.68,
           "w": 2.3,
           "h": 5.46,
@@ -335,6 +335,36 @@
           "y": 70.0,
           "w": 2.22,
           "h": 4.51,
+          "destinationId": ""
+        },
+        {
+          "id": "area_G_staff_room_sclas",
+          "kind": "room",
+          "label": "Staff Room (SCLAS)",
+          "x": 13.53,
+          "y": 85.15,
+          "w": 3.47,
+          "h": 5.04,
+          "destinationId": "G_staff_room_sclas"
+        },
+        {
+          "id": "area_g_scad_pr",
+          "kind": "room",
+          "label": "SCAD PR",
+          "x": 1.54,
+          "y": 9.36,
+          "w": 4.71,
+          "h": 16.77,
+          "destinationId": "g_scad_pr"
+        },
+        {
+          "id": "area_g_sclas_open_hall",
+          "kind": "room",
+          "label": "SCLAS Open Hall",
+          "x": 8.02,
+          "y": 100.69,
+          "w": 8.98,
+          "h": 9.36,
           "destinationId": ""
         }
       ]
@@ -501,8 +531,8 @@
           "id": "area_F1_stair_scad",
           "kind": "stairs",
           "label": "SCAD-side Staircase",
-          "x": 6.84,
-          "y": 6.629999999999999,
+          "x": 9.74,
+          "y": 6.63,
           "w": 2.3,
           "h": 5.46,
           "destinationId": "F1_stair_scad"
@@ -511,7 +541,7 @@
           "id": "area_F1_stair_centre",
           "kind": "stairs",
           "label": "Centre Staircase",
-          "x": 6.84,
+          "x": 9.74,
           "y": 55.42,
           "w": 2.3,
           "h": 5.46,
@@ -521,8 +551,8 @@
           "id": "area_F1_stair_sclas",
           "kind": "stairs",
           "label": "SCLAS-side Staircase",
-          "x": 6.84,
-          "y": 90.67999999999999,
+          "x": 9.74,
+          "y": 90.68,
           "w": 2.3,
           "h": 5.46,
           "destinationId": "F1_stair_sclas"
@@ -532,7 +562,7 @@
           "kind": "lift",
           "label": "Lift 1",
           "x": 10.35,
-          "y": 11.85,
+          "y": 12.15,
           "w": 3.26,
           "h": 2.79,
           "destinationId": "F1_lift_single"
@@ -541,8 +571,8 @@
           "id": "area_F1_lift_pair_a",
           "kind": "lift",
           "label": "Lift 2A",
-          "x": 10.35,
-          "y": 56.4,
+          "x": 12.15,
+          "y": 55.42,
           "w": 2.785,
           "h": 3.5,
           "destinationId": "F1_lift_pair_a"
@@ -551,8 +581,8 @@
           "id": "area_F1_lift_pair_b",
           "kind": "lift",
           "label": "Lift 2B",
-          "x": 13.13,
-          "y": 58.75,
+          "x": 14.935,
+          "y": 55.42,
           "w": 2.785,
           "h": 3.5,
           "destinationId": "F1_lift_pair_b"
@@ -562,7 +592,7 @@
           "kind": "room",
           "label": "Women’s Restroom",
           "x": 10.35,
-          "y": 14.745,
+          "y": 15.04,
           "w": 3.07,
           "h": 5.23,
           "destinationId": "F1_restroom_women"
@@ -572,7 +602,7 @@
           "kind": "room",
           "label": "Men’s Restroom",
           "x": 10.35,
-          "y": 85.33500000000001,
+          "y": 85.15,
           "w": 3.07,
           "h": 5.23,
           "destinationId": "F1_restroom_men"
@@ -580,12 +610,22 @@
         {
           "id": "area_F1_staff_room",
           "kind": "room",
-          "label": "Staff Room",
+          "label": "Staff Room (SCAD)",
           "x": 13.53,
-          "y": 14.59,
+          "y": 15.04,
           "w": 3.47,
           "h": 5.04,
           "destinationId": "F1_staff_room"
+        },
+        {
+          "id": "area_F1_staff_room_sclas",
+          "kind": "room",
+          "label": "Staff Room (SCLAS)",
+          "x": 13.53,
+          "y": 85.15,
+          "w": 3.47,
+          "h": 5.04,
+          "destinationId": "F1_staff_room_sclas"
         }
       ]
     },
@@ -771,8 +811,8 @@
           "id": "area_F2_stair_scad",
           "kind": "stairs",
           "label": "SCAD-side Staircase",
-          "x": 6.84,
-          "y": 6.629999999999999,
+          "x": 9.74,
+          "y": 6.63,
           "w": 2.3,
           "h": 5.46,
           "destinationId": "F2_stair_scad"
@@ -781,7 +821,7 @@
           "id": "area_F2_stair_centre",
           "kind": "stairs",
           "label": "Centre Staircase",
-          "x": 6.84,
+          "x": 9.74,
           "y": 55.42,
           "w": 2.3,
           "h": 5.46,
@@ -791,8 +831,8 @@
           "id": "area_F2_stair_sclas",
           "kind": "stairs",
           "label": "SCLAS-side Staircase",
-          "x": 6.84,
-          "y": 90.67999999999999,
+          "x": 9.74,
+          "y": 90.68,
           "w": 2.3,
           "h": 5.46,
           "destinationId": "F2_stair_sclas"
@@ -802,7 +842,7 @@
           "kind": "lift",
           "label": "Lift 1",
           "x": 10.35,
-          "y": 11.85,
+          "y": 12.15,
           "w": 3.26,
           "h": 2.79,
           "destinationId": "F2_lift_single"
@@ -811,8 +851,8 @@
           "id": "area_F2_lift_pair_a",
           "kind": "lift",
           "label": "Lift 2A",
-          "x": 10.35,
-          "y": 56.4,
+          "x": 12.15,
+          "y": 55.42,
           "w": 2.785,
           "h": 3.5,
           "destinationId": "F2_lift_pair_a"
@@ -821,8 +861,8 @@
           "id": "area_F2_lift_pair_b",
           "kind": "lift",
           "label": "Lift 2B",
-          "x": 13.13,
-          "y": 58.75,
+          "x": 14.935,
+          "y": 55.42,
           "w": 2.785,
           "h": 3.5,
           "destinationId": "F2_lift_pair_b"
@@ -832,7 +872,7 @@
           "kind": "room",
           "label": "Women’s Restroom",
           "x": 10.35,
-          "y": 14.745,
+          "y": 15.04,
           "w": 3.07,
           "h": 5.23,
           "destinationId": "F2_restroom_women"
@@ -842,7 +882,7 @@
           "kind": "room",
           "label": "Men’s Restroom",
           "x": 10.35,
-          "y": 85.33500000000001,
+          "y": 85.15,
           "w": 3.07,
           "h": 5.23,
           "destinationId": "F2_restroom_men"
@@ -850,12 +890,22 @@
         {
           "id": "area_F2_staff_room",
           "kind": "room",
-          "label": "Staff Room",
+          "label": "Staff Room (SCAD)",
           "x": 13.53,
-          "y": 14.59,
+          "y": 15.04,
           "w": 3.47,
           "h": 5.04,
           "destinationId": "F2_staff_room"
+        },
+        {
+          "id": "area_F2_staff_room_sclas",
+          "kind": "room",
+          "label": "Staff Room (SCLAS)",
+          "x": 13.53,
+          "y": 85.15,
+          "w": 3.47,
+          "h": 5.04,
+          "destinationId": "F2_staff_room_sclas"
         }
       ]
     },
@@ -1011,8 +1061,8 @@
           "id": "area_F3_stair_scad",
           "kind": "stairs",
           "label": "SCAD-side Staircase",
-          "x": 6.84,
-          "y": 6.629999999999999,
+          "x": 9.74,
+          "y": 6.63,
           "w": 2.3,
           "h": 5.46,
           "destinationId": "F3_stair_scad"
@@ -1021,7 +1071,7 @@
           "id": "area_F3_stair_centre",
           "kind": "stairs",
           "label": "Centre Staircase",
-          "x": 6.84,
+          "x": 9.74,
           "y": 55.42,
           "w": 2.3,
           "h": 5.46,
@@ -1031,8 +1081,8 @@
           "id": "area_F3_stair_sclas",
           "kind": "stairs",
           "label": "SCLAS-side Staircase",
-          "x": 6.84,
-          "y": 90.67999999999999,
+          "x": 9.74,
+          "y": 90.68,
           "w": 2.3,
           "h": 5.46,
           "destinationId": "F3_stair_sclas"
@@ -1042,7 +1092,7 @@
           "kind": "lift",
           "label": "Lift 1",
           "x": 10.35,
-          "y": 11.85,
+          "y": 12.15,
           "w": 3.26,
           "h": 2.79,
           "destinationId": "F3_lift_single"
@@ -1051,8 +1101,8 @@
           "id": "area_F3_lift_pair_a",
           "kind": "lift",
           "label": "Lift 2A",
-          "x": 10.35,
-          "y": 56.4,
+          "x": 12.15,
+          "y": 55.42,
           "w": 2.785,
           "h": 3.5,
           "destinationId": "F3_lift_pair_a"
@@ -1061,8 +1111,8 @@
           "id": "area_F3_lift_pair_b",
           "kind": "lift",
           "label": "Lift 2B",
-          "x": 13.13,
-          "y": 58.75,
+          "x": 14.935,
+          "y": 55.42,
           "w": 2.785,
           "h": 3.5,
           "destinationId": "F3_lift_pair_b"
@@ -1072,7 +1122,7 @@
           "kind": "room",
           "label": "Women’s Restroom",
           "x": 10.35,
-          "y": 14.745,
+          "y": 15.04,
           "w": 3.07,
           "h": 5.23,
           "destinationId": "F3_restroom_women"
@@ -1082,7 +1132,7 @@
           "kind": "room",
           "label": "Men’s Restroom",
           "x": 10.35,
-          "y": 85.33500000000001,
+          "y": 85.15,
           "w": 3.07,
           "h": 5.23,
           "destinationId": "F3_restroom_men"
@@ -1090,12 +1140,22 @@
         {
           "id": "area_F3_staff_room",
           "kind": "room",
-          "label": "Staff Room",
+          "label": "Staff Room (SCAD)",
           "x": 13.53,
-          "y": 14.59,
+          "y": 15.04,
           "w": 3.47,
           "h": 5.04,
           "destinationId": "F3_staff_room"
+        },
+        {
+          "id": "area_F3_staff_room_sclas",
+          "kind": "room",
+          "label": "Staff Room (SCLAS)",
+          "x": 13.53,
+          "y": 85.15,
+          "w": 3.47,
+          "h": 5.04,
+          "destinationId": "F3_staff_room_sclas"
         }
       ]
     },
@@ -1251,8 +1311,8 @@
           "id": "area_F4_stair_scad",
           "kind": "stairs",
           "label": "SCAD-side Staircase",
-          "x": 6.84,
-          "y": 6.629999999999999,
+          "x": 9.74,
+          "y": 6.63,
           "w": 2.3,
           "h": 5.46,
           "destinationId": "F4_stair_scad"
@@ -1261,7 +1321,7 @@
           "id": "area_F4_stair_centre",
           "kind": "stairs",
           "label": "Centre Staircase",
-          "x": 6.84,
+          "x": 9.74,
           "y": 55.42,
           "w": 2.3,
           "h": 5.46,
@@ -1271,8 +1331,8 @@
           "id": "area_F4_stair_sclas",
           "kind": "stairs",
           "label": "SCLAS-side Staircase",
-          "x": 6.84,
-          "y": 90.67999999999999,
+          "x": 9.74,
+          "y": 90.68,
           "w": 2.3,
           "h": 5.46,
           "destinationId": "F4_stair_sclas"
@@ -1282,7 +1342,7 @@
           "kind": "lift",
           "label": "Lift 1",
           "x": 10.35,
-          "y": 11.85,
+          "y": 12.15,
           "w": 3.26,
           "h": 2.79,
           "destinationId": "F4_lift_single"
@@ -1291,8 +1351,8 @@
           "id": "area_F4_lift_pair_a",
           "kind": "lift",
           "label": "Lift 2A",
-          "x": 10.35,
-          "y": 56.4,
+          "x": 12.15,
+          "y": 55.42,
           "w": 2.785,
           "h": 3.5,
           "destinationId": "F4_lift_pair_a"
@@ -1301,8 +1361,8 @@
           "id": "area_F4_lift_pair_b",
           "kind": "lift",
           "label": "Lift 2B",
-          "x": 13.13,
-          "y": 58.75,
+          "x": 14.935,
+          "y": 55.42,
           "w": 2.785,
           "h": 3.5,
           "destinationId": "F4_lift_pair_b"
@@ -1312,7 +1372,7 @@
           "kind": "room",
           "label": "Women’s Restroom",
           "x": 10.35,
-          "y": 14.745,
+          "y": 15.04,
           "w": 3.07,
           "h": 5.23,
           "destinationId": "F4_restroom_women"
@@ -1322,7 +1382,7 @@
           "kind": "room",
           "label": "Men’s Restroom",
           "x": 10.35,
-          "y": 85.33500000000001,
+          "y": 85.15,
           "w": 3.07,
           "h": 5.23,
           "destinationId": "F4_restroom_men"
@@ -1330,12 +1390,22 @@
         {
           "id": "area_F4_staff_room",
           "kind": "room",
-          "label": "Staff Room",
+          "label": "Staff Room (SCAD)",
           "x": 13.53,
-          "y": 14.59,
+          "y": 15.04,
           "w": 3.47,
           "h": 5.04,
           "destinationId": "F4_staff_room"
+        },
+        {
+          "id": "area_F4_staff_room_sclas",
+          "kind": "room",
+          "label": "Staff Room (SCLAS)",
+          "x": 13.53,
+          "y": 85.15,
+          "w": 3.47,
+          "h": 5.04,
+          "destinationId": "F4_staff_room_sclas"
         }
       ]
     },
@@ -1491,8 +1561,8 @@
           "id": "area_F5_stair_scad",
           "kind": "stairs",
           "label": "SCAD-side Staircase",
-          "x": 6.84,
-          "y": 6.629999999999999,
+          "x": 9.74,
+          "y": 6.63,
           "w": 2.3,
           "h": 5.46,
           "destinationId": "F5_stair_scad"
@@ -1501,7 +1571,7 @@
           "id": "area_F5_stair_centre",
           "kind": "stairs",
           "label": "Centre Staircase",
-          "x": 6.84,
+          "x": 9.74,
           "y": 55.42,
           "w": 2.3,
           "h": 5.46,
@@ -1511,8 +1581,8 @@
           "id": "area_F5_stair_sclas",
           "kind": "stairs",
           "label": "SCLAS-side Staircase",
-          "x": 6.84,
-          "y": 90.67999999999999,
+          "x": 9.74,
+          "y": 90.68,
           "w": 2.3,
           "h": 5.46,
           "destinationId": "F5_stair_sclas"
@@ -1522,7 +1592,7 @@
           "kind": "lift",
           "label": "Lift 1",
           "x": 10.35,
-          "y": 11.85,
+          "y": 12.15,
           "w": 3.26,
           "h": 2.79,
           "destinationId": "F5_lift_single"
@@ -1531,8 +1601,8 @@
           "id": "area_F5_lift_pair_a",
           "kind": "lift",
           "label": "Lift 2A",
-          "x": 10.35,
-          "y": 56.4,
+          "x": 12.15,
+          "y": 55.42,
           "w": 2.785,
           "h": 3.5,
           "destinationId": "F5_lift_pair_a"
@@ -1541,8 +1611,8 @@
           "id": "area_F5_lift_pair_b",
           "kind": "lift",
           "label": "Lift 2B",
-          "x": 13.13,
-          "y": 58.75,
+          "x": 14.935,
+          "y": 55.42,
           "w": 2.785,
           "h": 3.5,
           "destinationId": "F5_lift_pair_b"
@@ -1552,7 +1622,7 @@
           "kind": "room",
           "label": "Women’s Restroom",
           "x": 10.35,
-          "y": 14.745,
+          "y": 15.04,
           "w": 3.07,
           "h": 5.23,
           "destinationId": "F5_restroom_women"
@@ -1562,7 +1632,7 @@
           "kind": "room",
           "label": "Men’s Restroom",
           "x": 10.35,
-          "y": 85.33500000000001,
+          "y": 85.15,
           "w": 3.07,
           "h": 5.23,
           "destinationId": "F5_restroom_men"
@@ -1570,12 +1640,22 @@
         {
           "id": "area_F5_staff_room",
           "kind": "room",
-          "label": "Staff Room",
+          "label": "Staff Room (SCAD)",
           "x": 13.53,
-          "y": 14.59,
+          "y": 15.04,
           "w": 3.47,
           "h": 5.04,
           "destinationId": "F5_staff_room"
+        },
+        {
+          "id": "area_F5_staff_room_sclas",
+          "kind": "room",
+          "label": "Staff Room (SCLAS)",
+          "x": 13.53,
+          "y": 85.15,
+          "w": 3.47,
+          "h": 5.04,
+          "destinationId": "F5_staff_room_sclas"
         }
       ]
     }
@@ -1865,7 +1945,7 @@
       "id": "G_corridor_g_sclas_pr",
       "floorId": "G",
       "x": 7.995,
-      "y": 68.4,
+      "y": 100.69,
       "kind": "corridor",
       "label": "SCLAS PR junction"
     },
@@ -1873,7 +1953,7 @@
       "id": "G_door_g_sclas_pr",
       "floorId": "G",
       "x": 6.25,
-      "y": 68.4,
+      "y": 100.69,
       "kind": "door",
       "label": "SCLAS PR"
     },
@@ -3612,6 +3692,102 @@
       "y": 17.11,
       "kind": "door",
       "label": "Staff Room"
+    },
+    {
+      "id": "G_corridor_g_staff_room_sclas",
+      "floorId": "G",
+      "x": 7.995,
+      "y": 87.7,
+      "kind": "corridor",
+      "label": "Staff Room (SCLAS) junction"
+    },
+    {
+      "id": "G_door_G_staff_room_sclas",
+      "floorId": "G",
+      "x": 9.74,
+      "y": 87.7,
+      "kind": "door",
+      "label": "Staff Room (SCLAS)"
+    },
+    {
+      "id": "F1_corridor_f1_staff_room_sclas",
+      "floorId": "F1",
+      "x": 7.995,
+      "y": 87.7,
+      "kind": "corridor",
+      "label": "Staff Room (SCLAS) junction"
+    },
+    {
+      "id": "F1_door_F1_staff_room_sclas",
+      "floorId": "F1",
+      "x": 9.74,
+      "y": 87.7,
+      "kind": "door",
+      "label": "Staff Room (SCLAS)"
+    },
+    {
+      "id": "F2_corridor_f2_staff_room_sclas",
+      "floorId": "F2",
+      "x": 7.995,
+      "y": 87.7,
+      "kind": "corridor",
+      "label": "Staff Room (SCLAS) junction"
+    },
+    {
+      "id": "F2_door_F2_staff_room_sclas",
+      "floorId": "F2",
+      "x": 9.74,
+      "y": 87.7,
+      "kind": "door",
+      "label": "Staff Room (SCLAS)"
+    },
+    {
+      "id": "F3_corridor_f3_staff_room_sclas",
+      "floorId": "F3",
+      "x": 7.995,
+      "y": 87.7,
+      "kind": "corridor",
+      "label": "Staff Room (SCLAS) junction"
+    },
+    {
+      "id": "F3_door_F3_staff_room_sclas",
+      "floorId": "F3",
+      "x": 9.74,
+      "y": 87.7,
+      "kind": "door",
+      "label": "Staff Room (SCLAS)"
+    },
+    {
+      "id": "F4_corridor_f4_staff_room_sclas",
+      "floorId": "F4",
+      "x": 7.995,
+      "y": 87.7,
+      "kind": "corridor",
+      "label": "Staff Room (SCLAS) junction"
+    },
+    {
+      "id": "F4_door_F4_staff_room_sclas",
+      "floorId": "F4",
+      "x": 9.74,
+      "y": 87.7,
+      "kind": "door",
+      "label": "Staff Room (SCLAS)"
+    },
+    {
+      "id": "F5_corridor_f5_staff_room_sclas",
+      "floorId": "F5",
+      "x": 7.995,
+      "y": 87.7,
+      "kind": "corridor",
+      "label": "Staff Room (SCLAS) junction"
+    },
+    {
+      "id": "F5_door_F5_staff_room_sclas",
+      "floorId": "F5",
+      "x": 9.74,
+      "y": 87.7,
+      "kind": "door",
+      "label": "Staff Room (SCLAS)"
     }
   ],
   "edges": [
@@ -3791,28 +3967,8 @@
       "kind": "walk"
     },
     {
-      "a": "G_corridor_room_004",
-      "b": "G_corridor_g_sclas_pr",
-      "kind": "walk"
-    },
-    {
-      "a": "G_corridor_g_sclas_pr",
-      "b": "G_corridor_lab_005",
-      "kind": "walk"
-    },
-    {
-      "a": "G_corridor_lab_005",
-      "b": "G_corridor_g_restroom_men",
-      "kind": "walk"
-    },
-    {
       "a": "G_corridor_g_restroom_men",
       "b": "G_stair_sclas",
-      "kind": "walk"
-    },
-    {
-      "a": "G_stair_sclas",
-      "b": "G_sclas_entrance",
       "kind": "walk"
     },
     {
@@ -3998,11 +4154,6 @@
     {
       "a": "F1_corridor_room_105",
       "b": "F1_corridor_lab_106",
-      "kind": "walk"
-    },
-    {
-      "a": "F1_corridor_lab_106",
-      "b": "F1_corridor_f1_restroom_men",
       "kind": "walk"
     },
     {
@@ -4226,11 +4377,6 @@
       "kind": "walk"
     },
     {
-      "a": "F2_corridor_lab_206",
-      "b": "F2_corridor_f2_restroom_men",
-      "kind": "walk"
-    },
-    {
       "a": "F2_corridor_f2_restroom_men",
       "b": "F2_stair_sclas",
       "kind": "walk"
@@ -4436,11 +4582,6 @@
       "kind": "walk"
     },
     {
-      "a": "F3_corridor_room_307",
-      "b": "F3_corridor_f3_restroom_men",
-      "kind": "walk"
-    },
-    {
       "a": "F3_corridor_f3_restroom_men",
       "b": "F3_stair_sclas",
       "kind": "walk"
@@ -4633,11 +4774,6 @@
     {
       "a": "F4_corridor_lab_404",
       "b": "F4_corridor_room_407",
-      "kind": "walk"
-    },
-    {
-      "a": "F4_corridor_room_407",
-      "b": "F4_corridor_f4_restroom_men",
       "kind": "walk"
     },
     {
@@ -4836,11 +4972,6 @@
       "kind": "walk"
     },
     {
-      "a": "F5_corridor_room_507",
-      "b": "F5_corridor_f5_restroom_men",
-      "kind": "walk"
-    },
-    {
       "a": "F5_corridor_f5_restroom_men",
       "b": "F5_stair_sclas",
       "kind": "walk"
@@ -5004,6 +5135,111 @@
       "a": "F4_lift_pair_b",
       "b": "F5_lift_pair_b",
       "kind": "lift"
+    },
+    {
+      "a": "G_corridor_room_004",
+      "b": "G_corridor_lab_005",
+      "kind": "walk"
+    },
+    {
+      "a": "G_stair_sclas",
+      "b": "G_corridor_g_sclas_pr",
+      "kind": "walk"
+    },
+    {
+      "a": "G_corridor_g_sclas_pr",
+      "b": "G_sclas_entrance",
+      "kind": "walk"
+    },
+    {
+      "a": "G_corridor_lab_005",
+      "b": "G_corridor_g_staff_room_sclas",
+      "kind": "walk"
+    },
+    {
+      "a": "G_corridor_g_staff_room_sclas",
+      "b": "G_corridor_g_restroom_men",
+      "kind": "walk"
+    },
+    {
+      "a": "G_corridor_g_staff_room_sclas",
+      "b": "G_door_G_staff_room_sclas",
+      "kind": "walk"
+    },
+    {
+      "a": "F1_corridor_lab_106",
+      "b": "F1_corridor_f1_staff_room_sclas",
+      "kind": "walk"
+    },
+    {
+      "a": "F1_corridor_f1_staff_room_sclas",
+      "b": "F1_corridor_f1_restroom_men",
+      "kind": "walk"
+    },
+    {
+      "a": "F1_corridor_f1_staff_room_sclas",
+      "b": "F1_door_F1_staff_room_sclas",
+      "kind": "walk"
+    },
+    {
+      "a": "F2_corridor_lab_206",
+      "b": "F2_corridor_f2_staff_room_sclas",
+      "kind": "walk"
+    },
+    {
+      "a": "F2_corridor_f2_staff_room_sclas",
+      "b": "F2_corridor_f2_restroom_men",
+      "kind": "walk"
+    },
+    {
+      "a": "F2_corridor_f2_staff_room_sclas",
+      "b": "F2_door_F2_staff_room_sclas",
+      "kind": "walk"
+    },
+    {
+      "a": "F3_corridor_room_307",
+      "b": "F3_corridor_f3_staff_room_sclas",
+      "kind": "walk"
+    },
+    {
+      "a": "F3_corridor_f3_staff_room_sclas",
+      "b": "F3_corridor_f3_restroom_men",
+      "kind": "walk"
+    },
+    {
+      "a": "F3_corridor_f3_staff_room_sclas",
+      "b": "F3_door_F3_staff_room_sclas",
+      "kind": "walk"
+    },
+    {
+      "a": "F4_corridor_room_407",
+      "b": "F4_corridor_f4_staff_room_sclas",
+      "kind": "walk"
+    },
+    {
+      "a": "F4_corridor_f4_staff_room_sclas",
+      "b": "F4_corridor_f4_restroom_men",
+      "kind": "walk"
+    },
+    {
+      "a": "F4_corridor_f4_staff_room_sclas",
+      "b": "F4_door_F4_staff_room_sclas",
+      "kind": "walk"
+    },
+    {
+      "a": "F5_corridor_room_507",
+      "b": "F5_corridor_f5_staff_room_sclas",
+      "kind": "walk"
+    },
+    {
+      "a": "F5_corridor_f5_staff_room_sclas",
+      "b": "F5_corridor_f5_restroom_men",
+      "kind": "walk"
+    },
+    {
+      "a": "F5_corridor_f5_staff_room_sclas",
+      "b": "F5_door_F5_staff_room_sclas",
+      "kind": "walk"
     }
   ],
   "startPoints": [

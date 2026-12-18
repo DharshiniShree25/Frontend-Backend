@@ -195,6 +195,7 @@ namespace SCADNav.UI.Screens
             to.EnsureBuilt();
             to.gameObject.SetActive(true);
             to.transform.SetAsLastSibling();
+            if (!to.HasOpaqueBackground) _root.SetAppBackgroundVisible(false);
             try { to.OnShow(args); }
             catch (Exception e) { Debug.LogException(e); }
 
@@ -269,6 +270,7 @@ namespace SCADNav.UI.Screens
                     from.gameObject.SetActive(false);
                 }
                 to.transform.SetAsLastSibling();
+                _root.SetAppBackgroundVisible(to.HasOpaqueBackground);
                 _transitioning = false;
                 _root.BlockInput(false);
                 if (_pending != null)

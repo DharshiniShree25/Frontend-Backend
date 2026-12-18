@@ -148,10 +148,19 @@ namespace SCADNav.Navigation
         {
             if (walked < 0.5f) { walked = 0f; return; }
             int metres = Math.Max(1, (int)Math.Round(walked));
+            string startId = p[startIndex].id ?? "";
+            string text;
+            if (startId.EndsWith("_slide", StringComparison.Ordinal))
+                text = "Walk " + metres + " m up the entrance slide (ramp)";
+            else if (startId.EndsWith("_steps", StringComparison.Ordinal))
+                text = "Walk " + metres + " m up the entrance steps";
+            else
+                text = "Walk " + metres + " m" + (string.IsNullOrEmpty(corridor) ? "" : " along the " + corridor.ToLowerInvariant());
+
             route.steps.Add(new RouteStep
             {
                 kind = StepKind.Straight,
-                text = "Walk " + metres + " m" + (string.IsNullOrEmpty(corridor) ? "" : " along the " + corridor.ToLowerInvariant()),
+                text = text,
                 distance = walked,
                 floorId = p[startIndex].floorId,
                 pathIndex = startIndex
@@ -175,6 +184,12 @@ namespace SCADNav.Navigation
                 case "lift": return " towards the lift";
                 case "entrance": return " towards " + Label(n);
                 case "door": return " towards " + Label(n);
+                case "corridor":
+                    if (n.id != null && n.id.EndsWith("_hall", StringComparison.Ordinal))
+                        return " into the open hall";
+                    if (n.label != null && n.label.IndexOf("Main corridor", StringComparison.OrdinalIgnoreCase) >= 0)
+                        return " onto the main corridor";
+                    return string.IsNullOrEmpty(n.label) ? "" : " towards " + n.label;
                 default: return "";
             }
         }

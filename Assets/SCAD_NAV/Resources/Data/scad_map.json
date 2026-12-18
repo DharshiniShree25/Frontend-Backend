@@ -22,7 +22,7 @@
           "kind": "outline",
           "label": "",
           "x": 0,
-          "y": 0,
+          "y": 0.0,
           "w": 17,
           "h": 110.05,
           "destinationId": ""
@@ -42,7 +42,7 @@
           "kind": "room",
           "label": "Room 001",
           "x": 1.25,
-          "y": 33.135,
+          "y": 74.685,
           "w": 5.0,
           "h": 2.23,
           "destinationId": "room_001"
@@ -52,7 +52,7 @@
           "kind": "room",
           "label": "Room 002",
           "x": 1.25,
-          "y": 43.055,
+          "y": 64.765,
           "w": 5.0,
           "h": 2.23,
           "destinationId": "room_002"
@@ -62,7 +62,7 @@
           "kind": "room",
           "label": "Room 003",
           "x": 1.25,
-          "y": 53.055,
+          "y": 54.765,
           "w": 5.0,
           "h": 2.23,
           "destinationId": "room_003"
@@ -72,7 +72,7 @@
           "kind": "room",
           "label": "Room 004",
           "x": 1.25,
-          "y": 63.055,
+          "y": 44.765,
           "w": 5.0,
           "h": 2.23,
           "destinationId": "room_004"
@@ -82,7 +82,7 @@
           "kind": "room",
           "label": "Lab 001",
           "x": 1.25,
-          "y": 28.165000000000003,
+          "y": 79.655,
           "w": 5.0,
           "h": 2.23,
           "destinationId": "lab_001"
@@ -92,7 +92,7 @@
           "kind": "room",
           "label": "Lab 002",
           "x": 1.25,
-          "y": 38.055,
+          "y": 69.765,
           "w": 5.0,
           "h": 2.23,
           "destinationId": "lab_002"
@@ -102,7 +102,7 @@
           "kind": "room",
           "label": "Lab 003",
           "x": 1.25,
-          "y": 48.055,
+          "y": 59.765,
           "w": 5.0,
           "h": 2.23,
           "destinationId": "lab_003"
@@ -112,7 +112,7 @@
           "kind": "room",
           "label": "Lab 004",
           "x": 1.25,
-          "y": 58.055,
+          "y": 49.765,
           "w": 5.0,
           "h": 2.23,
           "destinationId": "lab_004"
@@ -122,7 +122,7 @@
           "kind": "room",
           "label": "Lab 005",
           "x": 1.25,
-          "y": 68.055,
+          "y": 39.765,
           "w": 5.0,
           "h": 2.23,
           "destinationId": "lab_005"
@@ -132,7 +132,7 @@
           "kind": "stairs",
           "label": "SCAD-side Staircase",
           "x": 9.74,
-          "y": 6.63,
+          "y": 97.96,
           "w": 2.3,
           "h": 5.46,
           "destinationId": "G_stair_scad"
@@ -142,7 +142,7 @@
           "kind": "stairs",
           "label": "Centre Staircase",
           "x": 9.74,
-          "y": 55.42,
+          "y": 49.17,
           "w": 2.3,
           "h": 5.46,
           "destinationId": "G_stair_centre"
@@ -152,7 +152,7 @@
           "kind": "stairs",
           "label": "SCLAS-side Staircase",
           "x": 9.74,
-          "y": 90.68,
+          "y": 13.91,
           "w": 2.3,
           "h": 5.46,
           "destinationId": "G_stair_sclas"
@@ -162,7 +162,7 @@
           "kind": "lift",
           "label": "Lift 1",
           "x": 10.35,
-          "y": 12.15,
+          "y": 95.11,
           "w": 3.26,
           "h": 2.79,
           "destinationId": "G_lift_single"
@@ -172,7 +172,7 @@
           "kind": "lift",
           "label": "Lift 2A",
           "x": 12.15,
-          "y": 55.42,
+          "y": 51.13,
           "w": 2.785,
           "h": 3.5,
           "destinationId": "G_lift_pair_a"
@@ -182,7 +182,7 @@
           "kind": "lift",
           "label": "Lift 2B",
           "x": 14.935,
-          "y": 55.42,
+          "y": 51.13,
           "w": 2.785,
           "h": 3.5,
           "destinationId": "G_lift_pair_b"
@@ -192,7 +192,7 @@
           "kind": "room",
           "label": "Women’s Restroom",
           "x": 10.35,
-          "y": 15.04,
+          "y": 89.78,
           "w": 3.07,
           "h": 5.23,
           "destinationId": "G_restroom_women"
@@ -202,7 +202,7 @@
           "kind": "room",
           "label": "Men’s Restroom",
           "x": 10.35,
-          "y": 85.15,
+          "y": 19.67,
           "w": 3.07,
           "h": 5.23,
           "destinationId": "G_restroom_men"
@@ -212,7 +212,7 @@
           "kind": "room",
           "label": "Staff Room (SCAD)",
           "x": 13.53,
-          "y": 15.04,
+          "y": 89.97,
           "w": 3.47,
           "h": 5.04,
           "destinationId": "G_staff_room"
@@ -222,7 +222,7 @@
           "kind": "room",
           "label": "SCLAS PR",
           "x": 1.54,
-          "y": 83.92,
+          "y": 9.36,
           "w": 4.71,
           "h": 16.77,
           "destinationId": "g_sclas_pr"
@@ -232,7 +232,7 @@
           "kind": "room",
           "label": "Open Hall",
           "x": 8.02,
-          "y": 0.0,
+          "y": 100.69,
           "w": 8.98,
           "h": 9.36,
           "destinationId": "g_open_hall"
@@ -242,7 +242,7 @@
           "kind": "entrance",
           "label": "SCAD Entrance",
           "x": 1.54,
-          "y": 0.0,
+          "y": 107.55,
           "w": 4.71,
           "h": 2.5,
           "destinationId": "g_scad_entrance"
@@ -252,7 +252,7 @@
           "kind": "entrance",
           "label": "SCLAS Entrance",
           "x": 1.54,
-          "y": 107.55,
+          "y": 0.0,
           "w": 4.71,
           "h": 2.5,
           "destinationId": "g_sclas_entrance"
@@ -261,8 +261,8 @@
           "id": "g_scad_slide",
           "kind": "entrance",
           "label": "SCAD slide · 1.17 m × 4.85 m",
-          "x": 6.25,
-          "y": 0,
+          "x": 8.58,
+          "y": 105.2,
           "w": 1.17,
           "h": 4.85,
           "destinationId": "g_scad_entrance"
@@ -271,8 +271,8 @@
           "id": "g_scad_steps",
           "kind": "stairs",
           "label": "Entrance steps · 1.3 m × 1.6 m",
-          "x": 10.4,
-          "y": 0.4,
+          "x": 6.25,
+          "y": 108.45,
           "w": 1.3,
           "h": 1.6,
           "destinationId": ""
@@ -282,7 +282,7 @@
           "kind": "entrance",
           "label": "SCLAS slide · 1.17 m × 4.85 m",
           "x": 6.25,
-          "y": 105.2,
+          "y": 0.0,
           "w": 1.17,
           "h": 4.85,
           "destinationId": "g_sclas_entrance"
@@ -291,8 +291,8 @@
           "id": "g_sclas_steps",
           "kind": "stairs",
           "label": "Entrance steps · 1.3 m × 1.6 m",
-          "x": 10.4,
-          "y": 108.35,
+          "x": 8.45,
+          "y": 0.0,
           "w": 1.3,
           "h": 1.6,
           "destinationId": ""
@@ -302,7 +302,7 @@
           "kind": "room",
           "label": "Open space",
           "x": 12.15,
-          "y": 6.63,
+          "y": 97.96,
           "w": 2.3,
           "h": 5.46,
           "destinationId": ""
@@ -312,7 +312,7 @@
           "kind": "room",
           "label": "Open space",
           "x": 12.15,
-          "y": 59.05,
+          "y": 45.54,
           "w": 2.3,
           "h": 5.46,
           "destinationId": ""
@@ -322,7 +322,7 @@
           "kind": "room",
           "label": "Open space",
           "x": 12.15,
-          "y": 90.68,
+          "y": 13.91,
           "w": 2.3,
           "h": 5.46,
           "destinationId": ""
@@ -332,7 +332,7 @@
           "kind": "room",
           "label": "Open space",
           "x": 13.55,
-          "y": 70.0,
+          "y": 35.54,
           "w": 2.22,
           "h": 4.51,
           "destinationId": ""
@@ -342,7 +342,7 @@
           "kind": "room",
           "label": "Staff Room (SCLAS)",
           "x": 13.53,
-          "y": 85.15,
+          "y": 19.86,
           "w": 3.47,
           "h": 5.04,
           "destinationId": "G_staff_room_sclas"
@@ -352,7 +352,7 @@
           "kind": "room",
           "label": "SCAD PR",
           "x": 1.54,
-          "y": 9.36,
+          "y": 83.92,
           "w": 4.71,
           "h": 16.77,
           "destinationId": "g_scad_pr"
@@ -362,7 +362,7 @@
           "kind": "room",
           "label": "SCLAS Open Hall",
           "x": 8.02,
-          "y": 100.69,
+          "y": 0.0,
           "w": 8.98,
           "h": 9.36,
           "destinationId": ""
@@ -382,7 +382,7 @@
           "kind": "outline",
           "label": "",
           "x": 0,
-          "y": 0,
+          "y": 0.0,
           "w": 17,
           "h": 110.05,
           "destinationId": ""
@@ -402,9 +402,9 @@
           "kind": "room",
           "label": "Room 101",
           "x": 1.25,
-          "y": 17.245,
+          "y": 90.74,
           "w": 5.0,
-          "h": 2.23,
+          "h": 1.9,
           "destinationId": "room_101"
         },
         {
@@ -412,7 +412,7 @@
           "kind": "room",
           "label": "Room 102",
           "x": 1.25,
-          "y": 30.455000000000002,
+          "y": 77.365,
           "w": 5.0,
           "h": 2.23,
           "destinationId": "room_102"
@@ -422,7 +422,7 @@
           "kind": "room",
           "label": "Room 103",
           "x": 1.25,
-          "y": 45.885,
+          "y": 61.935,
           "w": 5.0,
           "h": 2.23,
           "destinationId": "room_103"
@@ -432,7 +432,7 @@
           "kind": "room",
           "label": "Room 104",
           "x": 1.25,
-          "y": 61.324999999999996,
+          "y": 46.495,
           "w": 5.0,
           "h": 2.23,
           "destinationId": "room_104"
@@ -442,7 +442,7 @@
           "kind": "room",
           "label": "Room 105",
           "x": 1.25,
-          "y": 76.965,
+          "y": 30.855,
           "w": 5.0,
           "h": 2.23,
           "destinationId": "room_105"
@@ -452,7 +452,7 @@
           "kind": "room",
           "label": "Room 106",
           "x": 1.25,
-          "y": 92.36500000000001,
+          "y": 15.455,
           "w": 5.0,
           "h": 2.23,
           "destinationId": "room_106"
@@ -462,7 +462,7 @@
           "kind": "room",
           "label": "Lab 101",
           "x": 1.25,
-          "y": 13.805,
+          "y": 94.015,
           "w": 5.0,
           "h": 2.23,
           "destinationId": "lab_101"
@@ -472,9 +472,9 @@
           "kind": "room",
           "label": "Lab 102",
           "x": 1.25,
-          "y": 19.275000000000002,
+          "y": 88.71,
           "w": 5.0,
-          "h": 2.23,
+          "h": 1.9,
           "destinationId": "lab_102"
         },
         {
@@ -482,7 +482,7 @@
           "kind": "room",
           "label": "Lab 103",
           "x": 1.25,
-          "y": 41.665,
+          "y": 66.155,
           "w": 5.0,
           "h": 2.23,
           "destinationId": "lab_103"
@@ -492,7 +492,7 @@
           "kind": "room",
           "label": "Lab 104",
           "x": 1.25,
-          "y": 50.085,
+          "y": 57.735,
           "w": 5.0,
           "h": 2.23,
           "destinationId": "lab_104"
@@ -502,7 +502,7 @@
           "kind": "room",
           "label": "Lab 105",
           "x": 1.25,
-          "y": 72.61500000000001,
+          "y": 35.205,
           "w": 5.0,
           "h": 2.23,
           "destinationId": "lab_105"
@@ -512,7 +512,7 @@
           "kind": "room",
           "label": "Lab 106",
           "x": 1.25,
-          "y": 81.075,
+          "y": 26.745,
           "w": 5.0,
           "h": 2.23,
           "destinationId": "lab_106"
@@ -522,7 +522,7 @@
           "kind": "room",
           "label": "Lab 107",
           "x": 1.25,
-          "y": 96.415,
+          "y": 11.405,
           "w": 5.0,
           "h": 2.23,
           "destinationId": "lab_107"
@@ -532,7 +532,7 @@
           "kind": "stairs",
           "label": "SCAD-side Staircase",
           "x": 9.74,
-          "y": 6.63,
+          "y": 97.96,
           "w": 2.3,
           "h": 5.46,
           "destinationId": "F1_stair_scad"
@@ -542,7 +542,7 @@
           "kind": "stairs",
           "label": "Centre Staircase",
           "x": 9.74,
-          "y": 55.42,
+          "y": 49.17,
           "w": 2.3,
           "h": 5.46,
           "destinationId": "F1_stair_centre"
@@ -552,7 +552,7 @@
           "kind": "stairs",
           "label": "SCLAS-side Staircase",
           "x": 9.74,
-          "y": 90.68,
+          "y": 13.91,
           "w": 2.3,
           "h": 5.46,
           "destinationId": "F1_stair_sclas"
@@ -562,7 +562,7 @@
           "kind": "lift",
           "label": "Lift 1",
           "x": 10.35,
-          "y": 12.15,
+          "y": 95.11,
           "w": 3.26,
           "h": 2.79,
           "destinationId": "F1_lift_single"
@@ -572,7 +572,7 @@
           "kind": "lift",
           "label": "Lift 2A",
           "x": 12.15,
-          "y": 55.42,
+          "y": 51.13,
           "w": 2.785,
           "h": 3.5,
           "destinationId": "F1_lift_pair_a"
@@ -582,7 +582,7 @@
           "kind": "lift",
           "label": "Lift 2B",
           "x": 14.935,
-          "y": 55.42,
+          "y": 51.13,
           "w": 2.785,
           "h": 3.5,
           "destinationId": "F1_lift_pair_b"
@@ -592,7 +592,7 @@
           "kind": "room",
           "label": "Women’s Restroom",
           "x": 10.35,
-          "y": 15.04,
+          "y": 89.78,
           "w": 3.07,
           "h": 5.23,
           "destinationId": "F1_restroom_women"
@@ -602,7 +602,7 @@
           "kind": "room",
           "label": "Men’s Restroom",
           "x": 10.35,
-          "y": 85.15,
+          "y": 19.67,
           "w": 3.07,
           "h": 5.23,
           "destinationId": "F1_restroom_men"
@@ -612,7 +612,7 @@
           "kind": "room",
           "label": "Staff Room (SCAD)",
           "x": 13.53,
-          "y": 15.04,
+          "y": 89.97,
           "w": 3.47,
           "h": 5.04,
           "destinationId": "F1_staff_room"
@@ -622,7 +622,7 @@
           "kind": "room",
           "label": "Staff Room (SCLAS)",
           "x": 13.53,
-          "y": 85.15,
+          "y": 19.86,
           "w": 3.47,
           "h": 5.04,
           "destinationId": "F1_staff_room_sclas"
@@ -642,7 +642,7 @@
           "kind": "outline",
           "label": "",
           "x": 0,
-          "y": 0,
+          "y": 0.0,
           "w": 17,
           "h": 110.05,
           "destinationId": ""
@@ -662,7 +662,7 @@
           "kind": "room",
           "label": "Room 201",
           "x": 1.25,
-          "y": 8.245,
+          "y": 99.575,
           "w": 5.0,
           "h": 2.23,
           "destinationId": "room_201"
@@ -672,7 +672,7 @@
           "kind": "room",
           "label": "Room 202",
           "x": 1.25,
-          "y": 17.935000000000002,
+          "y": 89.885,
           "w": 5.0,
           "h": 2.23,
           "destinationId": "room_202"
@@ -682,7 +682,7 @@
           "kind": "room",
           "label": "Room 203",
           "x": 1.25,
-          "y": 32.765,
+          "y": 75.055,
           "w": 5.0,
           "h": 2.23,
           "destinationId": "room_203"
@@ -692,7 +692,7 @@
           "kind": "room",
           "label": "Room 204",
           "x": 1.25,
-          "y": 47.955,
+          "y": 59.865,
           "w": 5.0,
           "h": 2.23,
           "destinationId": "room_204"
@@ -702,7 +702,7 @@
           "kind": "room",
           "label": "Room 205",
           "x": 1.25,
-          "y": 63.135,
+          "y": 44.685,
           "w": 5.0,
           "h": 2.23,
           "destinationId": "room_205"
@@ -712,7 +712,7 @@
           "kind": "room",
           "label": "Room 206",
           "x": 1.25,
-          "y": 78.14500000000001,
+          "y": 29.675,
           "w": 5.0,
           "h": 2.23,
           "destinationId": "room_206"
@@ -722,7 +722,7 @@
           "kind": "room",
           "label": "Room 207",
           "x": 1.25,
-          "y": 93.245,
+          "y": 14.575,
           "w": 5.0,
           "h": 2.23,
           "destinationId": "room_207"
@@ -732,7 +732,7 @@
           "kind": "room",
           "label": "Room 208",
           "x": 1.25,
-          "y": 108.485,
+          "y": -0.665,
           "w": 5.0,
           "h": 2.23,
           "destinationId": "room_208"
@@ -742,7 +742,7 @@
           "kind": "room",
           "label": "Lab 201",
           "x": 1.25,
-          "y": 13.945,
+          "y": 93.875,
           "w": 5.0,
           "h": 2.23,
           "destinationId": "lab_201"
@@ -752,7 +752,7 @@
           "kind": "room",
           "label": "Lab 202",
           "x": 1.25,
-          "y": 21.965,
+          "y": 85.855,
           "w": 5.0,
           "h": 2.23,
           "destinationId": "lab_202"
@@ -762,7 +762,7 @@
           "kind": "room",
           "label": "Lab 203",
           "x": 1.25,
-          "y": 43.845,
+          "y": 63.975,
           "w": 5.0,
           "h": 2.23,
           "destinationId": "lab_203"
@@ -772,7 +772,7 @@
           "kind": "room",
           "label": "Lab 204",
           "x": 1.25,
-          "y": 51.995,
+          "y": 55.825,
           "w": 5.0,
           "h": 2.23,
           "destinationId": "lab_204"
@@ -782,7 +782,7 @@
           "kind": "room",
           "label": "Lab 205",
           "x": 1.25,
-          "y": 74.28500000000001,
+          "y": 33.535,
           "w": 5.0,
           "h": 2.23,
           "destinationId": "lab_205"
@@ -792,7 +792,7 @@
           "kind": "room",
           "label": "Lab 206",
           "x": 1.25,
-          "y": 82.14500000000001,
+          "y": 25.675,
           "w": 5.0,
           "h": 2.23,
           "destinationId": "lab_206"
@@ -802,7 +802,7 @@
           "kind": "room",
           "label": "Lab 207",
           "x": 1.25,
-          "y": 97.215,
+          "y": 10.605,
           "w": 5.0,
           "h": 2.23,
           "destinationId": "lab_207"
@@ -812,7 +812,7 @@
           "kind": "stairs",
           "label": "SCAD-side Staircase",
           "x": 9.74,
-          "y": 6.63,
+          "y": 97.96,
           "w": 2.3,
           "h": 5.46,
           "destinationId": "F2_stair_scad"
@@ -822,7 +822,7 @@
           "kind": "stairs",
           "label": "Centre Staircase",
           "x": 9.74,
-          "y": 55.42,
+          "y": 49.17,
           "w": 2.3,
           "h": 5.46,
           "destinationId": "F2_stair_centre"
@@ -832,7 +832,7 @@
           "kind": "stairs",
           "label": "SCLAS-side Staircase",
           "x": 9.74,
-          "y": 90.68,
+          "y": 13.91,
           "w": 2.3,
           "h": 5.46,
           "destinationId": "F2_stair_sclas"
@@ -842,7 +842,7 @@
           "kind": "lift",
           "label": "Lift 1",
           "x": 10.35,
-          "y": 12.15,
+          "y": 95.11,
           "w": 3.26,
           "h": 2.79,
           "destinationId": "F2_lift_single"
@@ -852,7 +852,7 @@
           "kind": "lift",
           "label": "Lift 2A",
           "x": 12.15,
-          "y": 55.42,
+          "y": 51.13,
           "w": 2.785,
           "h": 3.5,
           "destinationId": "F2_lift_pair_a"
@@ -862,7 +862,7 @@
           "kind": "lift",
           "label": "Lift 2B",
           "x": 14.935,
-          "y": 55.42,
+          "y": 51.13,
           "w": 2.785,
           "h": 3.5,
           "destinationId": "F2_lift_pair_b"
@@ -872,7 +872,7 @@
           "kind": "room",
           "label": "Women’s Restroom",
           "x": 10.35,
-          "y": 15.04,
+          "y": 89.78,
           "w": 3.07,
           "h": 5.23,
           "destinationId": "F2_restroom_women"
@@ -882,7 +882,7 @@
           "kind": "room",
           "label": "Men’s Restroom",
           "x": 10.35,
-          "y": 85.15,
+          "y": 19.67,
           "w": 3.07,
           "h": 5.23,
           "destinationId": "F2_restroom_men"
@@ -892,7 +892,7 @@
           "kind": "room",
           "label": "Staff Room (SCAD)",
           "x": 13.53,
-          "y": 15.04,
+          "y": 89.97,
           "w": 3.47,
           "h": 5.04,
           "destinationId": "F2_staff_room"
@@ -902,7 +902,7 @@
           "kind": "room",
           "label": "Staff Room (SCLAS)",
           "x": 13.53,
-          "y": 85.15,
+          "y": 19.86,
           "w": 3.47,
           "h": 5.04,
           "destinationId": "F2_staff_room_sclas"
@@ -922,7 +922,7 @@
           "kind": "outline",
           "label": "",
           "x": 0,
-          "y": 0,
+          "y": 0.0,
           "w": 17,
           "h": 110.05,
           "destinationId": ""
@@ -942,7 +942,7 @@
           "kind": "room",
           "label": "Room 301",
           "x": 1.25,
-          "y": 8.245,
+          "y": 99.575,
           "w": 5.0,
           "h": 2.23,
           "destinationId": "room_301"
@@ -952,7 +952,7 @@
           "kind": "room",
           "label": "Room 302",
           "x": 1.25,
-          "y": 17.635,
+          "y": 90.185,
           "w": 5.0,
           "h": 2.23,
           "destinationId": "room_302"
@@ -962,7 +962,7 @@
           "kind": "room",
           "label": "Room 303",
           "x": 1.25,
-          "y": 31.825,
+          "y": 75.995,
           "w": 5.0,
           "h": 2.23,
           "destinationId": "room_303"
@@ -972,7 +972,7 @@
           "kind": "room",
           "label": "Room 304",
           "x": 1.25,
-          "y": 45.055,
+          "y": 62.765,
           "w": 5.0,
           "h": 2.23,
           "destinationId": "room_304"
@@ -982,7 +982,7 @@
           "kind": "room",
           "label": "Room 305",
           "x": 1.25,
-          "y": 58.265,
+          "y": 49.555,
           "w": 5.0,
           "h": 2.23,
           "destinationId": "room_305"
@@ -992,7 +992,7 @@
           "kind": "room",
           "label": "Room 306",
           "x": 1.25,
-          "y": 71.605,
+          "y": 36.215,
           "w": 5.0,
           "h": 2.23,
           "destinationId": "room_306"
@@ -1002,7 +1002,7 @@
           "kind": "room",
           "label": "Room 307",
           "x": 1.25,
-          "y": 85.06500000000001,
+          "y": 22.755,
           "w": 5.0,
           "h": 2.23,
           "destinationId": "room_307"
@@ -1012,7 +1012,7 @@
           "kind": "room",
           "label": "Room 308",
           "x": 1.25,
-          "y": 95.89500000000001,
+          "y": 11.925,
           "w": 5.0,
           "h": 2.23,
           "destinationId": "room_308"
@@ -1022,7 +1022,7 @@
           "kind": "room",
           "label": "Lab 301",
           "x": 1.25,
-          "y": 24.755000000000003,
+          "y": 83.065,
           "w": 5.0,
           "h": 2.23,
           "destinationId": "lab_301"
@@ -1032,7 +1032,7 @@
           "kind": "room",
           "label": "Lab 302",
           "x": 1.25,
-          "y": 37.754999999999995,
+          "y": 70.065,
           "w": 5.0,
           "h": 2.23,
           "destinationId": "lab_302"
@@ -1042,7 +1042,7 @@
           "kind": "room",
           "label": "Lab 303",
           "x": 1.25,
-          "y": 65.61500000000001,
+          "y": 42.205,
           "w": 5.0,
           "h": 2.23,
           "destinationId": "lab_303"
@@ -1052,7 +1052,7 @@
           "kind": "room",
           "label": "Lab 304",
           "x": 1.25,
-          "y": 76.165,
+          "y": 31.655,
           "w": 5.0,
           "h": 2.23,
           "destinationId": "lab_304"
@@ -1062,7 +1062,7 @@
           "kind": "stairs",
           "label": "SCAD-side Staircase",
           "x": 9.74,
-          "y": 6.63,
+          "y": 97.96,
           "w": 2.3,
           "h": 5.46,
           "destinationId": "F3_stair_scad"
@@ -1072,7 +1072,7 @@
           "kind": "stairs",
           "label": "Centre Staircase",
           "x": 9.74,
-          "y": 55.42,
+          "y": 49.17,
           "w": 2.3,
           "h": 5.46,
           "destinationId": "F3_stair_centre"
@@ -1082,7 +1082,7 @@
           "kind": "stairs",
           "label": "SCLAS-side Staircase",
           "x": 9.74,
-          "y": 90.68,
+          "y": 13.91,
           "w": 2.3,
           "h": 5.46,
           "destinationId": "F3_stair_sclas"
@@ -1092,7 +1092,7 @@
           "kind": "lift",
           "label": "Lift 1",
           "x": 10.35,
-          "y": 12.15,
+          "y": 95.11,
           "w": 3.26,
           "h": 2.79,
           "destinationId": "F3_lift_single"
@@ -1102,7 +1102,7 @@
           "kind": "lift",
           "label": "Lift 2A",
           "x": 12.15,
-          "y": 55.42,
+          "y": 51.13,
           "w": 2.785,
           "h": 3.5,
           "destinationId": "F3_lift_pair_a"
@@ -1112,7 +1112,7 @@
           "kind": "lift",
           "label": "Lift 2B",
           "x": 14.935,
-          "y": 55.42,
+          "y": 51.13,
           "w": 2.785,
           "h": 3.5,
           "destinationId": "F3_lift_pair_b"
@@ -1122,7 +1122,7 @@
           "kind": "room",
           "label": "Women’s Restroom",
           "x": 10.35,
-          "y": 15.04,
+          "y": 89.78,
           "w": 3.07,
           "h": 5.23,
           "destinationId": "F3_restroom_women"
@@ -1132,7 +1132,7 @@
           "kind": "room",
           "label": "Men’s Restroom",
           "x": 10.35,
-          "y": 85.15,
+          "y": 19.67,
           "w": 3.07,
           "h": 5.23,
           "destinationId": "F3_restroom_men"
@@ -1142,7 +1142,7 @@
           "kind": "room",
           "label": "Staff Room (SCAD)",
           "x": 13.53,
-          "y": 15.04,
+          "y": 89.97,
           "w": 3.47,
           "h": 5.04,
           "destinationId": "F3_staff_room"
@@ -1152,7 +1152,7 @@
           "kind": "room",
           "label": "Staff Room (SCLAS)",
           "x": 13.53,
-          "y": 85.15,
+          "y": 19.86,
           "w": 3.47,
           "h": 5.04,
           "destinationId": "F3_staff_room_sclas"
@@ -1172,7 +1172,7 @@
           "kind": "outline",
           "label": "",
           "x": 0,
-          "y": 0,
+          "y": 0.0,
           "w": 17,
           "h": 110.05,
           "destinationId": ""
@@ -1192,7 +1192,7 @@
           "kind": "room",
           "label": "Room 401",
           "x": 1.25,
-          "y": 8.245,
+          "y": 99.575,
           "w": 5.0,
           "h": 2.23,
           "destinationId": "room_401"
@@ -1202,7 +1202,7 @@
           "kind": "room",
           "label": "Room 402",
           "x": 1.25,
-          "y": 17.635,
+          "y": 90.185,
           "w": 5.0,
           "h": 2.23,
           "destinationId": "room_402"
@@ -1212,7 +1212,7 @@
           "kind": "room",
           "label": "Room 403",
           "x": 1.25,
-          "y": 31.825,
+          "y": 75.995,
           "w": 5.0,
           "h": 2.23,
           "destinationId": "room_403"
@@ -1222,7 +1222,7 @@
           "kind": "room",
           "label": "Room 404",
           "x": 1.25,
-          "y": 45.055,
+          "y": 62.765,
           "w": 5.0,
           "h": 2.23,
           "destinationId": "room_404"
@@ -1232,7 +1232,7 @@
           "kind": "room",
           "label": "Room 405",
           "x": 1.25,
-          "y": 58.265,
+          "y": 49.555,
           "w": 5.0,
           "h": 2.23,
           "destinationId": "room_405"
@@ -1242,7 +1242,7 @@
           "kind": "room",
           "label": "Room 406",
           "x": 1.25,
-          "y": 71.605,
+          "y": 36.215,
           "w": 5.0,
           "h": 2.23,
           "destinationId": "room_406"
@@ -1252,7 +1252,7 @@
           "kind": "room",
           "label": "Room 407",
           "x": 1.25,
-          "y": 85.06500000000001,
+          "y": 22.755,
           "w": 5.0,
           "h": 2.23,
           "destinationId": "room_407"
@@ -1262,7 +1262,7 @@
           "kind": "room",
           "label": "Room 408",
           "x": 1.25,
-          "y": 95.89500000000001,
+          "y": 11.925,
           "w": 5.0,
           "h": 2.23,
           "destinationId": "room_408"
@@ -1272,7 +1272,7 @@
           "kind": "room",
           "label": "Lab 401",
           "x": 1.25,
-          "y": 24.755000000000003,
+          "y": 83.065,
           "w": 5.0,
           "h": 2.23,
           "destinationId": "lab_401"
@@ -1282,7 +1282,7 @@
           "kind": "room",
           "label": "Lab 402",
           "x": 1.25,
-          "y": 37.754999999999995,
+          "y": 70.065,
           "w": 5.0,
           "h": 2.23,
           "destinationId": "lab_402"
@@ -1292,7 +1292,7 @@
           "kind": "room",
           "label": "Lab 403",
           "x": 1.25,
-          "y": 65.61500000000001,
+          "y": 42.205,
           "w": 5.0,
           "h": 2.23,
           "destinationId": "lab_403"
@@ -1302,7 +1302,7 @@
           "kind": "room",
           "label": "Lab 404",
           "x": 1.25,
-          "y": 76.165,
+          "y": 31.655,
           "w": 5.0,
           "h": 2.23,
           "destinationId": "lab_404"
@@ -1312,7 +1312,7 @@
           "kind": "stairs",
           "label": "SCAD-side Staircase",
           "x": 9.74,
-          "y": 6.63,
+          "y": 97.96,
           "w": 2.3,
           "h": 5.46,
           "destinationId": "F4_stair_scad"
@@ -1322,7 +1322,7 @@
           "kind": "stairs",
           "label": "Centre Staircase",
           "x": 9.74,
-          "y": 55.42,
+          "y": 49.17,
           "w": 2.3,
           "h": 5.46,
           "destinationId": "F4_stair_centre"
@@ -1332,7 +1332,7 @@
           "kind": "stairs",
           "label": "SCLAS-side Staircase",
           "x": 9.74,
-          "y": 90.68,
+          "y": 13.91,
           "w": 2.3,
           "h": 5.46,
           "destinationId": "F4_stair_sclas"
@@ -1342,7 +1342,7 @@
           "kind": "lift",
           "label": "Lift 1",
           "x": 10.35,
-          "y": 12.15,
+          "y": 95.11,
           "w": 3.26,
           "h": 2.79,
           "destinationId": "F4_lift_single"
@@ -1352,7 +1352,7 @@
           "kind": "lift",
           "label": "Lift 2A",
           "x": 12.15,
-          "y": 55.42,
+          "y": 51.13,
           "w": 2.785,
           "h": 3.5,
           "destinationId": "F4_lift_pair_a"
@@ -1362,7 +1362,7 @@
           "kind": "lift",
           "label": "Lift 2B",
           "x": 14.935,
-          "y": 55.42,
+          "y": 51.13,
           "w": 2.785,
           "h": 3.5,
           "destinationId": "F4_lift_pair_b"
@@ -1372,7 +1372,7 @@
           "kind": "room",
           "label": "Women’s Restroom",
           "x": 10.35,
-          "y": 15.04,
+          "y": 89.78,
           "w": 3.07,
           "h": 5.23,
           "destinationId": "F4_restroom_women"
@@ -1382,7 +1382,7 @@
           "kind": "room",
           "label": "Men’s Restroom",
           "x": 10.35,
-          "y": 85.15,
+          "y": 19.67,
           "w": 3.07,
           "h": 5.23,
           "destinationId": "F4_restroom_men"
@@ -1392,7 +1392,7 @@
           "kind": "room",
           "label": "Staff Room (SCAD)",
           "x": 13.53,
-          "y": 15.04,
+          "y": 89.97,
           "w": 3.47,
           "h": 5.04,
           "destinationId": "F4_staff_room"
@@ -1402,7 +1402,7 @@
           "kind": "room",
           "label": "Staff Room (SCLAS)",
           "x": 13.53,
-          "y": 85.15,
+          "y": 19.86,
           "w": 3.47,
           "h": 5.04,
           "destinationId": "F4_staff_room_sclas"
@@ -1422,7 +1422,7 @@
           "kind": "outline",
           "label": "",
           "x": 0,
-          "y": 0,
+          "y": 0.0,
           "w": 17,
           "h": 110.05,
           "destinationId": ""
@@ -1442,7 +1442,7 @@
           "kind": "room",
           "label": "Room 501",
           "x": 1.25,
-          "y": 8.245,
+          "y": 99.575,
           "w": 5.0,
           "h": 2.23,
           "destinationId": "room_501"
@@ -1452,7 +1452,7 @@
           "kind": "room",
           "label": "Room 502",
           "x": 1.25,
-          "y": 17.635,
+          "y": 90.185,
           "w": 5.0,
           "h": 2.23,
           "destinationId": "room_502"
@@ -1462,7 +1462,7 @@
           "kind": "room",
           "label": "Room 503",
           "x": 1.25,
-          "y": 31.825,
+          "y": 75.995,
           "w": 5.0,
           "h": 2.23,
           "destinationId": "room_503"
@@ -1472,7 +1472,7 @@
           "kind": "room",
           "label": "Room 504",
           "x": 1.25,
-          "y": 45.055,
+          "y": 62.765,
           "w": 5.0,
           "h": 2.23,
           "destinationId": "room_504"
@@ -1482,7 +1482,7 @@
           "kind": "room",
           "label": "Room 505",
           "x": 1.25,
-          "y": 58.265,
+          "y": 49.555,
           "w": 5.0,
           "h": 2.23,
           "destinationId": "room_505"
@@ -1492,7 +1492,7 @@
           "kind": "room",
           "label": "Room 506",
           "x": 1.25,
-          "y": 71.605,
+          "y": 36.215,
           "w": 5.0,
           "h": 2.23,
           "destinationId": "room_506"
@@ -1502,7 +1502,7 @@
           "kind": "room",
           "label": "Room 507",
           "x": 1.25,
-          "y": 85.06500000000001,
+          "y": 22.755,
           "w": 5.0,
           "h": 2.23,
           "destinationId": "room_507"
@@ -1512,7 +1512,7 @@
           "kind": "room",
           "label": "Room 508",
           "x": 1.25,
-          "y": 95.89500000000001,
+          "y": 11.925,
           "w": 5.0,
           "h": 2.23,
           "destinationId": "room_508"
@@ -1522,7 +1522,7 @@
           "kind": "room",
           "label": "Lab 501",
           "x": 1.25,
-          "y": 24.755000000000003,
+          "y": 83.065,
           "w": 5.0,
           "h": 2.23,
           "destinationId": "lab_501"
@@ -1532,7 +1532,7 @@
           "kind": "room",
           "label": "Lab 502",
           "x": 1.25,
-          "y": 37.754999999999995,
+          "y": 70.065,
           "w": 5.0,
           "h": 2.23,
           "destinationId": "lab_502"
@@ -1542,7 +1542,7 @@
           "kind": "room",
           "label": "Lab 503",
           "x": 1.25,
-          "y": 65.61500000000001,
+          "y": 42.205,
           "w": 5.0,
           "h": 2.23,
           "destinationId": "lab_503"
@@ -1552,7 +1552,7 @@
           "kind": "room",
           "label": "Lab 504",
           "x": 1.25,
-          "y": 76.165,
+          "y": 31.655,
           "w": 5.0,
           "h": 2.23,
           "destinationId": "lab_504"
@@ -1562,7 +1562,7 @@
           "kind": "stairs",
           "label": "SCAD-side Staircase",
           "x": 9.74,
-          "y": 6.63,
+          "y": 97.96,
           "w": 2.3,
           "h": 5.46,
           "destinationId": "F5_stair_scad"
@@ -1572,7 +1572,7 @@
           "kind": "stairs",
           "label": "Centre Staircase",
           "x": 9.74,
-          "y": 55.42,
+          "y": 49.17,
           "w": 2.3,
           "h": 5.46,
           "destinationId": "F5_stair_centre"
@@ -1582,7 +1582,7 @@
           "kind": "stairs",
           "label": "SCLAS-side Staircase",
           "x": 9.74,
-          "y": 90.68,
+          "y": 13.91,
           "w": 2.3,
           "h": 5.46,
           "destinationId": "F5_stair_sclas"
@@ -1592,7 +1592,7 @@
           "kind": "lift",
           "label": "Lift 1",
           "x": 10.35,
-          "y": 12.15,
+          "y": 95.11,
           "w": 3.26,
           "h": 2.79,
           "destinationId": "F5_lift_single"
@@ -1602,7 +1602,7 @@
           "kind": "lift",
           "label": "Lift 2A",
           "x": 12.15,
-          "y": 55.42,
+          "y": 51.13,
           "w": 2.785,
           "h": 3.5,
           "destinationId": "F5_lift_pair_a"
@@ -1612,7 +1612,7 @@
           "kind": "lift",
           "label": "Lift 2B",
           "x": 14.935,
-          "y": 55.42,
+          "y": 51.13,
           "w": 2.785,
           "h": 3.5,
           "destinationId": "F5_lift_pair_b"
@@ -1622,7 +1622,7 @@
           "kind": "room",
           "label": "Women’s Restroom",
           "x": 10.35,
-          "y": 15.04,
+          "y": 89.78,
           "w": 3.07,
           "h": 5.23,
           "destinationId": "F5_restroom_women"
@@ -1632,7 +1632,7 @@
           "kind": "room",
           "label": "Men’s Restroom",
           "x": 10.35,
-          "y": 85.15,
+          "y": 19.67,
           "w": 3.07,
           "h": 5.23,
           "destinationId": "F5_restroom_men"
@@ -1642,7 +1642,7 @@
           "kind": "room",
           "label": "Staff Room (SCAD)",
           "x": 13.53,
-          "y": 15.04,
+          "y": 89.97,
           "w": 3.47,
           "h": 5.04,
           "destinationId": "F5_staff_room"
@@ -1652,7 +1652,7 @@
           "kind": "room",
           "label": "Staff Room (SCLAS)",
           "x": 13.53,
-          "y": 85.15,
+          "y": 19.86,
           "w": 3.47,
           "h": 5.04,
           "destinationId": "F5_staff_room_sclas"
@@ -1665,7 +1665,7 @@
       "id": "G_corridor_room_001",
       "floorId": "G",
       "x": 7.995,
-      "y": 34.25,
+      "y": 75.8,
       "kind": "corridor",
       "label": "Room 001 junction"
     },
@@ -1673,7 +1673,7 @@
       "id": "G_door_room_001",
       "floorId": "G",
       "x": 6.25,
-      "y": 34.25,
+      "y": 75.8,
       "kind": "door",
       "label": "Room 001"
     },
@@ -1681,7 +1681,7 @@
       "id": "G_corridor_room_002",
       "floorId": "G",
       "x": 7.995,
-      "y": 44.17,
+      "y": 65.88,
       "kind": "corridor",
       "label": "Room 002 junction"
     },
@@ -1689,7 +1689,7 @@
       "id": "G_door_room_002",
       "floorId": "G",
       "x": 6.25,
-      "y": 44.17,
+      "y": 65.88,
       "kind": "door",
       "label": "Room 002"
     },
@@ -1697,7 +1697,7 @@
       "id": "G_corridor_room_003",
       "floorId": "G",
       "x": 7.995,
-      "y": 54.17,
+      "y": 55.88,
       "kind": "corridor",
       "label": "Room 003 junction"
     },
@@ -1705,7 +1705,7 @@
       "id": "G_door_room_003",
       "floorId": "G",
       "x": 6.25,
-      "y": 54.17,
+      "y": 55.88,
       "kind": "door",
       "label": "Room 003"
     },
@@ -1713,7 +1713,7 @@
       "id": "G_corridor_room_004",
       "floorId": "G",
       "x": 7.995,
-      "y": 64.17,
+      "y": 45.88,
       "kind": "corridor",
       "label": "Room 004 junction"
     },
@@ -1721,7 +1721,7 @@
       "id": "G_door_room_004",
       "floorId": "G",
       "x": 6.25,
-      "y": 64.17,
+      "y": 45.88,
       "kind": "door",
       "label": "Room 004"
     },
@@ -1729,7 +1729,7 @@
       "id": "G_corridor_lab_001",
       "floorId": "G",
       "x": 7.995,
-      "y": 29.28,
+      "y": 80.77,
       "kind": "corridor",
       "label": "Lab 001 junction"
     },
@@ -1737,7 +1737,7 @@
       "id": "G_door_lab_001",
       "floorId": "G",
       "x": 6.25,
-      "y": 29.28,
+      "y": 80.77,
       "kind": "door",
       "label": "Lab 001"
     },
@@ -1745,7 +1745,7 @@
       "id": "G_corridor_lab_002",
       "floorId": "G",
       "x": 7.995,
-      "y": 39.17,
+      "y": 70.88,
       "kind": "corridor",
       "label": "Lab 002 junction"
     },
@@ -1753,7 +1753,7 @@
       "id": "G_door_lab_002",
       "floorId": "G",
       "x": 6.25,
-      "y": 39.17,
+      "y": 70.88,
       "kind": "door",
       "label": "Lab 002"
     },
@@ -1761,7 +1761,7 @@
       "id": "G_corridor_lab_003",
       "floorId": "G",
       "x": 7.995,
-      "y": 49.17,
+      "y": 60.88,
       "kind": "corridor",
       "label": "Lab 003 junction"
     },
@@ -1769,7 +1769,7 @@
       "id": "G_door_lab_003",
       "floorId": "G",
       "x": 6.25,
-      "y": 49.17,
+      "y": 60.88,
       "kind": "door",
       "label": "Lab 003"
     },
@@ -1777,7 +1777,7 @@
       "id": "G_corridor_lab_004",
       "floorId": "G",
       "x": 7.995,
-      "y": 59.17,
+      "y": 50.88,
       "kind": "corridor",
       "label": "Lab 004 junction"
     },
@@ -1785,7 +1785,7 @@
       "id": "G_door_lab_004",
       "floorId": "G",
       "x": 6.25,
-      "y": 59.17,
+      "y": 50.88,
       "kind": "door",
       "label": "Lab 004"
     },
@@ -1793,7 +1793,7 @@
       "id": "G_corridor_lab_005",
       "floorId": "G",
       "x": 7.995,
-      "y": 69.17,
+      "y": 40.88,
       "kind": "corridor",
       "label": "Lab 005 junction"
     },
@@ -1801,7 +1801,7 @@
       "id": "G_door_lab_005",
       "floorId": "G",
       "x": 6.25,
-      "y": 69.17,
+      "y": 40.88,
       "kind": "door",
       "label": "Lab 005"
     },
@@ -1809,7 +1809,7 @@
       "id": "G_stair_scad",
       "floorId": "G",
       "x": 7.995,
-      "y": 9.36,
+      "y": 100.69,
       "kind": "stairs",
       "label": "SCAD-side Staircase"
     },
@@ -1817,7 +1817,7 @@
       "id": "G_stair_centre",
       "floorId": "G",
       "x": 7.995,
-      "y": 58.15,
+      "y": 51.9,
       "kind": "stairs",
       "label": "Centre Staircase"
     },
@@ -1825,7 +1825,7 @@
       "id": "G_stair_sclas",
       "floorId": "G",
       "x": 7.995,
-      "y": 93.41,
+      "y": 16.64,
       "kind": "stairs",
       "label": "SCLAS-side Staircase"
     },
@@ -1833,7 +1833,7 @@
       "id": "G_corridor_access_lift_single",
       "floorId": "G",
       "x": 7.995,
-      "y": 13.245,
+      "y": 96.805,
       "kind": "corridor",
       "label": "Lift 1 lobby"
     },
@@ -1841,7 +1841,7 @@
       "id": "G_lift_single",
       "floorId": "G",
       "x": 11.98,
-      "y": 13.245,
+      "y": 96.805,
       "kind": "lift",
       "label": "Lift 1"
     },
@@ -1849,7 +1849,7 @@
       "id": "G_corridor_access_lift_pair_a",
       "floorId": "G",
       "x": 7.995,
-      "y": 58.15,
+      "y": 51.9,
       "kind": "corridor",
       "label": "Lift 2A lobby"
     },
@@ -1857,7 +1857,7 @@
       "id": "G_lift_pair_a",
       "floorId": "G",
       "x": 11.7425,
-      "y": 58.15,
+      "y": 51.9,
       "kind": "lift",
       "label": "Lift 2A"
     },
@@ -1865,7 +1865,7 @@
       "id": "G_corridor_access_lift_pair_b",
       "floorId": "G",
       "x": 7.995,
-      "y": 60.5,
+      "y": 49.55,
       "kind": "corridor",
       "label": "Lift 2B lobby"
     },
@@ -1873,7 +1873,7 @@
       "id": "G_lift_pair_b",
       "floorId": "G",
       "x": 14.5275,
-      "y": 60.5,
+      "y": 49.55,
       "kind": "lift",
       "label": "Lift 2B"
     },
@@ -1881,7 +1881,7 @@
       "id": "G_corridor_g_restroom_women",
       "floorId": "G",
       "x": 7.995,
-      "y": 17.36,
+      "y": 92.69,
       "kind": "corridor",
       "label": "Women’s Restroom junction"
     },
@@ -1889,7 +1889,7 @@
       "id": "G_door_G_restroom_women",
       "floorId": "G",
       "x": 9.74,
-      "y": 17.36,
+      "y": 92.69,
       "kind": "door",
       "label": "Women’s Restroom"
     },
@@ -1897,7 +1897,7 @@
       "id": "G_corridor_g_restroom_men",
       "floorId": "G",
       "x": 7.995,
-      "y": 87.95,
+      "y": 22.1,
       "kind": "corridor",
       "label": "Men’s Restroom junction"
     },
@@ -1905,7 +1905,7 @@
       "id": "G_door_G_restroom_men",
       "floorId": "G",
       "x": 9.74,
-      "y": 87.95,
+      "y": 22.1,
       "kind": "door",
       "label": "Men’s Restroom"
     },
@@ -1913,7 +1913,7 @@
       "id": "G_corridor_g_staff_room",
       "floorId": "G",
       "x": 7.995,
-      "y": 17.11,
+      "y": 92.94,
       "kind": "corridor",
       "label": "Staff Room junction"
     },
@@ -1921,7 +1921,7 @@
       "id": "G_door_G_staff_room",
       "floorId": "G",
       "x": 9.74,
-      "y": 17.11,
+      "y": 92.94,
       "kind": "door",
       "label": "Staff Room"
     },
@@ -1929,7 +1929,7 @@
       "id": "G_corridor_g_scad_pr",
       "floorId": "G",
       "x": 7.995,
-      "y": 9.36,
+      "y": 100.69,
       "kind": "corridor",
       "label": "SCAD PR junction"
     },
@@ -1937,7 +1937,7 @@
       "id": "G_door_g_scad_pr",
       "floorId": "G",
       "x": 6.25,
-      "y": 9.36,
+      "y": 100.69,
       "kind": "door",
       "label": "SCAD PR"
     },
@@ -1945,7 +1945,7 @@
       "id": "G_corridor_g_sclas_pr",
       "floorId": "G",
       "x": 7.995,
-      "y": 100.69,
+      "y": 9.36,
       "kind": "corridor",
       "label": "SCLAS PR junction"
     },
@@ -1953,7 +1953,7 @@
       "id": "G_door_g_sclas_pr",
       "floorId": "G",
       "x": 6.25,
-      "y": 100.69,
+      "y": 9.36,
       "kind": "door",
       "label": "SCLAS PR"
     },
@@ -1961,7 +1961,7 @@
       "id": "G_corridor_g_open_hall",
       "floorId": "G",
       "x": 7.995,
-      "y": 4.0,
+      "y": 106.05,
       "kind": "corridor",
       "label": "Open Hall junction"
     },
@@ -1969,7 +1969,7 @@
       "id": "G_door_g_open_hall",
       "floorId": "G",
       "x": 9.74,
-      "y": 4.0,
+      "y": 106.05,
       "kind": "door",
       "label": "Open Hall"
     },
@@ -1977,7 +1977,7 @@
       "id": "G_scad_entrance",
       "floorId": "G",
       "x": 7.995,
-      "y": 0.0,
+      "y": 110.05,
       "kind": "entrance",
       "label": "SCAD Entrance"
     },
@@ -1985,7 +1985,7 @@
       "id": "G_sclas_entrance",
       "floorId": "G",
       "x": 7.995,
-      "y": 110.05,
+      "y": 0.0,
       "kind": "entrance",
       "label": "SCLAS Entrance"
     },
@@ -1993,7 +1993,7 @@
       "id": "F1_scad_edge",
       "floorId": "F1",
       "x": 7.995,
-      "y": 0.0,
+      "y": 110.05,
       "kind": "corridor",
       "label": "SCAD-side corridor end"
     },
@@ -2001,7 +2001,7 @@
       "id": "F1_sclas_edge",
       "floorId": "F1",
       "x": 7.995,
-      "y": 110.05,
+      "y": 0.0,
       "kind": "corridor",
       "label": "SCLAS-side corridor end"
     },
@@ -2009,7 +2009,7 @@
       "id": "F1_corridor_room_101",
       "floorId": "F1",
       "x": 7.995,
-      "y": 18.36,
+      "y": 91.69,
       "kind": "corridor",
       "label": "Room 101 junction"
     },
@@ -2017,7 +2017,7 @@
       "id": "F1_door_room_101",
       "floorId": "F1",
       "x": 6.25,
-      "y": 18.36,
+      "y": 91.69,
       "kind": "door",
       "label": "Room 101"
     },
@@ -2025,7 +2025,7 @@
       "id": "F1_corridor_room_102",
       "floorId": "F1",
       "x": 7.995,
-      "y": 31.57,
+      "y": 78.48,
       "kind": "corridor",
       "label": "Room 102 junction"
     },
@@ -2033,7 +2033,7 @@
       "id": "F1_door_room_102",
       "floorId": "F1",
       "x": 6.25,
-      "y": 31.57,
+      "y": 78.48,
       "kind": "door",
       "label": "Room 102"
     },
@@ -2041,7 +2041,7 @@
       "id": "F1_corridor_room_103",
       "floorId": "F1",
       "x": 7.995,
-      "y": 47.0,
+      "y": 63.05,
       "kind": "corridor",
       "label": "Room 103 junction"
     },
@@ -2049,7 +2049,7 @@
       "id": "F1_door_room_103",
       "floorId": "F1",
       "x": 6.25,
-      "y": 47.0,
+      "y": 63.05,
       "kind": "door",
       "label": "Room 103"
     },
@@ -2057,7 +2057,7 @@
       "id": "F1_corridor_room_104",
       "floorId": "F1",
       "x": 7.995,
-      "y": 62.44,
+      "y": 47.61,
       "kind": "corridor",
       "label": "Room 104 junction"
     },
@@ -2065,7 +2065,7 @@
       "id": "F1_door_room_104",
       "floorId": "F1",
       "x": 6.25,
-      "y": 62.44,
+      "y": 47.61,
       "kind": "door",
       "label": "Room 104"
     },
@@ -2073,7 +2073,7 @@
       "id": "F1_corridor_room_105",
       "floorId": "F1",
       "x": 7.995,
-      "y": 78.08,
+      "y": 31.97,
       "kind": "corridor",
       "label": "Room 105 junction"
     },
@@ -2081,7 +2081,7 @@
       "id": "F1_door_room_105",
       "floorId": "F1",
       "x": 6.25,
-      "y": 78.08,
+      "y": 31.97,
       "kind": "door",
       "label": "Room 105"
     },
@@ -2089,7 +2089,7 @@
       "id": "F1_corridor_room_106",
       "floorId": "F1",
       "x": 7.995,
-      "y": 93.48,
+      "y": 16.57,
       "kind": "corridor",
       "label": "Room 106 junction"
     },
@@ -2097,7 +2097,7 @@
       "id": "F1_door_room_106",
       "floorId": "F1",
       "x": 6.25,
-      "y": 93.48,
+      "y": 16.57,
       "kind": "door",
       "label": "Room 106"
     },
@@ -2105,7 +2105,7 @@
       "id": "F1_corridor_lab_101",
       "floorId": "F1",
       "x": 7.995,
-      "y": 14.92,
+      "y": 95.13,
       "kind": "corridor",
       "label": "Lab 101 junction"
     },
@@ -2113,7 +2113,7 @@
       "id": "F1_door_lab_101",
       "floorId": "F1",
       "x": 6.25,
-      "y": 14.92,
+      "y": 95.13,
       "kind": "door",
       "label": "Lab 101"
     },
@@ -2121,7 +2121,7 @@
       "id": "F1_corridor_lab_102",
       "floorId": "F1",
       "x": 7.995,
-      "y": 20.39,
+      "y": 89.66,
       "kind": "corridor",
       "label": "Lab 102 junction"
     },
@@ -2129,7 +2129,7 @@
       "id": "F1_door_lab_102",
       "floorId": "F1",
       "x": 6.25,
-      "y": 20.39,
+      "y": 89.66,
       "kind": "door",
       "label": "Lab 102"
     },
@@ -2137,7 +2137,7 @@
       "id": "F1_corridor_lab_103",
       "floorId": "F1",
       "x": 7.995,
-      "y": 42.78,
+      "y": 67.27,
       "kind": "corridor",
       "label": "Lab 103 junction"
     },
@@ -2145,7 +2145,7 @@
       "id": "F1_door_lab_103",
       "floorId": "F1",
       "x": 6.25,
-      "y": 42.78,
+      "y": 67.27,
       "kind": "door",
       "label": "Lab 103"
     },
@@ -2153,7 +2153,7 @@
       "id": "F1_corridor_lab_104",
       "floorId": "F1",
       "x": 7.995,
-      "y": 51.2,
+      "y": 58.85,
       "kind": "corridor",
       "label": "Lab 104 junction"
     },
@@ -2161,7 +2161,7 @@
       "id": "F1_door_lab_104",
       "floorId": "F1",
       "x": 6.25,
-      "y": 51.2,
+      "y": 58.85,
       "kind": "door",
       "label": "Lab 104"
     },
@@ -2169,7 +2169,7 @@
       "id": "F1_corridor_lab_105",
       "floorId": "F1",
       "x": 7.995,
-      "y": 73.73,
+      "y": 36.32,
       "kind": "corridor",
       "label": "Lab 105 junction"
     },
@@ -2177,7 +2177,7 @@
       "id": "F1_door_lab_105",
       "floorId": "F1",
       "x": 6.25,
-      "y": 73.73,
+      "y": 36.32,
       "kind": "door",
       "label": "Lab 105"
     },
@@ -2185,7 +2185,7 @@
       "id": "F1_corridor_lab_106",
       "floorId": "F1",
       "x": 7.995,
-      "y": 82.19,
+      "y": 27.86,
       "kind": "corridor",
       "label": "Lab 106 junction"
     },
@@ -2193,7 +2193,7 @@
       "id": "F1_door_lab_106",
       "floorId": "F1",
       "x": 6.25,
-      "y": 82.19,
+      "y": 27.86,
       "kind": "door",
       "label": "Lab 106"
     },
@@ -2201,7 +2201,7 @@
       "id": "F1_corridor_lab_107",
       "floorId": "F1",
       "x": 7.995,
-      "y": 97.53,
+      "y": 12.52,
       "kind": "corridor",
       "label": "Lab 107 junction"
     },
@@ -2209,7 +2209,7 @@
       "id": "F1_door_lab_107",
       "floorId": "F1",
       "x": 6.25,
-      "y": 97.53,
+      "y": 12.52,
       "kind": "door",
       "label": "Lab 107"
     },
@@ -2217,7 +2217,7 @@
       "id": "F1_stair_scad",
       "floorId": "F1",
       "x": 7.995,
-      "y": 9.36,
+      "y": 100.69,
       "kind": "stairs",
       "label": "SCAD-side Staircase"
     },
@@ -2225,7 +2225,7 @@
       "id": "F1_stair_centre",
       "floorId": "F1",
       "x": 7.995,
-      "y": 58.15,
+      "y": 51.9,
       "kind": "stairs",
       "label": "Centre Staircase"
     },
@@ -2233,7 +2233,7 @@
       "id": "F1_stair_sclas",
       "floorId": "F1",
       "x": 7.995,
-      "y": 93.41,
+      "y": 16.64,
       "kind": "stairs",
       "label": "SCLAS-side Staircase"
     },
@@ -2241,7 +2241,7 @@
       "id": "F1_corridor_access_lift_single",
       "floorId": "F1",
       "x": 7.995,
-      "y": 13.245,
+      "y": 96.805,
       "kind": "corridor",
       "label": "Lift 1 lobby"
     },
@@ -2249,7 +2249,7 @@
       "id": "F1_lift_single",
       "floorId": "F1",
       "x": 11.98,
-      "y": 13.245,
+      "y": 96.805,
       "kind": "lift",
       "label": "Lift 1"
     },
@@ -2257,7 +2257,7 @@
       "id": "F1_corridor_access_lift_pair_a",
       "floorId": "F1",
       "x": 7.995,
-      "y": 58.15,
+      "y": 51.9,
       "kind": "corridor",
       "label": "Lift 2A lobby"
     },
@@ -2265,7 +2265,7 @@
       "id": "F1_lift_pair_a",
       "floorId": "F1",
       "x": 11.7425,
-      "y": 58.15,
+      "y": 51.9,
       "kind": "lift",
       "label": "Lift 2A"
     },
@@ -2273,7 +2273,7 @@
       "id": "F1_corridor_access_lift_pair_b",
       "floorId": "F1",
       "x": 7.995,
-      "y": 60.5,
+      "y": 49.55,
       "kind": "corridor",
       "label": "Lift 2B lobby"
     },
@@ -2281,7 +2281,7 @@
       "id": "F1_lift_pair_b",
       "floorId": "F1",
       "x": 14.5275,
-      "y": 60.5,
+      "y": 49.55,
       "kind": "lift",
       "label": "Lift 2B"
     },
@@ -2289,7 +2289,7 @@
       "id": "F1_corridor_f1_restroom_women",
       "floorId": "F1",
       "x": 7.995,
-      "y": 17.36,
+      "y": 92.69,
       "kind": "corridor",
       "label": "Women’s Restroom junction"
     },
@@ -2297,7 +2297,7 @@
       "id": "F1_door_F1_restroom_women",
       "floorId": "F1",
       "x": 9.74,
-      "y": 17.36,
+      "y": 92.69,
       "kind": "door",
       "label": "Women’s Restroom"
     },
@@ -2305,7 +2305,7 @@
       "id": "F1_corridor_f1_restroom_men",
       "floorId": "F1",
       "x": 7.995,
-      "y": 87.95,
+      "y": 22.1,
       "kind": "corridor",
       "label": "Men’s Restroom junction"
     },
@@ -2313,7 +2313,7 @@
       "id": "F1_door_F1_restroom_men",
       "floorId": "F1",
       "x": 9.74,
-      "y": 87.95,
+      "y": 22.1,
       "kind": "door",
       "label": "Men’s Restroom"
     },
@@ -2321,7 +2321,7 @@
       "id": "F1_corridor_f1_staff_room",
       "floorId": "F1",
       "x": 7.995,
-      "y": 17.11,
+      "y": 92.94,
       "kind": "corridor",
       "label": "Staff Room junction"
     },
@@ -2329,7 +2329,7 @@
       "id": "F1_door_F1_staff_room",
       "floorId": "F1",
       "x": 9.74,
-      "y": 17.11,
+      "y": 92.94,
       "kind": "door",
       "label": "Staff Room"
     },
@@ -2337,7 +2337,7 @@
       "id": "F2_scad_edge",
       "floorId": "F2",
       "x": 7.995,
-      "y": 0.0,
+      "y": 110.05,
       "kind": "corridor",
       "label": "SCAD-side corridor end"
     },
@@ -2345,7 +2345,7 @@
       "id": "F2_sclas_edge",
       "floorId": "F2",
       "x": 7.995,
-      "y": 110.05,
+      "y": 0.0,
       "kind": "corridor",
       "label": "SCLAS-side corridor end"
     },
@@ -2353,7 +2353,7 @@
       "id": "F2_corridor_room_201",
       "floorId": "F2",
       "x": 7.995,
-      "y": 9.36,
+      "y": 100.69,
       "kind": "corridor",
       "label": "Room 201 junction"
     },
@@ -2361,7 +2361,7 @@
       "id": "F2_door_room_201",
       "floorId": "F2",
       "x": 6.25,
-      "y": 9.36,
+      "y": 100.69,
       "kind": "door",
       "label": "Room 201"
     },
@@ -2369,7 +2369,7 @@
       "id": "F2_corridor_room_202",
       "floorId": "F2",
       "x": 7.995,
-      "y": 19.05,
+      "y": 91.0,
       "kind": "corridor",
       "label": "Room 202 junction"
     },
@@ -2377,7 +2377,7 @@
       "id": "F2_door_room_202",
       "floorId": "F2",
       "x": 6.25,
-      "y": 19.05,
+      "y": 91.0,
       "kind": "door",
       "label": "Room 202"
     },
@@ -2385,7 +2385,7 @@
       "id": "F2_corridor_room_203",
       "floorId": "F2",
       "x": 7.995,
-      "y": 33.88,
+      "y": 76.17,
       "kind": "corridor",
       "label": "Room 203 junction"
     },
@@ -2393,7 +2393,7 @@
       "id": "F2_door_room_203",
       "floorId": "F2",
       "x": 6.25,
-      "y": 33.88,
+      "y": 76.17,
       "kind": "door",
       "label": "Room 203"
     },
@@ -2401,7 +2401,7 @@
       "id": "F2_corridor_room_204",
       "floorId": "F2",
       "x": 7.995,
-      "y": 49.07,
+      "y": 60.98,
       "kind": "corridor",
       "label": "Room 204 junction"
     },
@@ -2409,7 +2409,7 @@
       "id": "F2_door_room_204",
       "floorId": "F2",
       "x": 6.25,
-      "y": 49.07,
+      "y": 60.98,
       "kind": "door",
       "label": "Room 204"
     },
@@ -2417,7 +2417,7 @@
       "id": "F2_corridor_room_205",
       "floorId": "F2",
       "x": 7.995,
-      "y": 64.25,
+      "y": 45.8,
       "kind": "corridor",
       "label": "Room 205 junction"
     },
@@ -2425,7 +2425,7 @@
       "id": "F2_door_room_205",
       "floorId": "F2",
       "x": 6.25,
-      "y": 64.25,
+      "y": 45.8,
       "kind": "door",
       "label": "Room 205"
     },
@@ -2433,7 +2433,7 @@
       "id": "F2_corridor_room_206",
       "floorId": "F2",
       "x": 7.995,
-      "y": 79.26,
+      "y": 30.79,
       "kind": "corridor",
       "label": "Room 206 junction"
     },
@@ -2441,7 +2441,7 @@
       "id": "F2_door_room_206",
       "floorId": "F2",
       "x": 6.25,
-      "y": 79.26,
+      "y": 30.79,
       "kind": "door",
       "label": "Room 206"
     },
@@ -2449,7 +2449,7 @@
       "id": "F2_corridor_room_207",
       "floorId": "F2",
       "x": 7.995,
-      "y": 94.36,
+      "y": 15.69,
       "kind": "corridor",
       "label": "Room 207 junction"
     },
@@ -2457,7 +2457,7 @@
       "id": "F2_door_room_207",
       "floorId": "F2",
       "x": 6.25,
-      "y": 94.36,
+      "y": 15.69,
       "kind": "door",
       "label": "Room 207"
     },
@@ -2465,7 +2465,7 @@
       "id": "F2_corridor_room_208",
       "floorId": "F2",
       "x": 7.995,
-      "y": 109.6,
+      "y": 0.45,
       "kind": "corridor",
       "label": "Room 208 junction"
     },
@@ -2473,7 +2473,7 @@
       "id": "F2_door_room_208",
       "floorId": "F2",
       "x": 6.25,
-      "y": 109.6,
+      "y": 0.45,
       "kind": "door",
       "label": "Room 208"
     },
@@ -2481,7 +2481,7 @@
       "id": "F2_corridor_lab_201",
       "floorId": "F2",
       "x": 7.995,
-      "y": 15.06,
+      "y": 94.99,
       "kind": "corridor",
       "label": "Lab 201 junction"
     },
@@ -2489,7 +2489,7 @@
       "id": "F2_door_lab_201",
       "floorId": "F2",
       "x": 6.25,
-      "y": 15.06,
+      "y": 94.99,
       "kind": "door",
       "label": "Lab 201"
     },
@@ -2497,7 +2497,7 @@
       "id": "F2_corridor_lab_202",
       "floorId": "F2",
       "x": 7.995,
-      "y": 23.08,
+      "y": 86.97,
       "kind": "corridor",
       "label": "Lab 202 junction"
     },
@@ -2505,7 +2505,7 @@
       "id": "F2_door_lab_202",
       "floorId": "F2",
       "x": 6.25,
-      "y": 23.08,
+      "y": 86.97,
       "kind": "door",
       "label": "Lab 202"
     },
@@ -2513,7 +2513,7 @@
       "id": "F2_corridor_lab_203",
       "floorId": "F2",
       "x": 7.995,
-      "y": 44.96,
+      "y": 65.09,
       "kind": "corridor",
       "label": "Lab 203 junction"
     },
@@ -2521,7 +2521,7 @@
       "id": "F2_door_lab_203",
       "floorId": "F2",
       "x": 6.25,
-      "y": 44.96,
+      "y": 65.09,
       "kind": "door",
       "label": "Lab 203"
     },
@@ -2529,7 +2529,7 @@
       "id": "F2_corridor_lab_204",
       "floorId": "F2",
       "x": 7.995,
-      "y": 53.11,
+      "y": 56.94,
       "kind": "corridor",
       "label": "Lab 204 junction"
     },
@@ -2537,7 +2537,7 @@
       "id": "F2_door_lab_204",
       "floorId": "F2",
       "x": 6.25,
-      "y": 53.11,
+      "y": 56.94,
       "kind": "door",
       "label": "Lab 204"
     },
@@ -2545,7 +2545,7 @@
       "id": "F2_corridor_lab_205",
       "floorId": "F2",
       "x": 7.995,
-      "y": 75.4,
+      "y": 34.65,
       "kind": "corridor",
       "label": "Lab 205 junction"
     },
@@ -2553,7 +2553,7 @@
       "id": "F2_door_lab_205",
       "floorId": "F2",
       "x": 6.25,
-      "y": 75.4,
+      "y": 34.65,
       "kind": "door",
       "label": "Lab 205"
     },
@@ -2561,7 +2561,7 @@
       "id": "F2_corridor_lab_206",
       "floorId": "F2",
       "x": 7.995,
-      "y": 83.26,
+      "y": 26.79,
       "kind": "corridor",
       "label": "Lab 206 junction"
     },
@@ -2569,7 +2569,7 @@
       "id": "F2_door_lab_206",
       "floorId": "F2",
       "x": 6.25,
-      "y": 83.26,
+      "y": 26.79,
       "kind": "door",
       "label": "Lab 206"
     },
@@ -2577,7 +2577,7 @@
       "id": "F2_corridor_lab_207",
       "floorId": "F2",
       "x": 7.995,
-      "y": 98.33,
+      "y": 11.72,
       "kind": "corridor",
       "label": "Lab 207 junction"
     },
@@ -2585,7 +2585,7 @@
       "id": "F2_door_lab_207",
       "floorId": "F2",
       "x": 6.25,
-      "y": 98.33,
+      "y": 11.72,
       "kind": "door",
       "label": "Lab 207"
     },
@@ -2593,7 +2593,7 @@
       "id": "F2_stair_scad",
       "floorId": "F2",
       "x": 7.995,
-      "y": 9.36,
+      "y": 100.69,
       "kind": "stairs",
       "label": "SCAD-side Staircase"
     },
@@ -2601,7 +2601,7 @@
       "id": "F2_stair_centre",
       "floorId": "F2",
       "x": 7.995,
-      "y": 58.15,
+      "y": 51.9,
       "kind": "stairs",
       "label": "Centre Staircase"
     },
@@ -2609,7 +2609,7 @@
       "id": "F2_stair_sclas",
       "floorId": "F2",
       "x": 7.995,
-      "y": 93.41,
+      "y": 16.64,
       "kind": "stairs",
       "label": "SCLAS-side Staircase"
     },
@@ -2617,7 +2617,7 @@
       "id": "F2_corridor_access_lift_single",
       "floorId": "F2",
       "x": 7.995,
-      "y": 13.245,
+      "y": 96.805,
       "kind": "corridor",
       "label": "Lift 1 lobby"
     },
@@ -2625,7 +2625,7 @@
       "id": "F2_lift_single",
       "floorId": "F2",
       "x": 11.98,
-      "y": 13.245,
+      "y": 96.805,
       "kind": "lift",
       "label": "Lift 1"
     },
@@ -2633,7 +2633,7 @@
       "id": "F2_corridor_access_lift_pair_a",
       "floorId": "F2",
       "x": 7.995,
-      "y": 58.15,
+      "y": 51.9,
       "kind": "corridor",
       "label": "Lift 2A lobby"
     },
@@ -2641,7 +2641,7 @@
       "id": "F2_lift_pair_a",
       "floorId": "F2",
       "x": 11.7425,
-      "y": 58.15,
+      "y": 51.9,
       "kind": "lift",
       "label": "Lift 2A"
     },
@@ -2649,7 +2649,7 @@
       "id": "F2_corridor_access_lift_pair_b",
       "floorId": "F2",
       "x": 7.995,
-      "y": 60.5,
+      "y": 49.55,
       "kind": "corridor",
       "label": "Lift 2B lobby"
     },
@@ -2657,7 +2657,7 @@
       "id": "F2_lift_pair_b",
       "floorId": "F2",
       "x": 14.5275,
-      "y": 60.5,
+      "y": 49.55,
       "kind": "lift",
       "label": "Lift 2B"
     },
@@ -2665,7 +2665,7 @@
       "id": "F2_corridor_f2_restroom_women",
       "floorId": "F2",
       "x": 7.995,
-      "y": 17.36,
+      "y": 92.69,
       "kind": "corridor",
       "label": "Women’s Restroom junction"
     },
@@ -2673,7 +2673,7 @@
       "id": "F2_door_F2_restroom_women",
       "floorId": "F2",
       "x": 9.74,
-      "y": 17.36,
+      "y": 92.69,
       "kind": "door",
       "label": "Women’s Restroom"
     },
@@ -2681,7 +2681,7 @@
       "id": "F2_corridor_f2_restroom_men",
       "floorId": "F2",
       "x": 7.995,
-      "y": 87.95,
+      "y": 22.1,
       "kind": "corridor",
       "label": "Men’s Restroom junction"
     },
@@ -2689,7 +2689,7 @@
       "id": "F2_door_F2_restroom_men",
       "floorId": "F2",
       "x": 9.74,
-      "y": 87.95,
+      "y": 22.1,
       "kind": "door",
       "label": "Men’s Restroom"
     },
@@ -2697,7 +2697,7 @@
       "id": "F2_corridor_f2_staff_room",
       "floorId": "F2",
       "x": 7.995,
-      "y": 17.11,
+      "y": 92.94,
       "kind": "corridor",
       "label": "Staff Room junction"
     },
@@ -2705,7 +2705,7 @@
       "id": "F2_door_F2_staff_room",
       "floorId": "F2",
       "x": 9.74,
-      "y": 17.11,
+      "y": 92.94,
       "kind": "door",
       "label": "Staff Room"
     },
@@ -2713,7 +2713,7 @@
       "id": "F3_scad_edge",
       "floorId": "F3",
       "x": 7.995,
-      "y": 0.0,
+      "y": 110.05,
       "kind": "corridor",
       "label": "SCAD-side corridor end"
     },
@@ -2721,7 +2721,7 @@
       "id": "F3_sclas_edge",
       "floorId": "F3",
       "x": 7.995,
-      "y": 110.05,
+      "y": 0.0,
       "kind": "corridor",
       "label": "SCLAS-side corridor end"
     },
@@ -2729,7 +2729,7 @@
       "id": "F3_corridor_room_301",
       "floorId": "F3",
       "x": 7.995,
-      "y": 9.36,
+      "y": 100.69,
       "kind": "corridor",
       "label": "Room 301 junction"
     },
@@ -2737,7 +2737,7 @@
       "id": "F3_door_room_301",
       "floorId": "F3",
       "x": 6.25,
-      "y": 9.36,
+      "y": 100.69,
       "kind": "door",
       "label": "Room 301"
     },
@@ -2745,7 +2745,7 @@
       "id": "F3_corridor_room_302",
       "floorId": "F3",
       "x": 7.995,
-      "y": 18.75,
+      "y": 91.3,
       "kind": "corridor",
       "label": "Room 302 junction"
     },
@@ -2753,7 +2753,7 @@
       "id": "F3_door_room_302",
       "floorId": "F3",
       "x": 6.25,
-      "y": 18.75,
+      "y": 91.3,
       "kind": "door",
       "label": "Room 302"
     },
@@ -2761,7 +2761,7 @@
       "id": "F3_corridor_room_303",
       "floorId": "F3",
       "x": 7.995,
-      "y": 32.94,
+      "y": 77.11,
       "kind": "corridor",
       "label": "Room 303 junction"
     },
@@ -2769,7 +2769,7 @@
       "id": "F3_door_room_303",
       "floorId": "F3",
       "x": 6.25,
-      "y": 32.94,
+      "y": 77.11,
       "kind": "door",
       "label": "Room 303"
     },
@@ -2777,7 +2777,7 @@
       "id": "F3_corridor_room_304",
       "floorId": "F3",
       "x": 7.995,
-      "y": 46.17,
+      "y": 63.88,
       "kind": "corridor",
       "label": "Room 304 junction"
     },
@@ -2785,7 +2785,7 @@
       "id": "F3_door_room_304",
       "floorId": "F3",
       "x": 6.25,
-      "y": 46.17,
+      "y": 63.88,
       "kind": "door",
       "label": "Room 304"
     },
@@ -2793,7 +2793,7 @@
       "id": "F3_corridor_room_305",
       "floorId": "F3",
       "x": 7.995,
-      "y": 59.38,
+      "y": 50.67,
       "kind": "corridor",
       "label": "Room 305 junction"
     },
@@ -2801,7 +2801,7 @@
       "id": "F3_door_room_305",
       "floorId": "F3",
       "x": 6.25,
-      "y": 59.38,
+      "y": 50.67,
       "kind": "door",
       "label": "Room 305"
     },
@@ -2809,7 +2809,7 @@
       "id": "F3_corridor_room_306",
       "floorId": "F3",
       "x": 7.995,
-      "y": 72.72,
+      "y": 37.33,
       "kind": "corridor",
       "label": "Room 306 junction"
     },
@@ -2817,7 +2817,7 @@
       "id": "F3_door_room_306",
       "floorId": "F3",
       "x": 6.25,
-      "y": 72.72,
+      "y": 37.33,
       "kind": "door",
       "label": "Room 306"
     },
@@ -2825,7 +2825,7 @@
       "id": "F3_corridor_room_307",
       "floorId": "F3",
       "x": 7.995,
-      "y": 86.18,
+      "y": 23.87,
       "kind": "corridor",
       "label": "Room 307 junction"
     },
@@ -2833,7 +2833,7 @@
       "id": "F3_door_room_307",
       "floorId": "F3",
       "x": 6.25,
-      "y": 86.18,
+      "y": 23.87,
       "kind": "door",
       "label": "Room 307"
     },
@@ -2841,7 +2841,7 @@
       "id": "F3_corridor_room_308",
       "floorId": "F3",
       "x": 7.995,
-      "y": 97.01,
+      "y": 13.04,
       "kind": "corridor",
       "label": "Room 308 junction"
     },
@@ -2849,7 +2849,7 @@
       "id": "F3_door_room_308",
       "floorId": "F3",
       "x": 6.25,
-      "y": 97.01,
+      "y": 13.04,
       "kind": "door",
       "label": "Room 308"
     },
@@ -2857,7 +2857,7 @@
       "id": "F3_corridor_lab_301",
       "floorId": "F3",
       "x": 7.995,
-      "y": 25.87,
+      "y": 84.18,
       "kind": "corridor",
       "label": "Lab 301 junction"
     },
@@ -2865,7 +2865,7 @@
       "id": "F3_door_lab_301",
       "floorId": "F3",
       "x": 6.25,
-      "y": 25.87,
+      "y": 84.18,
       "kind": "door",
       "label": "Lab 301"
     },
@@ -2873,7 +2873,7 @@
       "id": "F3_corridor_lab_302",
       "floorId": "F3",
       "x": 7.995,
-      "y": 38.87,
+      "y": 71.18,
       "kind": "corridor",
       "label": "Lab 302 junction"
     },
@@ -2881,7 +2881,7 @@
       "id": "F3_door_lab_302",
       "floorId": "F3",
       "x": 6.25,
-      "y": 38.87,
+      "y": 71.18,
       "kind": "door",
       "label": "Lab 302"
     },
@@ -2889,7 +2889,7 @@
       "id": "F3_corridor_lab_303",
       "floorId": "F3",
       "x": 7.995,
-      "y": 66.73,
+      "y": 43.32,
       "kind": "corridor",
       "label": "Lab 303 junction"
     },
@@ -2897,7 +2897,7 @@
       "id": "F3_door_lab_303",
       "floorId": "F3",
       "x": 6.25,
-      "y": 66.73,
+      "y": 43.32,
       "kind": "door",
       "label": "Lab 303"
     },
@@ -2905,7 +2905,7 @@
       "id": "F3_corridor_lab_304",
       "floorId": "F3",
       "x": 7.995,
-      "y": 77.28,
+      "y": 32.77,
       "kind": "corridor",
       "label": "Lab 304 junction"
     },
@@ -2913,7 +2913,7 @@
       "id": "F3_door_lab_304",
       "floorId": "F3",
       "x": 6.25,
-      "y": 77.28,
+      "y": 32.77,
       "kind": "door",
       "label": "Lab 304"
     },
@@ -2921,7 +2921,7 @@
       "id": "F3_stair_scad",
       "floorId": "F3",
       "x": 7.995,
-      "y": 9.36,
+      "y": 100.69,
       "kind": "stairs",
       "label": "SCAD-side Staircase"
     },
@@ -2929,7 +2929,7 @@
       "id": "F3_stair_centre",
       "floorId": "F3",
       "x": 7.995,
-      "y": 58.15,
+      "y": 51.9,
       "kind": "stairs",
       "label": "Centre Staircase"
     },
@@ -2937,7 +2937,7 @@
       "id": "F3_stair_sclas",
       "floorId": "F3",
       "x": 7.995,
-      "y": 93.41,
+      "y": 16.64,
       "kind": "stairs",
       "label": "SCLAS-side Staircase"
     },
@@ -2945,7 +2945,7 @@
       "id": "F3_corridor_access_lift_single",
       "floorId": "F3",
       "x": 7.995,
-      "y": 13.245,
+      "y": 96.805,
       "kind": "corridor",
       "label": "Lift 1 lobby"
     },
@@ -2953,7 +2953,7 @@
       "id": "F3_lift_single",
       "floorId": "F3",
       "x": 11.98,
-      "y": 13.245,
+      "y": 96.805,
       "kind": "lift",
       "label": "Lift 1"
     },
@@ -2961,7 +2961,7 @@
       "id": "F3_corridor_access_lift_pair_a",
       "floorId": "F3",
       "x": 7.995,
-      "y": 58.15,
+      "y": 51.9,
       "kind": "corridor",
       "label": "Lift 2A lobby"
     },
@@ -2969,7 +2969,7 @@
       "id": "F3_lift_pair_a",
       "floorId": "F3",
       "x": 11.7425,
-      "y": 58.15,
+      "y": 51.9,
       "kind": "lift",
       "label": "Lift 2A"
     },
@@ -2977,7 +2977,7 @@
       "id": "F3_corridor_access_lift_pair_b",
       "floorId": "F3",
       "x": 7.995,
-      "y": 60.5,
+      "y": 49.55,
       "kind": "corridor",
       "label": "Lift 2B lobby"
     },
@@ -2985,7 +2985,7 @@
       "id": "F3_lift_pair_b",
       "floorId": "F3",
       "x": 14.5275,
-      "y": 60.5,
+      "y": 49.55,
       "kind": "lift",
       "label": "Lift 2B"
     },
@@ -2993,7 +2993,7 @@
       "id": "F3_corridor_f3_restroom_women",
       "floorId": "F3",
       "x": 7.995,
-      "y": 17.36,
+      "y": 92.69,
       "kind": "corridor",
       "label": "Women’s Restroom junction"
     },
@@ -3001,7 +3001,7 @@
       "id": "F3_door_F3_restroom_women",
       "floorId": "F3",
       "x": 9.74,
-      "y": 17.36,
+      "y": 92.69,
       "kind": "door",
       "label": "Women’s Restroom"
     },
@@ -3009,7 +3009,7 @@
       "id": "F3_corridor_f3_restroom_men",
       "floorId": "F3",
       "x": 7.995,
-      "y": 87.95,
+      "y": 22.1,
       "kind": "corridor",
       "label": "Men’s Restroom junction"
     },
@@ -3017,7 +3017,7 @@
       "id": "F3_door_F3_restroom_men",
       "floorId": "F3",
       "x": 9.74,
-      "y": 87.95,
+      "y": 22.1,
       "kind": "door",
       "label": "Men’s Restroom"
     },
@@ -3025,7 +3025,7 @@
       "id": "F3_corridor_f3_staff_room",
       "floorId": "F3",
       "x": 7.995,
-      "y": 17.11,
+      "y": 92.94,
       "kind": "corridor",
       "label": "Staff Room junction"
     },
@@ -3033,7 +3033,7 @@
       "id": "F3_door_F3_staff_room",
       "floorId": "F3",
       "x": 9.74,
-      "y": 17.11,
+      "y": 92.94,
       "kind": "door",
       "label": "Staff Room"
     },
@@ -3041,7 +3041,7 @@
       "id": "F4_scad_edge",
       "floorId": "F4",
       "x": 7.995,
-      "y": 0.0,
+      "y": 110.05,
       "kind": "corridor",
       "label": "SCAD-side corridor end"
     },
@@ -3049,7 +3049,7 @@
       "id": "F4_sclas_edge",
       "floorId": "F4",
       "x": 7.995,
-      "y": 110.05,
+      "y": 0.0,
       "kind": "corridor",
       "label": "SCLAS-side corridor end"
     },
@@ -3057,7 +3057,7 @@
       "id": "F4_corridor_room_401",
       "floorId": "F4",
       "x": 7.995,
-      "y": 9.36,
+      "y": 100.69,
       "kind": "corridor",
       "label": "Room 401 junction"
     },
@@ -3065,7 +3065,7 @@
       "id": "F4_door_room_401",
       "floorId": "F4",
       "x": 6.25,
-      "y": 9.36,
+      "y": 100.69,
       "kind": "door",
       "label": "Room 401"
     },
@@ -3073,7 +3073,7 @@
       "id": "F4_corridor_room_402",
       "floorId": "F4",
       "x": 7.995,
-      "y": 18.75,
+      "y": 91.3,
       "kind": "corridor",
       "label": "Room 402 junction"
     },
@@ -3081,7 +3081,7 @@
       "id": "F4_door_room_402",
       "floorId": "F4",
       "x": 6.25,
-      "y": 18.75,
+      "y": 91.3,
       "kind": "door",
       "label": "Room 402"
     },
@@ -3089,7 +3089,7 @@
       "id": "F4_corridor_room_403",
       "floorId": "F4",
       "x": 7.995,
-      "y": 32.94,
+      "y": 77.11,
       "kind": "corridor",
       "label": "Room 403 junction"
     },
@@ -3097,7 +3097,7 @@
       "id": "F4_door_room_403",
       "floorId": "F4",
       "x": 6.25,
-      "y": 32.94,
+      "y": 77.11,
       "kind": "door",
       "label": "Room 403"
     },
@@ -3105,7 +3105,7 @@
       "id": "F4_corridor_room_404",
       "floorId": "F4",
       "x": 7.995,
-      "y": 46.17,
+      "y": 63.88,
       "kind": "corridor",
       "label": "Room 404 junction"
     },
@@ -3113,7 +3113,7 @@
       "id": "F4_door_room_404",
       "floorId": "F4",
       "x": 6.25,
-      "y": 46.17,
+      "y": 63.88,
       "kind": "door",
       "label": "Room 404"
     },
@@ -3121,7 +3121,7 @@
       "id": "F4_corridor_room_405",
       "floorId": "F4",
       "x": 7.995,
-      "y": 59.38,
+      "y": 50.67,
       "kind": "corridor",
       "label": "Room 405 junction"
     },
@@ -3129,7 +3129,7 @@
       "id": "F4_door_room_405",
       "floorId": "F4",
       "x": 6.25,
-      "y": 59.38,
+      "y": 50.67,
       "kind": "door",
       "label": "Room 405"
     },
@@ -3137,7 +3137,7 @@
       "id": "F4_corridor_room_406",
       "floorId": "F4",
       "x": 7.995,
-      "y": 72.72,
+      "y": 37.33,
       "kind": "corridor",
       "label": "Room 406 junction"
     },
@@ -3145,7 +3145,7 @@
       "id": "F4_door_room_406",
       "floorId": "F4",
       "x": 6.25,
-      "y": 72.72,
+      "y": 37.33,
       "kind": "door",
       "label": "Room 406"
     },
@@ -3153,7 +3153,7 @@
       "id": "F4_corridor_room_407",
       "floorId": "F4",
       "x": 7.995,
-      "y": 86.18,
+      "y": 23.87,
       "kind": "corridor",
       "label": "Room 407 junction"
     },
@@ -3161,7 +3161,7 @@
       "id": "F4_door_room_407",
       "floorId": "F4",
       "x": 6.25,
-      "y": 86.18,
+      "y": 23.87,
       "kind": "door",
       "label": "Room 407"
     },
@@ -3169,7 +3169,7 @@
       "id": "F4_corridor_room_408",
       "floorId": "F4",
       "x": 7.995,
-      "y": 97.01,
+      "y": 13.04,
       "kind": "corridor",
       "label": "Room 408 junction"
     },
@@ -3177,7 +3177,7 @@
       "id": "F4_door_room_408",
       "floorId": "F4",
       "x": 6.25,
-      "y": 97.01,
+      "y": 13.04,
       "kind": "door",
       "label": "Room 408"
     },
@@ -3185,7 +3185,7 @@
       "id": "F4_corridor_lab_401",
       "floorId": "F4",
       "x": 7.995,
-      "y": 25.87,
+      "y": 84.18,
       "kind": "corridor",
       "label": "Lab 401 junction"
     },
@@ -3193,7 +3193,7 @@
       "id": "F4_door_lab_401",
       "floorId": "F4",
       "x": 6.25,
-      "y": 25.87,
+      "y": 84.18,
       "kind": "door",
       "label": "Lab 401"
     },
@@ -3201,7 +3201,7 @@
       "id": "F4_corridor_lab_402",
       "floorId": "F4",
       "x": 7.995,
-      "y": 38.87,
+      "y": 71.18,
       "kind": "corridor",
       "label": "Lab 402 junction"
     },
@@ -3209,7 +3209,7 @@
       "id": "F4_door_lab_402",
       "floorId": "F4",
       "x": 6.25,
-      "y": 38.87,
+      "y": 71.18,
       "kind": "door",
       "label": "Lab 402"
     },
@@ -3217,7 +3217,7 @@
       "id": "F4_corridor_lab_403",
       "floorId": "F4",
       "x": 7.995,
-      "y": 66.73,
+      "y": 43.32,
       "kind": "corridor",
       "label": "Lab 403 junction"
     },
@@ -3225,7 +3225,7 @@
       "id": "F4_door_lab_403",
       "floorId": "F4",
       "x": 6.25,
-      "y": 66.73,
+      "y": 43.32,
       "kind": "door",
       "label": "Lab 403"
     },
@@ -3233,7 +3233,7 @@
       "id": "F4_corridor_lab_404",
       "floorId": "F4",
       "x": 7.995,
-      "y": 77.28,
+      "y": 32.77,
       "kind": "corridor",
       "label": "Lab 404 junction"
     },
@@ -3241,7 +3241,7 @@
       "id": "F4_door_lab_404",
       "floorId": "F4",
       "x": 6.25,
-      "y": 77.28,
+      "y": 32.77,
       "kind": "door",
       "label": "Lab 404"
     },
@@ -3249,7 +3249,7 @@
       "id": "F4_stair_scad",
       "floorId": "F4",
       "x": 7.995,
-      "y": 9.36,
+      "y": 100.69,
       "kind": "stairs",
       "label": "SCAD-side Staircase"
     },
@@ -3257,7 +3257,7 @@
       "id": "F4_stair_centre",
       "floorId": "F4",
       "x": 7.995,
-      "y": 58.15,
+      "y": 51.9,
       "kind": "stairs",
       "label": "Centre Staircase"
     },
@@ -3265,7 +3265,7 @@
       "id": "F4_stair_sclas",
       "floorId": "F4",
       "x": 7.995,
-      "y": 93.41,
+      "y": 16.64,
       "kind": "stairs",
       "label": "SCLAS-side Staircase"
     },
@@ -3273,7 +3273,7 @@
       "id": "F4_corridor_access_lift_single",
       "floorId": "F4",
       "x": 7.995,
-      "y": 13.245,
+      "y": 96.805,
       "kind": "corridor",
       "label": "Lift 1 lobby"
     },
@@ -3281,7 +3281,7 @@
       "id": "F4_lift_single",
       "floorId": "F4",
       "x": 11.98,
-      "y": 13.245,
+      "y": 96.805,
       "kind": "lift",
       "label": "Lift 1"
     },
@@ -3289,7 +3289,7 @@
       "id": "F4_corridor_access_lift_pair_a",
       "floorId": "F4",
       "x": 7.995,
-      "y": 58.15,
+      "y": 51.9,
       "kind": "corridor",
       "label": "Lift 2A lobby"
     },
@@ -3297,7 +3297,7 @@
       "id": "F4_lift_pair_a",
       "floorId": "F4",
       "x": 11.7425,
-      "y": 58.15,
+      "y": 51.9,
       "kind": "lift",
       "label": "Lift 2A"
     },
@@ -3305,7 +3305,7 @@
       "id": "F4_corridor_access_lift_pair_b",
       "floorId": "F4",
       "x": 7.995,
-      "y": 60.5,
+      "y": 49.55,
       "kind": "corridor",
       "label": "Lift 2B lobby"
     },
@@ -3313,7 +3313,7 @@
       "id": "F4_lift_pair_b",
       "floorId": "F4",
       "x": 14.5275,
-      "y": 60.5,
+      "y": 49.55,
       "kind": "lift",
       "label": "Lift 2B"
     },
@@ -3321,7 +3321,7 @@
       "id": "F4_corridor_f4_restroom_women",
       "floorId": "F4",
       "x": 7.995,
-      "y": 17.36,
+      "y": 92.69,
       "kind": "corridor",
       "label": "Women’s Restroom junction"
     },
@@ -3329,7 +3329,7 @@
       "id": "F4_door_F4_restroom_women",
       "floorId": "F4",
       "x": 9.74,
-      "y": 17.36,
+      "y": 92.69,
       "kind": "door",
       "label": "Women’s Restroom"
     },
@@ -3337,7 +3337,7 @@
       "id": "F4_corridor_f4_restroom_men",
       "floorId": "F4",
       "x": 7.995,
-      "y": 87.95,
+      "y": 22.1,
       "kind": "corridor",
       "label": "Men’s Restroom junction"
     },
@@ -3345,7 +3345,7 @@
       "id": "F4_door_F4_restroom_men",
       "floorId": "F4",
       "x": 9.74,
-      "y": 87.95,
+      "y": 22.1,
       "kind": "door",
       "label": "Men’s Restroom"
     },
@@ -3353,7 +3353,7 @@
       "id": "F4_corridor_f4_staff_room",
       "floorId": "F4",
       "x": 7.995,
-      "y": 17.11,
+      "y": 92.94,
       "kind": "corridor",
       "label": "Staff Room junction"
     },
@@ -3361,7 +3361,7 @@
       "id": "F4_door_F4_staff_room",
       "floorId": "F4",
       "x": 9.74,
-      "y": 17.11,
+      "y": 92.94,
       "kind": "door",
       "label": "Staff Room"
     },
@@ -3369,7 +3369,7 @@
       "id": "F5_scad_edge",
       "floorId": "F5",
       "x": 7.995,
-      "y": 0.0,
+      "y": 110.05,
       "kind": "corridor",
       "label": "SCAD-side corridor end"
     },
@@ -3377,7 +3377,7 @@
       "id": "F5_sclas_edge",
       "floorId": "F5",
       "x": 7.995,
-      "y": 110.05,
+      "y": 0.0,
       "kind": "corridor",
       "label": "SCLAS-side corridor end"
     },
@@ -3385,7 +3385,7 @@
       "id": "F5_corridor_room_501",
       "floorId": "F5",
       "x": 7.995,
-      "y": 9.36,
+      "y": 100.69,
       "kind": "corridor",
       "label": "Room 501 junction"
     },
@@ -3393,7 +3393,7 @@
       "id": "F5_door_room_501",
       "floorId": "F5",
       "x": 6.25,
-      "y": 9.36,
+      "y": 100.69,
       "kind": "door",
       "label": "Room 501"
     },
@@ -3401,7 +3401,7 @@
       "id": "F5_corridor_room_502",
       "floorId": "F5",
       "x": 7.995,
-      "y": 18.75,
+      "y": 91.3,
       "kind": "corridor",
       "label": "Room 502 junction"
     },
@@ -3409,7 +3409,7 @@
       "id": "F5_door_room_502",
       "floorId": "F5",
       "x": 6.25,
-      "y": 18.75,
+      "y": 91.3,
       "kind": "door",
       "label": "Room 502"
     },
@@ -3417,7 +3417,7 @@
       "id": "F5_corridor_room_503",
       "floorId": "F5",
       "x": 7.995,
-      "y": 32.94,
+      "y": 77.11,
       "kind": "corridor",
       "label": "Room 503 junction"
     },
@@ -3425,7 +3425,7 @@
       "id": "F5_door_room_503",
       "floorId": "F5",
       "x": 6.25,
-      "y": 32.94,
+      "y": 77.11,
       "kind": "door",
       "label": "Room 503"
     },
@@ -3433,7 +3433,7 @@
       "id": "F5_corridor_room_504",
       "floorId": "F5",
       "x": 7.995,
-      "y": 46.17,
+      "y": 63.88,
       "kind": "corridor",
       "label": "Room 504 junction"
     },
@@ -3441,7 +3441,7 @@
       "id": "F5_door_room_504",
       "floorId": "F5",
       "x": 6.25,
-      "y": 46.17,
+      "y": 63.88,
       "kind": "door",
       "label": "Room 504"
     },
@@ -3449,7 +3449,7 @@
       "id": "F5_corridor_room_505",
       "floorId": "F5",
       "x": 7.995,
-      "y": 59.38,
+      "y": 50.67,
       "kind": "corridor",
       "label": "Room 505 junction"
     },
@@ -3457,7 +3457,7 @@
       "id": "F5_door_room_505",
       "floorId": "F5",
       "x": 6.25,
-      "y": 59.38,
+      "y": 50.67,
       "kind": "door",
       "label": "Room 505"
     },
@@ -3465,7 +3465,7 @@
       "id": "F5_corridor_room_506",
       "floorId": "F5",
       "x": 7.995,
-      "y": 72.72,
+      "y": 37.33,
       "kind": "corridor",
       "label": "Room 506 junction"
     },
@@ -3473,7 +3473,7 @@
       "id": "F5_door_room_506",
       "floorId": "F5",
       "x": 6.25,
-      "y": 72.72,
+      "y": 37.33,
       "kind": "door",
       "label": "Room 506"
     },
@@ -3481,7 +3481,7 @@
       "id": "F5_corridor_room_507",
       "floorId": "F5",
       "x": 7.995,
-      "y": 86.18,
+      "y": 23.87,
       "kind": "corridor",
       "label": "Room 507 junction"
     },
@@ -3489,7 +3489,7 @@
       "id": "F5_door_room_507",
       "floorId": "F5",
       "x": 6.25,
-      "y": 86.18,
+      "y": 23.87,
       "kind": "door",
       "label": "Room 507"
     },
@@ -3497,7 +3497,7 @@
       "id": "F5_corridor_room_508",
       "floorId": "F5",
       "x": 7.995,
-      "y": 97.01,
+      "y": 13.04,
       "kind": "corridor",
       "label": "Room 508 junction"
     },
@@ -3505,7 +3505,7 @@
       "id": "F5_door_room_508",
       "floorId": "F5",
       "x": 6.25,
-      "y": 97.01,
+      "y": 13.04,
       "kind": "door",
       "label": "Room 508"
     },
@@ -3513,7 +3513,7 @@
       "id": "F5_corridor_lab_501",
       "floorId": "F5",
       "x": 7.995,
-      "y": 25.87,
+      "y": 84.18,
       "kind": "corridor",
       "label": "Lab 501 junction"
     },
@@ -3521,7 +3521,7 @@
       "id": "F5_door_lab_501",
       "floorId": "F5",
       "x": 6.25,
-      "y": 25.87,
+      "y": 84.18,
       "kind": "door",
       "label": "Lab 501"
     },
@@ -3529,7 +3529,7 @@
       "id": "F5_corridor_lab_502",
       "floorId": "F5",
       "x": 7.995,
-      "y": 38.87,
+      "y": 71.18,
       "kind": "corridor",
       "label": "Lab 502 junction"
     },
@@ -3537,7 +3537,7 @@
       "id": "F5_door_lab_502",
       "floorId": "F5",
       "x": 6.25,
-      "y": 38.87,
+      "y": 71.18,
       "kind": "door",
       "label": "Lab 502"
     },
@@ -3545,7 +3545,7 @@
       "id": "F5_corridor_lab_503",
       "floorId": "F5",
       "x": 7.995,
-      "y": 66.73,
+      "y": 43.32,
       "kind": "corridor",
       "label": "Lab 503 junction"
     },
@@ -3553,7 +3553,7 @@
       "id": "F5_door_lab_503",
       "floorId": "F5",
       "x": 6.25,
-      "y": 66.73,
+      "y": 43.32,
       "kind": "door",
       "label": "Lab 503"
     },
@@ -3561,7 +3561,7 @@
       "id": "F5_corridor_lab_504",
       "floorId": "F5",
       "x": 7.995,
-      "y": 77.28,
+      "y": 32.77,
       "kind": "corridor",
       "label": "Lab 504 junction"
     },
@@ -3569,7 +3569,7 @@
       "id": "F5_door_lab_504",
       "floorId": "F5",
       "x": 6.25,
-      "y": 77.28,
+      "y": 32.77,
       "kind": "door",
       "label": "Lab 504"
     },
@@ -3577,7 +3577,7 @@
       "id": "F5_stair_scad",
       "floorId": "F5",
       "x": 7.995,
-      "y": 9.36,
+      "y": 100.69,
       "kind": "stairs",
       "label": "SCAD-side Staircase"
     },
@@ -3585,7 +3585,7 @@
       "id": "F5_stair_centre",
       "floorId": "F5",
       "x": 7.995,
-      "y": 58.15,
+      "y": 51.9,
       "kind": "stairs",
       "label": "Centre Staircase"
     },
@@ -3593,7 +3593,7 @@
       "id": "F5_stair_sclas",
       "floorId": "F5",
       "x": 7.995,
-      "y": 93.41,
+      "y": 16.64,
       "kind": "stairs",
       "label": "SCLAS-side Staircase"
     },
@@ -3601,7 +3601,7 @@
       "id": "F5_corridor_access_lift_single",
       "floorId": "F5",
       "x": 7.995,
-      "y": 13.245,
+      "y": 96.805,
       "kind": "corridor",
       "label": "Lift 1 lobby"
     },
@@ -3609,7 +3609,7 @@
       "id": "F5_lift_single",
       "floorId": "F5",
       "x": 11.98,
-      "y": 13.245,
+      "y": 96.805,
       "kind": "lift",
       "label": "Lift 1"
     },
@@ -3617,7 +3617,7 @@
       "id": "F5_corridor_access_lift_pair_a",
       "floorId": "F5",
       "x": 7.995,
-      "y": 58.15,
+      "y": 51.9,
       "kind": "corridor",
       "label": "Lift 2A lobby"
     },
@@ -3625,7 +3625,7 @@
       "id": "F5_lift_pair_a",
       "floorId": "F5",
       "x": 11.7425,
-      "y": 58.15,
+      "y": 51.9,
       "kind": "lift",
       "label": "Lift 2A"
     },
@@ -3633,7 +3633,7 @@
       "id": "F5_corridor_access_lift_pair_b",
       "floorId": "F5",
       "x": 7.995,
-      "y": 60.5,
+      "y": 49.55,
       "kind": "corridor",
       "label": "Lift 2B lobby"
     },
@@ -3641,7 +3641,7 @@
       "id": "F5_lift_pair_b",
       "floorId": "F5",
       "x": 14.5275,
-      "y": 60.5,
+      "y": 49.55,
       "kind": "lift",
       "label": "Lift 2B"
     },
@@ -3649,7 +3649,7 @@
       "id": "F5_corridor_f5_restroom_women",
       "floorId": "F5",
       "x": 7.995,
-      "y": 17.36,
+      "y": 92.69,
       "kind": "corridor",
       "label": "Women’s Restroom junction"
     },
@@ -3657,7 +3657,7 @@
       "id": "F5_door_F5_restroom_women",
       "floorId": "F5",
       "x": 9.74,
-      "y": 17.36,
+      "y": 92.69,
       "kind": "door",
       "label": "Women’s Restroom"
     },
@@ -3665,7 +3665,7 @@
       "id": "F5_corridor_f5_restroom_men",
       "floorId": "F5",
       "x": 7.995,
-      "y": 87.95,
+      "y": 22.1,
       "kind": "corridor",
       "label": "Men’s Restroom junction"
     },
@@ -3673,7 +3673,7 @@
       "id": "F5_door_F5_restroom_men",
       "floorId": "F5",
       "x": 9.74,
-      "y": 87.95,
+      "y": 22.1,
       "kind": "door",
       "label": "Men’s Restroom"
     },
@@ -3681,7 +3681,7 @@
       "id": "F5_corridor_f5_staff_room",
       "floorId": "F5",
       "x": 7.995,
-      "y": 17.11,
+      "y": 92.94,
       "kind": "corridor",
       "label": "Staff Room junction"
     },
@@ -3689,7 +3689,7 @@
       "id": "F5_door_F5_staff_room",
       "floorId": "F5",
       "x": 9.74,
-      "y": 17.11,
+      "y": 92.94,
       "kind": "door",
       "label": "Staff Room"
     },
@@ -3697,7 +3697,7 @@
       "id": "G_corridor_g_staff_room_sclas",
       "floorId": "G",
       "x": 7.995,
-      "y": 87.7,
+      "y": 22.35,
       "kind": "corridor",
       "label": "Staff Room (SCLAS) junction"
     },
@@ -3705,7 +3705,7 @@
       "id": "G_door_G_staff_room_sclas",
       "floorId": "G",
       "x": 9.74,
-      "y": 87.7,
+      "y": 22.35,
       "kind": "door",
       "label": "Staff Room (SCLAS)"
     },
@@ -3713,7 +3713,7 @@
       "id": "F1_corridor_f1_staff_room_sclas",
       "floorId": "F1",
       "x": 7.995,
-      "y": 87.7,
+      "y": 22.35,
       "kind": "corridor",
       "label": "Staff Room (SCLAS) junction"
     },
@@ -3721,7 +3721,7 @@
       "id": "F1_door_F1_staff_room_sclas",
       "floorId": "F1",
       "x": 9.74,
-      "y": 87.7,
+      "y": 22.35,
       "kind": "door",
       "label": "Staff Room (SCLAS)"
     },
@@ -3729,7 +3729,7 @@
       "id": "F2_corridor_f2_staff_room_sclas",
       "floorId": "F2",
       "x": 7.995,
-      "y": 87.7,
+      "y": 22.35,
       "kind": "corridor",
       "label": "Staff Room (SCLAS) junction"
     },
@@ -3737,7 +3737,7 @@
       "id": "F2_door_F2_staff_room_sclas",
       "floorId": "F2",
       "x": 9.74,
-      "y": 87.7,
+      "y": 22.35,
       "kind": "door",
       "label": "Staff Room (SCLAS)"
     },
@@ -3745,7 +3745,7 @@
       "id": "F3_corridor_f3_staff_room_sclas",
       "floorId": "F3",
       "x": 7.995,
-      "y": 87.7,
+      "y": 22.35,
       "kind": "corridor",
       "label": "Staff Room (SCLAS) junction"
     },
@@ -3753,7 +3753,7 @@
       "id": "F3_door_F3_staff_room_sclas",
       "floorId": "F3",
       "x": 9.74,
-      "y": 87.7,
+      "y": 22.35,
       "kind": "door",
       "label": "Staff Room (SCLAS)"
     },
@@ -3761,7 +3761,7 @@
       "id": "F4_corridor_f4_staff_room_sclas",
       "floorId": "F4",
       "x": 7.995,
-      "y": 87.7,
+      "y": 22.35,
       "kind": "corridor",
       "label": "Staff Room (SCLAS) junction"
     },
@@ -3769,7 +3769,7 @@
       "id": "F4_door_F4_staff_room_sclas",
       "floorId": "F4",
       "x": 9.74,
-      "y": 87.7,
+      "y": 22.35,
       "kind": "door",
       "label": "Staff Room (SCLAS)"
     },
@@ -3777,7 +3777,7 @@
       "id": "F5_corridor_f5_staff_room_sclas",
       "floorId": "F5",
       "x": 7.995,
-      "y": 87.7,
+      "y": 22.35,
       "kind": "corridor",
       "label": "Staff Room (SCLAS) junction"
     },
@@ -3785,9 +3785,105 @@
       "id": "F5_door_F5_staff_room_sclas",
       "floorId": "F5",
       "x": 9.74,
-      "y": 87.7,
+      "y": 22.35,
       "kind": "door",
       "label": "Staff Room (SCLAS)"
+    },
+    {
+      "id": "G_scad_slide",
+      "floorId": "G",
+      "x": 9.16,
+      "y": 110.05,
+      "kind": "entrance",
+      "label": "SCAD Entrance Slide (Ramp)"
+    },
+    {
+      "id": "G_scad_slide_top",
+      "floorId": "G",
+      "x": 9.16,
+      "y": 105.2,
+      "kind": "corridor",
+      "label": "Open Hall (top of SCAD slide)"
+    },
+    {
+      "id": "G_scad_slide_hall",
+      "floorId": "G",
+      "x": 7.995,
+      "y": 105.2,
+      "kind": "corridor",
+      "label": "Main corridor"
+    },
+    {
+      "id": "G_scad_steps",
+      "floorId": "G",
+      "x": 6.9,
+      "y": 110.05,
+      "kind": "entrance",
+      "label": "SCAD Entrance Steps"
+    },
+    {
+      "id": "G_scad_steps_top",
+      "floorId": "G",
+      "x": 6.9,
+      "y": 108.45,
+      "kind": "corridor",
+      "label": "Open Hall (top of SCAD steps)"
+    },
+    {
+      "id": "G_scad_steps_hall",
+      "floorId": "G",
+      "x": 7.995,
+      "y": 108.45,
+      "kind": "corridor",
+      "label": "Main corridor"
+    },
+    {
+      "id": "G_sclas_slide",
+      "floorId": "G",
+      "x": 6.9,
+      "y": 0.0,
+      "kind": "entrance",
+      "label": "SCLAS Entrance Slide (Ramp)"
+    },
+    {
+      "id": "G_sclas_slide_top",
+      "floorId": "G",
+      "x": 6.9,
+      "y": 4.85,
+      "kind": "corridor",
+      "label": "Open Hall (top of SCLAS slide)"
+    },
+    {
+      "id": "G_sclas_slide_hall",
+      "floorId": "G",
+      "x": 7.995,
+      "y": 4.85,
+      "kind": "corridor",
+      "label": "Main corridor"
+    },
+    {
+      "id": "G_sclas_steps",
+      "floorId": "G",
+      "x": 9.16,
+      "y": 0.0,
+      "kind": "entrance",
+      "label": "SCLAS Entrance Steps"
+    },
+    {
+      "id": "G_sclas_steps_top",
+      "floorId": "G",
+      "x": 9.16,
+      "y": 1.6,
+      "kind": "corridor",
+      "label": "Open Hall (top of SCLAS steps)"
+    },
+    {
+      "id": "G_sclas_steps_hall",
+      "floorId": "G",
+      "x": 7.995,
+      "y": 1.6,
+      "kind": "corridor",
+      "label": "Main corridor"
     }
   ],
   "edges": [
@@ -3879,96 +3975,6 @@
     {
       "a": "G_corridor_g_open_hall",
       "b": "G_door_g_open_hall",
-      "kind": "walk"
-    },
-    {
-      "a": "G_scad_entrance",
-      "b": "G_corridor_g_open_hall",
-      "kind": "walk"
-    },
-    {
-      "a": "G_corridor_g_open_hall",
-      "b": "G_corridor_g_scad_pr",
-      "kind": "walk"
-    },
-    {
-      "a": "G_corridor_g_scad_pr",
-      "b": "G_stair_scad",
-      "kind": "walk"
-    },
-    {
-      "a": "G_stair_scad",
-      "b": "G_corridor_g_staff_room",
-      "kind": "walk"
-    },
-    {
-      "a": "G_corridor_g_staff_room",
-      "b": "G_corridor_g_restroom_women",
-      "kind": "walk"
-    },
-    {
-      "a": "G_corridor_g_restroom_women",
-      "b": "G_corridor_access_lift_single",
-      "kind": "walk"
-    },
-    {
-      "a": "G_corridor_access_lift_single",
-      "b": "G_corridor_lab_001",
-      "kind": "walk"
-    },
-    {
-      "a": "G_corridor_lab_001",
-      "b": "G_corridor_room_001",
-      "kind": "walk"
-    },
-    {
-      "a": "G_corridor_room_001",
-      "b": "G_corridor_lab_002",
-      "kind": "walk"
-    },
-    {
-      "a": "G_corridor_lab_002",
-      "b": "G_corridor_room_002",
-      "kind": "walk"
-    },
-    {
-      "a": "G_corridor_room_002",
-      "b": "G_corridor_lab_003",
-      "kind": "walk"
-    },
-    {
-      "a": "G_corridor_lab_003",
-      "b": "G_corridor_room_003",
-      "kind": "walk"
-    },
-    {
-      "a": "G_corridor_room_003",
-      "b": "G_corridor_access_lift_pair_a",
-      "kind": "walk"
-    },
-    {
-      "a": "G_corridor_access_lift_pair_a",
-      "b": "G_stair_centre",
-      "kind": "walk"
-    },
-    {
-      "a": "G_stair_centre",
-      "b": "G_corridor_lab_004",
-      "kind": "walk"
-    },
-    {
-      "a": "G_corridor_lab_004",
-      "b": "G_corridor_access_lift_pair_b",
-      "kind": "walk"
-    },
-    {
-      "a": "G_corridor_access_lift_pair_b",
-      "b": "G_corridor_room_004",
-      "kind": "walk"
-    },
-    {
-      "a": "G_corridor_g_restroom_men",
-      "b": "G_stair_sclas",
       "kind": "walk"
     },
     {
@@ -4064,116 +4070,6 @@
     {
       "a": "F1_corridor_f1_staff_room",
       "b": "F1_door_F1_staff_room",
-      "kind": "walk"
-    },
-    {
-      "a": "F1_scad_edge",
-      "b": "F1_stair_scad",
-      "kind": "walk"
-    },
-    {
-      "a": "F1_stair_scad",
-      "b": "F1_corridor_lab_101",
-      "kind": "walk"
-    },
-    {
-      "a": "F1_corridor_lab_101",
-      "b": "F1_corridor_f1_staff_room",
-      "kind": "walk"
-    },
-    {
-      "a": "F1_corridor_f1_staff_room",
-      "b": "F1_corridor_f1_restroom_women",
-      "kind": "walk"
-    },
-    {
-      "a": "F1_corridor_f1_restroom_women",
-      "b": "F1_corridor_room_101",
-      "kind": "walk"
-    },
-    {
-      "a": "F1_corridor_room_101",
-      "b": "F1_corridor_lab_102",
-      "kind": "walk"
-    },
-    {
-      "a": "F1_corridor_lab_102",
-      "b": "F1_corridor_access_lift_single",
-      "kind": "walk"
-    },
-    {
-      "a": "F1_corridor_access_lift_single",
-      "b": "F1_corridor_room_102",
-      "kind": "walk"
-    },
-    {
-      "a": "F1_corridor_room_102",
-      "b": "F1_corridor_lab_103",
-      "kind": "walk"
-    },
-    {
-      "a": "F1_corridor_lab_103",
-      "b": "F1_corridor_room_103",
-      "kind": "walk"
-    },
-    {
-      "a": "F1_corridor_room_103",
-      "b": "F1_corridor_lab_104",
-      "kind": "walk"
-    },
-    {
-      "a": "F1_corridor_lab_104",
-      "b": "F1_corridor_access_lift_pair_a",
-      "kind": "walk"
-    },
-    {
-      "a": "F1_corridor_access_lift_pair_a",
-      "b": "F1_stair_centre",
-      "kind": "walk"
-    },
-    {
-      "a": "F1_stair_centre",
-      "b": "F1_corridor_access_lift_pair_b",
-      "kind": "walk"
-    },
-    {
-      "a": "F1_corridor_access_lift_pair_b",
-      "b": "F1_corridor_room_104",
-      "kind": "walk"
-    },
-    {
-      "a": "F1_corridor_room_104",
-      "b": "F1_corridor_lab_105",
-      "kind": "walk"
-    },
-    {
-      "a": "F1_corridor_lab_105",
-      "b": "F1_corridor_room_105",
-      "kind": "walk"
-    },
-    {
-      "a": "F1_corridor_room_105",
-      "b": "F1_corridor_lab_106",
-      "kind": "walk"
-    },
-    {
-      "a": "F1_corridor_f1_restroom_men",
-      "b": "F1_stair_sclas",
-      "kind": "walk"
-    },
-    {
-      "a": "F1_stair_sclas",
-      "b": "F1_corridor_room_106",
-      "kind": "walk"
-    },
-    {
-      "a": "F1_corridor_room_106",
-      "b": "F1_corridor_lab_107",
-      "kind": "walk"
-    },
-    {
-      "a": "F1_corridor_lab_107",
-      "b": "F1_sclas_edge",
       "kind": "walk"
     },
     {
@@ -4282,126 +4178,6 @@
       "kind": "walk"
     },
     {
-      "a": "F2_scad_edge",
-      "b": "F2_corridor_room_201",
-      "kind": "walk"
-    },
-    {
-      "a": "F2_corridor_room_201",
-      "b": "F2_stair_scad",
-      "kind": "walk"
-    },
-    {
-      "a": "F2_stair_scad",
-      "b": "F2_corridor_lab_201",
-      "kind": "walk"
-    },
-    {
-      "a": "F2_corridor_lab_201",
-      "b": "F2_corridor_f2_staff_room",
-      "kind": "walk"
-    },
-    {
-      "a": "F2_corridor_f2_staff_room",
-      "b": "F2_corridor_f2_restroom_women",
-      "kind": "walk"
-    },
-    {
-      "a": "F2_corridor_f2_restroom_women",
-      "b": "F2_corridor_room_202",
-      "kind": "walk"
-    },
-    {
-      "a": "F2_corridor_room_202",
-      "b": "F2_corridor_lab_202",
-      "kind": "walk"
-    },
-    {
-      "a": "F2_corridor_lab_202",
-      "b": "F2_corridor_access_lift_single",
-      "kind": "walk"
-    },
-    {
-      "a": "F2_corridor_access_lift_single",
-      "b": "F2_corridor_room_203",
-      "kind": "walk"
-    },
-    {
-      "a": "F2_corridor_room_203",
-      "b": "F2_corridor_lab_203",
-      "kind": "walk"
-    },
-    {
-      "a": "F2_corridor_lab_203",
-      "b": "F2_corridor_room_204",
-      "kind": "walk"
-    },
-    {
-      "a": "F2_corridor_room_204",
-      "b": "F2_corridor_lab_204",
-      "kind": "walk"
-    },
-    {
-      "a": "F2_corridor_lab_204",
-      "b": "F2_corridor_access_lift_pair_a",
-      "kind": "walk"
-    },
-    {
-      "a": "F2_corridor_access_lift_pair_a",
-      "b": "F2_stair_centre",
-      "kind": "walk"
-    },
-    {
-      "a": "F2_stair_centre",
-      "b": "F2_corridor_access_lift_pair_b",
-      "kind": "walk"
-    },
-    {
-      "a": "F2_corridor_access_lift_pair_b",
-      "b": "F2_corridor_room_205",
-      "kind": "walk"
-    },
-    {
-      "a": "F2_corridor_room_205",
-      "b": "F2_corridor_lab_205",
-      "kind": "walk"
-    },
-    {
-      "a": "F2_corridor_lab_205",
-      "b": "F2_corridor_room_206",
-      "kind": "walk"
-    },
-    {
-      "a": "F2_corridor_room_206",
-      "b": "F2_corridor_lab_206",
-      "kind": "walk"
-    },
-    {
-      "a": "F2_corridor_f2_restroom_men",
-      "b": "F2_stair_sclas",
-      "kind": "walk"
-    },
-    {
-      "a": "F2_stair_sclas",
-      "b": "F2_corridor_room_207",
-      "kind": "walk"
-    },
-    {
-      "a": "F2_corridor_room_207",
-      "b": "F2_corridor_lab_207",
-      "kind": "walk"
-    },
-    {
-      "a": "F2_corridor_lab_207",
-      "b": "F2_corridor_room_208",
-      "kind": "walk"
-    },
-    {
-      "a": "F2_corridor_room_208",
-      "b": "F2_sclas_edge",
-      "kind": "walk"
-    },
-    {
       "a": "F3_corridor_room_301",
       "b": "F3_door_room_301",
       "kind": "walk"
@@ -4489,111 +4265,6 @@
     {
       "a": "F3_corridor_f3_staff_room",
       "b": "F3_door_F3_staff_room",
-      "kind": "walk"
-    },
-    {
-      "a": "F3_scad_edge",
-      "b": "F3_corridor_room_301",
-      "kind": "walk"
-    },
-    {
-      "a": "F3_corridor_room_301",
-      "b": "F3_stair_scad",
-      "kind": "walk"
-    },
-    {
-      "a": "F3_stair_scad",
-      "b": "F3_corridor_f3_staff_room",
-      "kind": "walk"
-    },
-    {
-      "a": "F3_corridor_f3_staff_room",
-      "b": "F3_corridor_f3_restroom_women",
-      "kind": "walk"
-    },
-    {
-      "a": "F3_corridor_f3_restroom_women",
-      "b": "F3_corridor_room_302",
-      "kind": "walk"
-    },
-    {
-      "a": "F3_corridor_room_302",
-      "b": "F3_corridor_lab_301",
-      "kind": "walk"
-    },
-    {
-      "a": "F3_corridor_lab_301",
-      "b": "F3_corridor_access_lift_single",
-      "kind": "walk"
-    },
-    {
-      "a": "F3_corridor_access_lift_single",
-      "b": "F3_corridor_room_303",
-      "kind": "walk"
-    },
-    {
-      "a": "F3_corridor_room_303",
-      "b": "F3_corridor_lab_302",
-      "kind": "walk"
-    },
-    {
-      "a": "F3_corridor_lab_302",
-      "b": "F3_corridor_room_304",
-      "kind": "walk"
-    },
-    {
-      "a": "F3_corridor_room_304",
-      "b": "F3_corridor_access_lift_pair_a",
-      "kind": "walk"
-    },
-    {
-      "a": "F3_corridor_access_lift_pair_a",
-      "b": "F3_stair_centre",
-      "kind": "walk"
-    },
-    {
-      "a": "F3_stair_centre",
-      "b": "F3_corridor_room_305",
-      "kind": "walk"
-    },
-    {
-      "a": "F3_corridor_room_305",
-      "b": "F3_corridor_access_lift_pair_b",
-      "kind": "walk"
-    },
-    {
-      "a": "F3_corridor_access_lift_pair_b",
-      "b": "F3_corridor_lab_303",
-      "kind": "walk"
-    },
-    {
-      "a": "F3_corridor_lab_303",
-      "b": "F3_corridor_room_306",
-      "kind": "walk"
-    },
-    {
-      "a": "F3_corridor_room_306",
-      "b": "F3_corridor_lab_304",
-      "kind": "walk"
-    },
-    {
-      "a": "F3_corridor_lab_304",
-      "b": "F3_corridor_room_307",
-      "kind": "walk"
-    },
-    {
-      "a": "F3_corridor_f3_restroom_men",
-      "b": "F3_stair_sclas",
-      "kind": "walk"
-    },
-    {
-      "a": "F3_stair_sclas",
-      "b": "F3_corridor_room_308",
-      "kind": "walk"
-    },
-    {
-      "a": "F3_corridor_room_308",
-      "b": "F3_sclas_edge",
       "kind": "walk"
     },
     {
@@ -4687,111 +4358,6 @@
       "kind": "walk"
     },
     {
-      "a": "F4_scad_edge",
-      "b": "F4_corridor_room_401",
-      "kind": "walk"
-    },
-    {
-      "a": "F4_corridor_room_401",
-      "b": "F4_stair_scad",
-      "kind": "walk"
-    },
-    {
-      "a": "F4_stair_scad",
-      "b": "F4_corridor_f4_staff_room",
-      "kind": "walk"
-    },
-    {
-      "a": "F4_corridor_f4_staff_room",
-      "b": "F4_corridor_f4_restroom_women",
-      "kind": "walk"
-    },
-    {
-      "a": "F4_corridor_f4_restroom_women",
-      "b": "F4_corridor_room_402",
-      "kind": "walk"
-    },
-    {
-      "a": "F4_corridor_room_402",
-      "b": "F4_corridor_lab_401",
-      "kind": "walk"
-    },
-    {
-      "a": "F4_corridor_lab_401",
-      "b": "F4_corridor_access_lift_single",
-      "kind": "walk"
-    },
-    {
-      "a": "F4_corridor_access_lift_single",
-      "b": "F4_corridor_room_403",
-      "kind": "walk"
-    },
-    {
-      "a": "F4_corridor_room_403",
-      "b": "F4_corridor_lab_402",
-      "kind": "walk"
-    },
-    {
-      "a": "F4_corridor_lab_402",
-      "b": "F4_corridor_room_404",
-      "kind": "walk"
-    },
-    {
-      "a": "F4_corridor_room_404",
-      "b": "F4_corridor_access_lift_pair_a",
-      "kind": "walk"
-    },
-    {
-      "a": "F4_corridor_access_lift_pair_a",
-      "b": "F4_stair_centre",
-      "kind": "walk"
-    },
-    {
-      "a": "F4_stair_centre",
-      "b": "F4_corridor_room_405",
-      "kind": "walk"
-    },
-    {
-      "a": "F4_corridor_room_405",
-      "b": "F4_corridor_access_lift_pair_b",
-      "kind": "walk"
-    },
-    {
-      "a": "F4_corridor_access_lift_pair_b",
-      "b": "F4_corridor_lab_403",
-      "kind": "walk"
-    },
-    {
-      "a": "F4_corridor_lab_403",
-      "b": "F4_corridor_room_406",
-      "kind": "walk"
-    },
-    {
-      "a": "F4_corridor_room_406",
-      "b": "F4_corridor_lab_404",
-      "kind": "walk"
-    },
-    {
-      "a": "F4_corridor_lab_404",
-      "b": "F4_corridor_room_407",
-      "kind": "walk"
-    },
-    {
-      "a": "F4_corridor_f4_restroom_men",
-      "b": "F4_stair_sclas",
-      "kind": "walk"
-    },
-    {
-      "a": "F4_stair_sclas",
-      "b": "F4_corridor_room_408",
-      "kind": "walk"
-    },
-    {
-      "a": "F4_corridor_room_408",
-      "b": "F4_sclas_edge",
-      "kind": "walk"
-    },
-    {
       "a": "F5_corridor_room_501",
       "b": "F5_door_room_501",
       "kind": "walk"
@@ -4879,111 +4445,6 @@
     {
       "a": "F5_corridor_f5_staff_room",
       "b": "F5_door_F5_staff_room",
-      "kind": "walk"
-    },
-    {
-      "a": "F5_scad_edge",
-      "b": "F5_corridor_room_501",
-      "kind": "walk"
-    },
-    {
-      "a": "F5_corridor_room_501",
-      "b": "F5_stair_scad",
-      "kind": "walk"
-    },
-    {
-      "a": "F5_stair_scad",
-      "b": "F5_corridor_f5_staff_room",
-      "kind": "walk"
-    },
-    {
-      "a": "F5_corridor_f5_staff_room",
-      "b": "F5_corridor_f5_restroom_women",
-      "kind": "walk"
-    },
-    {
-      "a": "F5_corridor_f5_restroom_women",
-      "b": "F5_corridor_room_502",
-      "kind": "walk"
-    },
-    {
-      "a": "F5_corridor_room_502",
-      "b": "F5_corridor_lab_501",
-      "kind": "walk"
-    },
-    {
-      "a": "F5_corridor_lab_501",
-      "b": "F5_corridor_access_lift_single",
-      "kind": "walk"
-    },
-    {
-      "a": "F5_corridor_access_lift_single",
-      "b": "F5_corridor_room_503",
-      "kind": "walk"
-    },
-    {
-      "a": "F5_corridor_room_503",
-      "b": "F5_corridor_lab_502",
-      "kind": "walk"
-    },
-    {
-      "a": "F5_corridor_lab_502",
-      "b": "F5_corridor_room_504",
-      "kind": "walk"
-    },
-    {
-      "a": "F5_corridor_room_504",
-      "b": "F5_corridor_access_lift_pair_a",
-      "kind": "walk"
-    },
-    {
-      "a": "F5_corridor_access_lift_pair_a",
-      "b": "F5_stair_centre",
-      "kind": "walk"
-    },
-    {
-      "a": "F5_stair_centre",
-      "b": "F5_corridor_room_505",
-      "kind": "walk"
-    },
-    {
-      "a": "F5_corridor_room_505",
-      "b": "F5_corridor_access_lift_pair_b",
-      "kind": "walk"
-    },
-    {
-      "a": "F5_corridor_access_lift_pair_b",
-      "b": "F5_corridor_lab_503",
-      "kind": "walk"
-    },
-    {
-      "a": "F5_corridor_lab_503",
-      "b": "F5_corridor_room_506",
-      "kind": "walk"
-    },
-    {
-      "a": "F5_corridor_room_506",
-      "b": "F5_corridor_lab_504",
-      "kind": "walk"
-    },
-    {
-      "a": "F5_corridor_lab_504",
-      "b": "F5_corridor_room_507",
-      "kind": "walk"
-    },
-    {
-      "a": "F5_corridor_f5_restroom_men",
-      "b": "F5_stair_sclas",
-      "kind": "walk"
-    },
-    {
-      "a": "F5_stair_sclas",
-      "b": "F5_corridor_room_508",
-      "kind": "walk"
-    },
-    {
-      "a": "F5_corridor_room_508",
-      "b": "F5_sclas_edge",
       "kind": "walk"
     },
     {
@@ -5137,43 +4598,8 @@
       "kind": "lift"
     },
     {
-      "a": "G_corridor_room_004",
-      "b": "G_corridor_lab_005",
-      "kind": "walk"
-    },
-    {
-      "a": "G_stair_sclas",
-      "b": "G_corridor_g_sclas_pr",
-      "kind": "walk"
-    },
-    {
-      "a": "G_corridor_g_sclas_pr",
-      "b": "G_sclas_entrance",
-      "kind": "walk"
-    },
-    {
-      "a": "G_corridor_lab_005",
-      "b": "G_corridor_g_staff_room_sclas",
-      "kind": "walk"
-    },
-    {
-      "a": "G_corridor_g_staff_room_sclas",
-      "b": "G_corridor_g_restroom_men",
-      "kind": "walk"
-    },
-    {
       "a": "G_corridor_g_staff_room_sclas",
       "b": "G_door_G_staff_room_sclas",
-      "kind": "walk"
-    },
-    {
-      "a": "F1_corridor_lab_106",
-      "b": "F1_corridor_f1_staff_room_sclas",
-      "kind": "walk"
-    },
-    {
-      "a": "F1_corridor_f1_staff_room_sclas",
-      "b": "F1_corridor_f1_restroom_men",
       "kind": "walk"
     },
     {
@@ -5182,28 +4608,8 @@
       "kind": "walk"
     },
     {
-      "a": "F2_corridor_lab_206",
-      "b": "F2_corridor_f2_staff_room_sclas",
-      "kind": "walk"
-    },
-    {
-      "a": "F2_corridor_f2_staff_room_sclas",
-      "b": "F2_corridor_f2_restroom_men",
-      "kind": "walk"
-    },
-    {
       "a": "F2_corridor_f2_staff_room_sclas",
       "b": "F2_door_F2_staff_room_sclas",
-      "kind": "walk"
-    },
-    {
-      "a": "F3_corridor_room_307",
-      "b": "F3_corridor_f3_staff_room_sclas",
-      "kind": "walk"
-    },
-    {
-      "a": "F3_corridor_f3_staff_room_sclas",
-      "b": "F3_corridor_f3_restroom_men",
       "kind": "walk"
     },
     {
@@ -5212,33 +4618,783 @@
       "kind": "walk"
     },
     {
-      "a": "F4_corridor_room_407",
-      "b": "F4_corridor_f4_staff_room_sclas",
-      "kind": "walk"
-    },
-    {
-      "a": "F4_corridor_f4_staff_room_sclas",
-      "b": "F4_corridor_f4_restroom_men",
-      "kind": "walk"
-    },
-    {
       "a": "F4_corridor_f4_staff_room_sclas",
       "b": "F4_door_F4_staff_room_sclas",
       "kind": "walk"
     },
     {
-      "a": "F5_corridor_room_507",
+      "a": "F5_corridor_f5_staff_room_sclas",
+      "b": "F5_door_F5_staff_room_sclas",
+      "kind": "walk"
+    },
+    {
+      "a": "G_scad_slide",
+      "b": "G_scad_slide_top",
+      "kind": "walk"
+    },
+    {
+      "a": "G_scad_slide_top",
+      "b": "G_scad_slide_hall",
+      "kind": "walk"
+    },
+    {
+      "a": "G_scad_steps",
+      "b": "G_scad_steps_top",
+      "kind": "walk"
+    },
+    {
+      "a": "G_scad_steps_top",
+      "b": "G_scad_steps_hall",
+      "kind": "walk"
+    },
+    {
+      "a": "G_sclas_slide",
+      "b": "G_sclas_slide_top",
+      "kind": "walk"
+    },
+    {
+      "a": "G_sclas_slide_top",
+      "b": "G_sclas_slide_hall",
+      "kind": "walk"
+    },
+    {
+      "a": "G_sclas_steps",
+      "b": "G_sclas_steps_top",
+      "kind": "walk"
+    },
+    {
+      "a": "G_sclas_steps_top",
+      "b": "G_sclas_steps_hall",
+      "kind": "walk"
+    },
+    {
+      "a": "G_sclas_entrance",
+      "b": "G_sclas_steps_hall",
+      "kind": "walk"
+    },
+    {
+      "a": "G_sclas_steps_hall",
+      "b": "G_sclas_slide_hall",
+      "kind": "walk"
+    },
+    {
+      "a": "G_sclas_slide_hall",
+      "b": "G_corridor_g_sclas_pr",
+      "kind": "walk"
+    },
+    {
+      "a": "G_corridor_g_sclas_pr",
+      "b": "G_stair_sclas",
+      "kind": "walk"
+    },
+    {
+      "a": "G_stair_sclas",
+      "b": "G_corridor_g_restroom_men",
+      "kind": "walk"
+    },
+    {
+      "a": "G_corridor_g_restroom_men",
+      "b": "G_corridor_g_staff_room_sclas",
+      "kind": "walk"
+    },
+    {
+      "a": "G_corridor_g_staff_room_sclas",
+      "b": "G_corridor_lab_005",
+      "kind": "walk"
+    },
+    {
+      "a": "G_corridor_lab_005",
+      "b": "G_corridor_room_004",
+      "kind": "walk"
+    },
+    {
+      "a": "G_corridor_room_004",
+      "b": "G_corridor_access_lift_pair_b",
+      "kind": "walk"
+    },
+    {
+      "a": "G_corridor_access_lift_pair_b",
+      "b": "G_corridor_lab_004",
+      "kind": "walk"
+    },
+    {
+      "a": "G_corridor_lab_004",
+      "b": "G_corridor_access_lift_pair_a",
+      "kind": "walk"
+    },
+    {
+      "a": "G_corridor_access_lift_pair_a",
+      "b": "G_stair_centre",
+      "kind": "walk"
+    },
+    {
+      "a": "G_stair_centre",
+      "b": "G_corridor_room_003",
+      "kind": "walk"
+    },
+    {
+      "a": "G_corridor_room_003",
+      "b": "G_corridor_lab_003",
+      "kind": "walk"
+    },
+    {
+      "a": "G_corridor_lab_003",
+      "b": "G_corridor_room_002",
+      "kind": "walk"
+    },
+    {
+      "a": "G_corridor_room_002",
+      "b": "G_corridor_lab_002",
+      "kind": "walk"
+    },
+    {
+      "a": "G_corridor_lab_002",
+      "b": "G_corridor_room_001",
+      "kind": "walk"
+    },
+    {
+      "a": "G_corridor_room_001",
+      "b": "G_corridor_lab_001",
+      "kind": "walk"
+    },
+    {
+      "a": "G_corridor_lab_001",
+      "b": "G_corridor_g_restroom_women",
+      "kind": "walk"
+    },
+    {
+      "a": "G_corridor_g_restroom_women",
+      "b": "G_corridor_g_staff_room",
+      "kind": "walk"
+    },
+    {
+      "a": "G_corridor_g_staff_room",
+      "b": "G_corridor_access_lift_single",
+      "kind": "walk"
+    },
+    {
+      "a": "G_corridor_access_lift_single",
+      "b": "G_corridor_g_scad_pr",
+      "kind": "walk"
+    },
+    {
+      "a": "G_corridor_g_scad_pr",
+      "b": "G_stair_scad",
+      "kind": "walk"
+    },
+    {
+      "a": "G_stair_scad",
+      "b": "G_scad_slide_hall",
+      "kind": "walk"
+    },
+    {
+      "a": "G_scad_slide_hall",
+      "b": "G_corridor_g_open_hall",
+      "kind": "walk"
+    },
+    {
+      "a": "G_corridor_g_open_hall",
+      "b": "G_scad_steps_hall",
+      "kind": "walk"
+    },
+    {
+      "a": "G_scad_steps_hall",
+      "b": "G_scad_entrance",
+      "kind": "walk"
+    },
+    {
+      "a": "F1_sclas_edge",
+      "b": "F1_corridor_lab_107",
+      "kind": "walk"
+    },
+    {
+      "a": "F1_corridor_lab_107",
+      "b": "F1_corridor_room_106",
+      "kind": "walk"
+    },
+    {
+      "a": "F1_corridor_room_106",
+      "b": "F1_stair_sclas",
+      "kind": "walk"
+    },
+    {
+      "a": "F1_stair_sclas",
+      "b": "F1_corridor_f1_restroom_men",
+      "kind": "walk"
+    },
+    {
+      "a": "F1_corridor_f1_restroom_men",
+      "b": "F1_corridor_f1_staff_room_sclas",
+      "kind": "walk"
+    },
+    {
+      "a": "F1_corridor_f1_staff_room_sclas",
+      "b": "F1_corridor_lab_106",
+      "kind": "walk"
+    },
+    {
+      "a": "F1_corridor_lab_106",
+      "b": "F1_corridor_room_105",
+      "kind": "walk"
+    },
+    {
+      "a": "F1_corridor_room_105",
+      "b": "F1_corridor_lab_105",
+      "kind": "walk"
+    },
+    {
+      "a": "F1_corridor_lab_105",
+      "b": "F1_corridor_room_104",
+      "kind": "walk"
+    },
+    {
+      "a": "F1_corridor_room_104",
+      "b": "F1_corridor_access_lift_pair_b",
+      "kind": "walk"
+    },
+    {
+      "a": "F1_corridor_access_lift_pair_b",
+      "b": "F1_corridor_access_lift_pair_a",
+      "kind": "walk"
+    },
+    {
+      "a": "F1_corridor_access_lift_pair_a",
+      "b": "F1_stair_centre",
+      "kind": "walk"
+    },
+    {
+      "a": "F1_stair_centre",
+      "b": "F1_corridor_lab_104",
+      "kind": "walk"
+    },
+    {
+      "a": "F1_corridor_lab_104",
+      "b": "F1_corridor_room_103",
+      "kind": "walk"
+    },
+    {
+      "a": "F1_corridor_room_103",
+      "b": "F1_corridor_lab_103",
+      "kind": "walk"
+    },
+    {
+      "a": "F1_corridor_lab_103",
+      "b": "F1_corridor_room_102",
+      "kind": "walk"
+    },
+    {
+      "a": "F1_corridor_room_102",
+      "b": "F1_corridor_lab_102",
+      "kind": "walk"
+    },
+    {
+      "a": "F1_corridor_lab_102",
+      "b": "F1_corridor_room_101",
+      "kind": "walk"
+    },
+    {
+      "a": "F1_corridor_room_101",
+      "b": "F1_corridor_f1_restroom_women",
+      "kind": "walk"
+    },
+    {
+      "a": "F1_corridor_f1_restroom_women",
+      "b": "F1_corridor_f1_staff_room",
+      "kind": "walk"
+    },
+    {
+      "a": "F1_corridor_f1_staff_room",
+      "b": "F1_corridor_lab_101",
+      "kind": "walk"
+    },
+    {
+      "a": "F1_corridor_lab_101",
+      "b": "F1_corridor_access_lift_single",
+      "kind": "walk"
+    },
+    {
+      "a": "F1_corridor_access_lift_single",
+      "b": "F1_stair_scad",
+      "kind": "walk"
+    },
+    {
+      "a": "F1_stair_scad",
+      "b": "F1_scad_edge",
+      "kind": "walk"
+    },
+    {
+      "a": "F2_sclas_edge",
+      "b": "F2_corridor_room_208",
+      "kind": "walk"
+    },
+    {
+      "a": "F2_corridor_room_208",
+      "b": "F2_corridor_lab_207",
+      "kind": "walk"
+    },
+    {
+      "a": "F2_corridor_lab_207",
+      "b": "F2_corridor_room_207",
+      "kind": "walk"
+    },
+    {
+      "a": "F2_corridor_room_207",
+      "b": "F2_stair_sclas",
+      "kind": "walk"
+    },
+    {
+      "a": "F2_stair_sclas",
+      "b": "F2_corridor_f2_restroom_men",
+      "kind": "walk"
+    },
+    {
+      "a": "F2_corridor_f2_restroom_men",
+      "b": "F2_corridor_f2_staff_room_sclas",
+      "kind": "walk"
+    },
+    {
+      "a": "F2_corridor_f2_staff_room_sclas",
+      "b": "F2_corridor_lab_206",
+      "kind": "walk"
+    },
+    {
+      "a": "F2_corridor_lab_206",
+      "b": "F2_corridor_room_206",
+      "kind": "walk"
+    },
+    {
+      "a": "F2_corridor_room_206",
+      "b": "F2_corridor_lab_205",
+      "kind": "walk"
+    },
+    {
+      "a": "F2_corridor_lab_205",
+      "b": "F2_corridor_room_205",
+      "kind": "walk"
+    },
+    {
+      "a": "F2_corridor_room_205",
+      "b": "F2_corridor_access_lift_pair_b",
+      "kind": "walk"
+    },
+    {
+      "a": "F2_corridor_access_lift_pair_b",
+      "b": "F2_corridor_access_lift_pair_a",
+      "kind": "walk"
+    },
+    {
+      "a": "F2_corridor_access_lift_pair_a",
+      "b": "F2_stair_centre",
+      "kind": "walk"
+    },
+    {
+      "a": "F2_stair_centre",
+      "b": "F2_corridor_lab_204",
+      "kind": "walk"
+    },
+    {
+      "a": "F2_corridor_lab_204",
+      "b": "F2_corridor_room_204",
+      "kind": "walk"
+    },
+    {
+      "a": "F2_corridor_room_204",
+      "b": "F2_corridor_lab_203",
+      "kind": "walk"
+    },
+    {
+      "a": "F2_corridor_lab_203",
+      "b": "F2_corridor_room_203",
+      "kind": "walk"
+    },
+    {
+      "a": "F2_corridor_room_203",
+      "b": "F2_corridor_lab_202",
+      "kind": "walk"
+    },
+    {
+      "a": "F2_corridor_lab_202",
+      "b": "F2_corridor_room_202",
+      "kind": "walk"
+    },
+    {
+      "a": "F2_corridor_room_202",
+      "b": "F2_corridor_f2_restroom_women",
+      "kind": "walk"
+    },
+    {
+      "a": "F2_corridor_f2_restroom_women",
+      "b": "F2_corridor_f2_staff_room",
+      "kind": "walk"
+    },
+    {
+      "a": "F2_corridor_f2_staff_room",
+      "b": "F2_corridor_lab_201",
+      "kind": "walk"
+    },
+    {
+      "a": "F2_corridor_lab_201",
+      "b": "F2_corridor_access_lift_single",
+      "kind": "walk"
+    },
+    {
+      "a": "F2_corridor_access_lift_single",
+      "b": "F2_corridor_room_201",
+      "kind": "walk"
+    },
+    {
+      "a": "F2_corridor_room_201",
+      "b": "F2_stair_scad",
+      "kind": "walk"
+    },
+    {
+      "a": "F2_stair_scad",
+      "b": "F2_scad_edge",
+      "kind": "walk"
+    },
+    {
+      "a": "F3_sclas_edge",
+      "b": "F3_corridor_room_308",
+      "kind": "walk"
+    },
+    {
+      "a": "F3_corridor_room_308",
+      "b": "F3_stair_sclas",
+      "kind": "walk"
+    },
+    {
+      "a": "F3_stair_sclas",
+      "b": "F3_corridor_f3_restroom_men",
+      "kind": "walk"
+    },
+    {
+      "a": "F3_corridor_f3_restroom_men",
+      "b": "F3_corridor_f3_staff_room_sclas",
+      "kind": "walk"
+    },
+    {
+      "a": "F3_corridor_f3_staff_room_sclas",
+      "b": "F3_corridor_room_307",
+      "kind": "walk"
+    },
+    {
+      "a": "F3_corridor_room_307",
+      "b": "F3_corridor_lab_304",
+      "kind": "walk"
+    },
+    {
+      "a": "F3_corridor_lab_304",
+      "b": "F3_corridor_room_306",
+      "kind": "walk"
+    },
+    {
+      "a": "F3_corridor_room_306",
+      "b": "F3_corridor_lab_303",
+      "kind": "walk"
+    },
+    {
+      "a": "F3_corridor_lab_303",
+      "b": "F3_corridor_access_lift_pair_b",
+      "kind": "walk"
+    },
+    {
+      "a": "F3_corridor_access_lift_pair_b",
+      "b": "F3_corridor_room_305",
+      "kind": "walk"
+    },
+    {
+      "a": "F3_corridor_room_305",
+      "b": "F3_corridor_access_lift_pair_a",
+      "kind": "walk"
+    },
+    {
+      "a": "F3_corridor_access_lift_pair_a",
+      "b": "F3_stair_centre",
+      "kind": "walk"
+    },
+    {
+      "a": "F3_stair_centre",
+      "b": "F3_corridor_room_304",
+      "kind": "walk"
+    },
+    {
+      "a": "F3_corridor_room_304",
+      "b": "F3_corridor_lab_302",
+      "kind": "walk"
+    },
+    {
+      "a": "F3_corridor_lab_302",
+      "b": "F3_corridor_room_303",
+      "kind": "walk"
+    },
+    {
+      "a": "F3_corridor_room_303",
+      "b": "F3_corridor_lab_301",
+      "kind": "walk"
+    },
+    {
+      "a": "F3_corridor_lab_301",
+      "b": "F3_corridor_room_302",
+      "kind": "walk"
+    },
+    {
+      "a": "F3_corridor_room_302",
+      "b": "F3_corridor_f3_restroom_women",
+      "kind": "walk"
+    },
+    {
+      "a": "F3_corridor_f3_restroom_women",
+      "b": "F3_corridor_f3_staff_room",
+      "kind": "walk"
+    },
+    {
+      "a": "F3_corridor_f3_staff_room",
+      "b": "F3_corridor_access_lift_single",
+      "kind": "walk"
+    },
+    {
+      "a": "F3_corridor_access_lift_single",
+      "b": "F3_corridor_room_301",
+      "kind": "walk"
+    },
+    {
+      "a": "F3_corridor_room_301",
+      "b": "F3_stair_scad",
+      "kind": "walk"
+    },
+    {
+      "a": "F3_stair_scad",
+      "b": "F3_scad_edge",
+      "kind": "walk"
+    },
+    {
+      "a": "F4_sclas_edge",
+      "b": "F4_corridor_room_408",
+      "kind": "walk"
+    },
+    {
+      "a": "F4_corridor_room_408",
+      "b": "F4_stair_sclas",
+      "kind": "walk"
+    },
+    {
+      "a": "F4_stair_sclas",
+      "b": "F4_corridor_f4_restroom_men",
+      "kind": "walk"
+    },
+    {
+      "a": "F4_corridor_f4_restroom_men",
+      "b": "F4_corridor_f4_staff_room_sclas",
+      "kind": "walk"
+    },
+    {
+      "a": "F4_corridor_f4_staff_room_sclas",
+      "b": "F4_corridor_room_407",
+      "kind": "walk"
+    },
+    {
+      "a": "F4_corridor_room_407",
+      "b": "F4_corridor_lab_404",
+      "kind": "walk"
+    },
+    {
+      "a": "F4_corridor_lab_404",
+      "b": "F4_corridor_room_406",
+      "kind": "walk"
+    },
+    {
+      "a": "F4_corridor_room_406",
+      "b": "F4_corridor_lab_403",
+      "kind": "walk"
+    },
+    {
+      "a": "F4_corridor_lab_403",
+      "b": "F4_corridor_access_lift_pair_b",
+      "kind": "walk"
+    },
+    {
+      "a": "F4_corridor_access_lift_pair_b",
+      "b": "F4_corridor_room_405",
+      "kind": "walk"
+    },
+    {
+      "a": "F4_corridor_room_405",
+      "b": "F4_corridor_access_lift_pair_a",
+      "kind": "walk"
+    },
+    {
+      "a": "F4_corridor_access_lift_pair_a",
+      "b": "F4_stair_centre",
+      "kind": "walk"
+    },
+    {
+      "a": "F4_stair_centre",
+      "b": "F4_corridor_room_404",
+      "kind": "walk"
+    },
+    {
+      "a": "F4_corridor_room_404",
+      "b": "F4_corridor_lab_402",
+      "kind": "walk"
+    },
+    {
+      "a": "F4_corridor_lab_402",
+      "b": "F4_corridor_room_403",
+      "kind": "walk"
+    },
+    {
+      "a": "F4_corridor_room_403",
+      "b": "F4_corridor_lab_401",
+      "kind": "walk"
+    },
+    {
+      "a": "F4_corridor_lab_401",
+      "b": "F4_corridor_room_402",
+      "kind": "walk"
+    },
+    {
+      "a": "F4_corridor_room_402",
+      "b": "F4_corridor_f4_restroom_women",
+      "kind": "walk"
+    },
+    {
+      "a": "F4_corridor_f4_restroom_women",
+      "b": "F4_corridor_f4_staff_room",
+      "kind": "walk"
+    },
+    {
+      "a": "F4_corridor_f4_staff_room",
+      "b": "F4_corridor_access_lift_single",
+      "kind": "walk"
+    },
+    {
+      "a": "F4_corridor_access_lift_single",
+      "b": "F4_corridor_room_401",
+      "kind": "walk"
+    },
+    {
+      "a": "F4_corridor_room_401",
+      "b": "F4_stair_scad",
+      "kind": "walk"
+    },
+    {
+      "a": "F4_stair_scad",
+      "b": "F4_scad_edge",
+      "kind": "walk"
+    },
+    {
+      "a": "F5_sclas_edge",
+      "b": "F5_corridor_room_508",
+      "kind": "walk"
+    },
+    {
+      "a": "F5_corridor_room_508",
+      "b": "F5_stair_sclas",
+      "kind": "walk"
+    },
+    {
+      "a": "F5_stair_sclas",
+      "b": "F5_corridor_f5_restroom_men",
+      "kind": "walk"
+    },
+    {
+      "a": "F5_corridor_f5_restroom_men",
       "b": "F5_corridor_f5_staff_room_sclas",
       "kind": "walk"
     },
     {
       "a": "F5_corridor_f5_staff_room_sclas",
-      "b": "F5_corridor_f5_restroom_men",
+      "b": "F5_corridor_room_507",
       "kind": "walk"
     },
     {
-      "a": "F5_corridor_f5_staff_room_sclas",
-      "b": "F5_door_F5_staff_room_sclas",
+      "a": "F5_corridor_room_507",
+      "b": "F5_corridor_lab_504",
+      "kind": "walk"
+    },
+    {
+      "a": "F5_corridor_lab_504",
+      "b": "F5_corridor_room_506",
+      "kind": "walk"
+    },
+    {
+      "a": "F5_corridor_room_506",
+      "b": "F5_corridor_lab_503",
+      "kind": "walk"
+    },
+    {
+      "a": "F5_corridor_lab_503",
+      "b": "F5_corridor_access_lift_pair_b",
+      "kind": "walk"
+    },
+    {
+      "a": "F5_corridor_access_lift_pair_b",
+      "b": "F5_corridor_room_505",
+      "kind": "walk"
+    },
+    {
+      "a": "F5_corridor_room_505",
+      "b": "F5_corridor_access_lift_pair_a",
+      "kind": "walk"
+    },
+    {
+      "a": "F5_corridor_access_lift_pair_a",
+      "b": "F5_stair_centre",
+      "kind": "walk"
+    },
+    {
+      "a": "F5_stair_centre",
+      "b": "F5_corridor_room_504",
+      "kind": "walk"
+    },
+    {
+      "a": "F5_corridor_room_504",
+      "b": "F5_corridor_lab_502",
+      "kind": "walk"
+    },
+    {
+      "a": "F5_corridor_lab_502",
+      "b": "F5_corridor_room_503",
+      "kind": "walk"
+    },
+    {
+      "a": "F5_corridor_room_503",
+      "b": "F5_corridor_lab_501",
+      "kind": "walk"
+    },
+    {
+      "a": "F5_corridor_lab_501",
+      "b": "F5_corridor_room_502",
+      "kind": "walk"
+    },
+    {
+      "a": "F5_corridor_room_502",
+      "b": "F5_corridor_f5_restroom_women",
+      "kind": "walk"
+    },
+    {
+      "a": "F5_corridor_f5_restroom_women",
+      "b": "F5_corridor_f5_staff_room",
+      "kind": "walk"
+    },
+    {
+      "a": "F5_corridor_f5_staff_room",
+      "b": "F5_corridor_access_lift_single",
+      "kind": "walk"
+    },
+    {
+      "a": "F5_corridor_access_lift_single",
+      "b": "F5_corridor_room_501",
+      "kind": "walk"
+    },
+    {
+      "a": "F5_corridor_room_501",
+      "b": "F5_stair_scad",
+      "kind": "walk"
+    },
+    {
+      "a": "F5_stair_scad",
+      "b": "F5_scad_edge",
       "kind": "walk"
     }
   ],
@@ -5251,11 +5407,35 @@
       "qrValue": "start_scad_entrance"
     },
     {
+      "id": "start_scad_slide",
+      "label": "SCAD Entrance · Slide (Ramp)",
+      "nodeId": "G_scad_slide",
+      "isDefault": false
+    },
+    {
+      "id": "start_scad_steps",
+      "label": "SCAD Entrance · Steps",
+      "nodeId": "G_scad_steps",
+      "isDefault": false
+    },
+    {
       "id": "start_sclas_entrance",
       "label": "SCLAS Entrance · Ground Floor",
       "nodeId": "G_sclas_entrance",
       "isDefault": false,
       "qrValue": "start_sclas_entrance"
+    },
+    {
+      "id": "start_sclas_slide",
+      "label": "SCLAS Entrance · Slide (Ramp)",
+      "nodeId": "G_sclas_slide",
+      "isDefault": false
+    },
+    {
+      "id": "start_sclas_steps",
+      "label": "SCLAS Entrance · Steps",
+      "nodeId": "G_sclas_steps",
+      "isDefault": false
     },
     {
       "id": "start_G_scad_stairs",

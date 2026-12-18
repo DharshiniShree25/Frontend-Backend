@@ -184,13 +184,34 @@ namespace SCADNav.UI.Screens
         void ConfirmSuggestion()
         {
             if (string.IsNullOrEmpty(_suggestedId)) return;
-            AppManager.Navigation.SetStartPoint(_suggestedId);
+            if (_suggestedId == "start_scad_entrance" || _suggestedId == "start_sclas_entrance")
+            {
+                string prefix = _suggestedId == "start_scad_entrance" ? "start_scad" : "start_sclas";
+                string title = _suggestedId == "start_scad_entrance" ? "SCAD Entrance detected" : "SCLAS Entrance detected";
+                var items = new List<Overlays.SheetItem>
+                {
+                    new Overlays.SheetItem { icon = "arrow_forward", title = "Entrance Slide (Ramp · 4.85 m)", subtitle = "Start navigation up the entrance ramp",
+                        onPick = () => ApplyStartAndClose(prefix + "_slide") },
+                    new Overlays.SheetItem { icon = "stairs", title = "Entrance Steps (1.6 m)", subtitle = "Start navigation up the entrance steps",
+                        onPick = () => ApplyStartAndClose(prefix + "_steps") },
+                    new Overlays.SheetItem { icon = "door_front", title = "Entrance Doorway", subtitle = "Use the main entrance centre point",
+                        onPick = () => ApplyStartAndClose(_suggestedId) },
+                };
+                Overlays.Sheet(title, items, "Choose whether you are taking the entrance slide or steps.");
+                return;
+            }
+            ApplyStartAndClose(_suggestedId);
+        }
+
+        void ApplyStartAndClose(string id)
+        {
+            AppManager.Navigation.SetStartPoint(id);
             if (_args != null && _args.onChanged != null) _args.onChanged();
-            Overlays.Toast("Start point set to " + AppManager.Map.GetStartPoint(_suggestedId).label, "my_location");
+            Overlays.Toast("Start point set to " + AppManager.Map.GetStartPoint(id).label, "my_location");
             AppManager.Screens.Back();
         }
 
-        static ulong PerceptualHash(Color32[] pixels)
+        public static ulong PerceptualHash(Color32[] pixels)
         {
             var gray = new double[32 * 32];
             for (int y = 0; y < 32; y++) for (int x = 0; x < 32; x++)
@@ -212,7 +233,7 @@ namespace SCADNav.UI.Screens
             return hash;
         }
 
-        static int BestOrientationDistance(ulong a, ulong b)
+        public static int BestOrientationDistance(ulong a, ulong b)
         {
             int best = 64;
             for (int flip = 0; flip < 2; flip++) for (int rot = 0; rot < 4; rot++)

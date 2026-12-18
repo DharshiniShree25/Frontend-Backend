@@ -15,15 +15,16 @@ namespace SCADNav.CameraPreview
 {
     /// <summary>
     /// ARCore camera and world-space route visuals, plus a 3D overlay fallback when ARCore is
-    /// unavailable on a device. Renders glowing 3D floor arrows and an animated Hopper or Eleven
-    /// guide character along the active route.
+    /// unavailable on a device. Renders floating 3D cyan chevron arrows, a floating destination pin,
+    /// and an animated Hopper or Eleven guide walking alongside the student.
     /// </summary>
     public sealed class ARWorldGuide : MonoBehaviour
     {
         const float EstimatedEyeHeight = 1.35f;
-        const float AutoPlaceDelaySeconds = 1.5f;
+        const float AutoPlaceDelaySeconds = 1.35f;
+        const float FloatingChevronHeight = 0.56f;
 
-        GameObject _rig, _floorRoot, _avatar;
+        GameObject _rig, _floorRoot, _avatar, _beacon;
         Camera _camera, _previousMainCamera;
         XROrigin _origin;
         ARPlaneManager _planes;
@@ -35,9 +36,14 @@ namespace SCADNav.CameraPreview
         Shader _guideShader;
         Material _arrowMaterial;
         Material _arrowPulseMaterial;
+        Material _beaconMaterial;
         readonly List<Material> _trackedMaterials = new List<Material>();
+        readonly List<Transform> _arrowTransforms = new List<Transform>();
         readonly List<Renderer> _arrowRenderers = new List<Renderer>();
+        readonly List<Vector3> _arrowBasePos = new List<Vector3>();
         readonly List<Vector3> _walkPath = new List<Vector3>();
+        readonly List<int> _walkPathNodeIndices = new List<int>();
+        readonly List<float> _walkCumulativeDistances = new List<float>();
 
         Transform _leftArm, _rightArm, _leftLeg, _rightLeg;
         string _guideName = "Eleven";
@@ -59,12 +65,14 @@ namespace SCADNav.CameraPreview
         Quaternion _gyroBaseInverse = Quaternion.identity;
         bool _hasGyroBase;
 
+        bool _avatarSmoothInit;
+        float _fallbackVirtualProgress;
+        int _lastSuggestedStep = -1;
+
         public bool IsReady { get { return _placed && !_error; } }
         public bool IsFallbackMode { get { return _fallbackOverlayMode; } }
         public Texture FallbackOverlayTexture { get { return _overlayTexture; } }
 
-        // A session can report "tracking" before AR Foundation has a usable camera texture.
-        // Treat the camera as live only after ARCameraBackground has actually enabled rendering.
         public bool IsTracking
         {
             get
@@ -78,6 +86,7 @@ namespace SCADNav.CameraPreview
         public bool HasError { get { return _error; } }
         public string Status { get; private set; } = "Starting ARCore…";
         public event Action RouteDeviationDetected;
+        public event Action<int> AutoStepIndexChanged;
 
         public void Begin(string guideName)
         {
@@ -92,6 +101,8 @@ namespace SCADNav.CameraPreview
             _offPathSeconds = _backwardSeconds = 0f;
             _receivedCameraFrame = false;
             _trackingStartedAt = 0f;
+            _lastSuggestedStep = -1;
+            _fallbackVirtualProgress = 0f;
             Status = "Starting ARCore…";
             _startedAt = Time.unscaledTime;
 
@@ -167,8 +178,8 @@ namespace SCADNav.CameraPreview
         }
 
         /// <summary>
-        /// Renders 3D arrows and the 3D Hopper/Eleven guide into a transparent RenderTexture so they
-        /// composite cleanly over the Camera2/WebCam live preview when ARCore is unavailable.
+        /// Renders floating 3D chevron arrows and the 3D Hopper/Eleven guide into a transparent RenderTexture
+        /// so they composite cleanly over the Camera2/WebCam live preview when ARCore is unavailable.
         /// </summary>
         public void BeginFallback3DOverlay(string guideName)
         {
@@ -180,6 +191,8 @@ namespace SCADNav.CameraPreview
             _guideName = guideName == "Hopper" ? "Hopper" : "Eleven";
             _startedAt = Time.unscaledTime;
             _trackingStartedAt = Time.unscaledTime;
+            _lastSuggestedStep = -1;
+            _fallbackVirtualProgress = 0f;
             Status = "Live Camera · 3D Guide Active";
 
             int rtW = Mathf.Clamp(Screen.width, 540, 1080);
@@ -227,6 +240,7 @@ namespace SCADNav.CameraPreview
             {
                 if (_avatar != null) Destroy(_avatar);
                 _avatar = null;
+                _avatarSmoothInit = false;
                 _leftArm = _rightArm = _leftLeg = _rightLeg = null;
                 CreateGuideAvatar();
             }
@@ -239,6 +253,8 @@ namespace SCADNav.CameraPreview
             if (_fallbackOverlayMode)
             {
                 _hasGyroBase = false;
+                _fallbackVirtualProgress = 0f;
+                _camera.transform.localPosition = new Vector3(0f, EstimatedEyeHeight, 0f);
                 PlaceEstimatedRouteAhead();
             }
             else
@@ -249,19 +265,42 @@ namespace SCADNav.CameraPreview
             }
         }
 
+        public void SyncToStep(int pathIndex)
+        {
+            if (!_fallbackOverlayMode || !_placed || _camera == null || _walkPath.Count < 2) return;
+            for (int i = 0; i < _walkPathNodeIndices.Count; i++)
+            {
+                if (_walkPathNodeIndices[i] >= pathIndex)
+                {
+                    _fallbackVirtualProgress = _walkCumulativeDistances[i];
+                    Vector3 dir;
+                    Vector3 pos = PointAlongPath(_fallbackVirtualProgress, out dir);
+                    _camera.transform.position = new Vector3(pos.x, _floorRoot.transform.position.y + EstimatedEyeHeight, pos.z);
+                    return;
+                }
+            }
+        }
+
         void ClearPlacedRoute()
         {
             if (_floorRoot != null) Destroy(_floorRoot);
             _floorRoot = null;
             _avatar = null;
+            _beacon = null;
+            _avatarSmoothInit = false;
+            _arrowTransforms.Clear();
             _arrowRenderers.Clear();
+            _arrowBasePos.Clear();
             _walkPath.Clear();
+            _walkPathNodeIndices.Clear();
+            _walkCumulativeDistances.Clear();
             _leftArm = _rightArm = _leftLeg = _rightLeg = null;
             _placed = false;
             _placedFromEstimate = false;
             _hasCameraSample = false;
             _deviationRaised = false;
             _offPathSeconds = _backwardSeconds = 0f;
+            _lastSuggestedStep = -1;
         }
 
         public void Stop()
@@ -272,13 +311,16 @@ namespace SCADNav.CameraPreview
             _rig = null;
             _floorRoot = null;
             _avatar = null;
+            _beacon = null;
             _camera = null;
             _origin = null;
             _planes = null;
             _raycasts = null;
             _cameraManager = null;
             _cameraBackground = null;
+            _arrowTransforms.Clear();
             _arrowRenderers.Clear();
+            _arrowBasePos.Clear();
             if (_overlayTexture != null)
             {
                 _overlayTexture.Release();
@@ -290,6 +332,7 @@ namespace SCADNav.CameraPreview
             _trackedMaterials.Clear();
             _arrowMaterial = null;
             _arrowPulseMaterial = null;
+            _beaconMaterial = null;
             if (_previousMainCamera != null) _previousMainCamera.enabled = true;
             _previousMainCamera = null;
             if (_xrManager != null && _startedXrSubsystems)
@@ -297,6 +340,8 @@ namespace SCADNav.CameraPreview
             _startedXrSubsystems = false;
             _xrManager = null;
             _walkPath.Clear();
+            _walkPathNodeIndices.Clear();
+            _walkCumulativeDistances.Clear();
             _leftArm = _rightArm = _leftLeg = _rightLeg = null;
             _placed = false;
             _placedFromEstimate = false;
@@ -304,6 +349,7 @@ namespace SCADNav.CameraPreview
             _receivedCameraFrame = false;
             _hasGyroBase = false;
             _gyroEnabled = false;
+            _avatarSmoothInit = false;
         }
 
         void OnCameraFrameReceived(ARCameraFrameEventArgs args)
@@ -320,7 +366,8 @@ namespace SCADNav.CameraPreview
             if (_fallbackOverlayMode)
             {
                 UpdateFallbackCameraPose();
-                AnimateArrows();
+                AnimateFloatingArrows();
+                AnimateBeacon();
                 AnimateAvatar();
                 return;
             }
@@ -378,9 +425,11 @@ namespace SCADNav.CameraPreview
             if (_placedFromEstimate)
                 TrySnapEstimatedFloorToPlane();
 
-            Status = _guideName + " guiding · AR active";
-            AnimateArrows();
+            Status = _guideName + " walking with you · AR active";
+            AnimateFloatingArrows();
+            AnimateBeacon();
             AnimateAvatar();
+            UpdateAutoStep();
             DetectRouteDeviation();
         }
 
@@ -391,7 +440,6 @@ namespace SCADNav.CameraPreview
             Quaternion raw = Input.gyro.attitude;
             if (raw.x == 0f && raw.y == 0f && raw.z == 0f && raw.w == 0f) return;
 
-            // Convert Android right-handed gyro attitude to Unity left-handed space.
             Quaternion converted = new Quaternion(raw.x, raw.y, -raw.z, -raw.w);
             Quaternion worldRot = Quaternion.Euler(90f, 0f, 0f) * converted;
             if (!_hasGyroBase)
@@ -437,7 +485,7 @@ namespace SCADNav.CameraPreview
             if (forward.sqrMagnitude < 0.01f) forward = Vector3.forward;
             forward.Normalize();
             Vector3 floorPos = new Vector3(_camera.transform.position.x, _camera.transform.position.y - EstimatedEyeHeight, _camera.transform.position.z)
-                               + forward * 0.5f;
+                               + forward * 0.35f;
             PlaceRouteAtPose(new Pose(floorPos, Quaternion.LookRotation(forward, Vector3.up)), TrackableId.invalidId, true);
         }
 
@@ -455,6 +503,8 @@ namespace SCADNav.CameraPreview
                 _floorRoot.transform.position += new Vector3(0f, dy, 0f);
                 for (int i = 0; i < _walkPath.Count; i++)
                     _walkPath[i] += new Vector3(0f, dy, 0f);
+                for (int i = 0; i < _arrowBasePos.Count; i++)
+                    _arrowBasePos[i] += new Vector3(0f, dy, 0f);
             }
             _placedFromEstimate = false;
         }
@@ -497,14 +547,15 @@ namespace SCADNav.CameraPreview
             }
 
             _walkPath.Clear();
+            _walkPathNodeIndices.Clear();
+            _walkCumulativeDistances.Clear();
             _pathEndsAtFloorChange = false;
 
             if (firstNext < 0)
             {
-                // Route changes floor immediately from the start point: place a clear local guide path ahead.
                 _floorRoot.transform.SetPositionAndRotation(hitPose.position + Vector3.up * 0.018f, Quaternion.LookRotation(cameraForward, Vector3.up));
-                _walkPath.Add(_floorRoot.transform.position);
-                _walkPath.Add(_floorRoot.transform.position + cameraForward * 4.5f);
+                AddWalkPoint(_floorRoot.transform.position, 0);
+                AddWalkPoint(_floorRoot.transform.position + cameraForward * 4.5f, 0);
                 _pathEndsAtFloorChange = true;
             }
             else
@@ -512,21 +563,67 @@ namespace SCADNav.CameraPreview
                 Vector3 mapDirection = MapVector(route[firstNext], start).normalized;
                 Quaternion mapToWorld = Quaternion.FromToRotation(mapDirection, cameraForward);
                 _floorRoot.transform.SetPositionAndRotation(hitPose.position + Vector3.up * 0.018f, mapToWorld);
-                _walkPath.Add(_floorRoot.transform.position);
+                AddWalkPoint(_floorRoot.transform.position, 0);
                 for (int i = 1; i < route.Count; i++)
                 {
                     if (route[i].floorId != start.floorId) { _pathEndsAtFloorChange = true; break; }
                     Vector3 local = MapVector(route[i], start);
                     Vector3 world = _floorRoot.transform.TransformPoint(local);
-                    _walkPath.Add(world);
+                    AddWalkPoint(world, i);
                 }
             }
 
-            CreateFloorArrows();
+            CreateFloatingChevrons();
+            CreateDestinationBeacon();
             CreateGuideAvatar();
             _placed = true;
             _placedFromEstimate = estimated;
             return true;
+        }
+
+        void AddWalkPoint(Vector3 world, int routeNodeIndex)
+        {
+            float dist = 0f;
+            if (_walkPath.Count > 0)
+                dist = _walkCumulativeDistances[_walkCumulativeDistances.Count - 1]
+                       + Vector3.ProjectOnPlane(world - _walkPath[_walkPath.Count - 1], Vector3.up).magnitude;
+            _walkPath.Add(world);
+            _walkPathNodeIndices.Add(routeNodeIndex);
+            _walkCumulativeDistances.Add(dist);
+        }
+
+        void UpdateAutoStep()
+        {
+            if (_fallbackOverlayMode || _camera == null || _walkPath.Count < 2) return;
+            var session = AppManager.Navigation != null ? AppManager.Navigation.Current : null;
+            if (session == null || !session.HasRoute || session.route.steps.Count == 0) return;
+
+            float nearestDistance, totalLength;
+            Vector3 expectedDirection;
+            float progress = FindNearestPathPosition(_camera.transform.position, out nearestDistance, out expectedDirection, out totalLength);
+            if (nearestDistance > 3.0f) return;
+
+            // Map current progress along _walkPath to the highest route pathIndex reached (+0.6m lookahead).
+            int reachedNodeIndex = 0;
+            for (int i = 0; i < _walkCumulativeDistances.Count; i++)
+            {
+                if (progress + 0.6f >= _walkCumulativeDistances[i])
+                    reachedNodeIndex = _walkPathNodeIndices[i];
+            }
+
+            int bestStep = 0;
+            for (int s = 0; s < session.route.steps.Count; s++)
+            {
+                var step = session.route.steps[s];
+                if (step.floorId == session.route.path[0].floorId && step.pathIndex <= reachedNodeIndex)
+                    bestStep = s;
+            }
+
+            if (bestStep > _lastSuggestedStep && bestStep > session.currentStep)
+            {
+                _lastSuggestedStep = bestStep;
+                if (AutoStepIndexChanged != null) AutoStepIndexChanged(bestStep);
+            }
         }
 
         void DetectRouteDeviation()
@@ -579,62 +676,101 @@ namespace SCADNav.CameraPreview
             return new Vector3(node.x - origin.x, 0f, -(node.y - origin.y));
         }
 
-        void CreateFloorArrows()
+        void CreateFloatingChevrons()
         {
+            _arrowTransforms.Clear();
             _arrowRenderers.Clear();
+            _arrowBasePos.Clear();
             if (_walkPath.Count < 2) return;
+
+            Mesh chevronMesh = FloatingChevronMesh();
             for (int segment = 0; segment < _walkPath.Count - 1; segment++)
             {
                 Vector3 a = _walkPath[segment], b = _walkPath[segment + 1];
                 Vector3 delta = b - a;
                 float length = delta.magnitude;
-                if (length < 0.1f) continue;
+                if (length < 0.15f) continue;
                 Vector3 direction = delta / length;
-                for (float d = 0.65f; d < length; d += 1.15f)
-                    CreateArrow(a + direction * d, direction);
+                for (float d = 0.55f; d < length - 0.15f; d += 1.0f)
+                    CreateFloatingChevron(a + direction * d, direction, chevronMesh);
             }
         }
 
-        void CreateArrow(Vector3 position, Vector3 direction)
+        void CreateFloatingChevron(Vector3 groundPos, Vector3 direction, Mesh chevronMesh)
         {
-            var arrow = new GameObject("3D Floor Direction Arrow");
-            arrow.transform.SetParent(_floorRoot.transform, true);
-            arrow.transform.position = position + Vector3.up * 0.025f;
-            arrow.transform.rotation = Quaternion.LookRotation(direction, Vector3.up);
+            var chevron = new GameObject("Floating 3D AR Chevron");
+            chevron.transform.SetParent(_floorRoot.transform, true);
+            Vector3 worldPos = groundPos + Vector3.up * FloatingChevronHeight;
+            chevron.transform.position = worldPos;
+            // Upright floating chevron slightly tilted forward along the path (like the sample video)
+            chevron.transform.rotation = Quaternion.LookRotation(direction, Vector3.up) * Quaternion.Euler(22f, 0f, 0f);
 
-            var shaft = GameObject.CreatePrimitive(PrimitiveType.Cube);
-            shaft.name = "Arrow shaft";
-            shaft.transform.SetParent(arrow.transform, false);
-            shaft.transform.localPosition = new Vector3(0, 0, 0.16f);
-            shaft.transform.localScale = new Vector3(0.15f, 0.032f, 0.48f);
-            ApplyMaterial(shaft, _arrowMaterial);
-
-            var tip = new GameObject("Arrow head");
-            tip.transform.SetParent(arrow.transform, false);
-            var filter = tip.AddComponent<MeshFilter>();
-            var renderer = tip.AddComponent<MeshRenderer>();
-            filter.mesh = TriangleArrowHead();
+            var filter = chevron.AddComponent<MeshFilter>();
+            filter.sharedMesh = chevronMesh;
+            var renderer = chevron.AddComponent<MeshRenderer>();
             renderer.sharedMaterial = _arrowMaterial;
-            tip.transform.localPosition = new Vector3(0, 0.022f, 0.12f);
 
-            _arrowRenderers.Add(shaft.GetComponent<Renderer>());
+            _arrowTransforms.Add(chevron.transform);
             _arrowRenderers.Add(renderer);
+            _arrowBasePos.Add(worldPos);
         }
 
-        void AnimateArrows()
+        void AnimateFloatingArrows()
         {
-            if (_arrowRenderers.Count == 0 || _arrowMaterial == null || _arrowPulseMaterial == null) return;
-            int totalArrows = _arrowRenderers.Count / 2;
-            if (totalArrows <= 0) return;
-            int activeWave = Mathf.FloorToInt(Time.unscaledTime * 3.5f) % totalArrows;
-            for (int i = 0; i < totalArrows; i++)
+            int count = _arrowTransforms.Count;
+            if (count == 0 || _arrowMaterial == null || _arrowPulseMaterial == null) return;
+            float t = Time.unscaledTime;
+            float waveHead = (t * 4.2f) % count;
+
+            for (int i = 0; i < count; i++)
             {
-                bool lit = i == activeWave || i == (activeWave + 1) % totalArrows;
-                Material m = lit ? _arrowPulseMaterial : _arrowMaterial;
-                int idx = i * 2;
-                if (_arrowRenderers[idx] != null) _arrowRenderers[idx].sharedMaterial = m;
-                if (_arrowRenderers[idx + 1] != null) _arrowRenderers[idx + 1].sharedMaterial = m;
+                var tr = _arrowTransforms[i];
+                if (tr == null) continue;
+                float bob = Mathf.Sin(t * 2.6f - i * 0.45f) * 0.045f;
+                tr.position = _arrowBasePos[i] + Vector3.up * bob;
+
+                float diff = Mathf.Abs(i - waveHead);
+                if (diff > count * 0.5f) diff = count - diff;
+                bool lit = diff <= 1.6f;
+                var ren = _arrowRenderers[i];
+                if (ren != null) ren.sharedMaterial = lit ? _arrowPulseMaterial : _arrowMaterial;
+                float scale = lit ? 1.15f : 1.0f;
+                tr.localScale = Vector3.one * scale;
             }
+        }
+
+        void CreateDestinationBeacon()
+        {
+            if (_walkPath.Count < 2) return;
+            Vector3 endPos = _walkPath[_walkPath.Count - 1];
+            _beacon = new GameObject("Floating Destination Beacon");
+            _beacon.transform.SetParent(_floorRoot.transform, true);
+            _beacon.transform.position = endPos + Vector3.up * 0.95f;
+
+            var pin = GameObject.CreatePrimitive(PrimitiveType.Cube);
+            pin.name = "BeaconDiamond";
+            pin.transform.SetParent(_beacon.transform, false);
+            pin.transform.localPosition = Vector3.zero;
+            pin.transform.localRotation = Quaternion.Euler(45f, 45f, 0f);
+            pin.transform.localScale = new Vector3(0.24f, 0.24f, 0.24f);
+            ApplyMaterial(pin, _beaconMaterial);
+
+            var halo = GameObject.CreatePrimitive(PrimitiveType.Cylinder);
+            halo.name = "BeaconFloorRing";
+            halo.transform.SetParent(_beacon.transform, false);
+            halo.transform.localPosition = new Vector3(0f, -0.92f, 0f);
+            halo.transform.localScale = new Vector3(0.60f, 0.01f, 0.60f);
+            ApplyMaterial(halo, _arrowPulseMaterial);
+        }
+
+        void AnimateBeacon()
+        {
+            if (_beacon == null || _walkPath.Count == 0) return;
+            Vector3 endPos = _walkPath[_walkPath.Count - 1];
+            float t = Time.unscaledTime;
+            _beacon.transform.position = endPos + Vector3.up * (0.95f + Mathf.Sin(t * 2.4f) * 0.08f);
+            if (_beacon.transform.childCount > 0)
+                _beacon.transform.GetChild(0).Rotate(0f, 55f * Time.unscaledDeltaTime, 0f, Space.World);
         }
 
         void CreateGuideAvatar()
@@ -645,8 +781,9 @@ namespace SCADNav.CameraPreview
             Vector3 direction = (_walkPath[1] - _walkPath[0]).normalized;
             Vector3 side = Vector3.Cross(Vector3.up, direction).normalized;
             float dist = Mathf.Min(2.2f, Vector3.Distance(_walkPath[0], _walkPath[1]) * 0.65f);
-            _avatar.transform.position = _walkPath[0] + direction * Mathf.Max(1.4f, dist) + side * 0.44f;
+            _avatar.transform.position = _walkPath[0] + direction * Mathf.Max(1.4f, dist) + side * 0.52f;
             _avatar.transform.rotation = Quaternion.LookRotation(direction, Vector3.up);
+            _avatarSmoothInit = false;
 
             if (!TryAttachCustomGuideModel(_avatar.transform, _guideName))
                 BuildHumanoid(_avatar.transform, _guideName);
@@ -696,7 +833,6 @@ namespace SCADNav.CameraPreview
             float scale = 1.60f / height;
             model.transform.localScale = Vector3.one * scale;
 
-            // Recompute after scaling so the character is centered and grounded on the guide ring.
             bounds = renderers[0].bounds;
             for (int i = 1; i < renderers.Length; i++)
                 bounds.Encapsulate(renderers[i].bounds);
@@ -705,25 +841,50 @@ namespace SCADNav.CameraPreview
                 root.position.y - bounds.min.y + 0.015f,
                 root.position.z - bounds.center.z);
             model.transform.position += offset;
-
             return true;
         }
 
         void AnimateAvatar()
         {
             if (_avatar == null || _walkPath.Count < 2) return;
-            float nearestDistance, totalLength;
-            Vector3 currentDirection;
-            float progress = FindNearestPathPosition(_camera.transform.position, out nearestDistance, out currentDirection, out totalLength);
+            float progress;
+            float totalLength = 0f;
+            if (_fallbackOverlayMode)
+            {
+                progress = _fallbackVirtualProgress;
+                totalLength = _walkCumulativeDistances.Count > 0 ? _walkCumulativeDistances[_walkCumulativeDistances.Count - 1] : 0f;
+            }
+            else
+            {
+                float nearestDistance;
+                Vector3 currentDirection;
+                progress = FindNearestPathPosition(_camera.transform.position, out nearestDistance, out currentDirection, out totalLength);
+            }
+
             Vector3 direction;
-            float targetProgress = _fallbackOverlayMode
-                ? Mathf.Min(totalLength, 2.2f)
-                : Mathf.Min(totalLength, progress + 2.2f);
+            float targetProgress = Mathf.Min(totalLength, progress + 2.2f);
             Vector3 ahead = PointAlongPath(targetProgress, out direction);
-            float stride = Mathf.Sin(Time.unscaledTime * 6.5f);
+            if (direction.sqrMagnitude < 0.001f) direction = Vector3.forward;
+
+            float t = Time.unscaledTime;
+            float stride = Mathf.Sin(t * 6.5f);
             Vector3 side = Vector3.Cross(Vector3.up, direction).normalized;
-            _avatar.transform.position = ahead + side * 0.44f + Vector3.up * (0.025f + Mathf.Abs(stride) * 0.03f);
-            _avatar.transform.rotation = Quaternion.LookRotation(direction, Vector3.up);
+            Vector3 targetPos = ahead + side * 0.52f + Vector3.up * (0.02f + Mathf.Abs(stride) * 0.035f);
+            Quaternion targetRot = Quaternion.LookRotation(direction, Vector3.up) * Quaternion.Euler(0f, 0f, stride * 2.2f);
+
+            if (!_avatarSmoothInit)
+            {
+                _avatar.transform.position = targetPos;
+                _avatar.transform.rotation = targetRot;
+                _avatarSmoothInit = true;
+            }
+            else
+            {
+                float smooth = 1f - Mathf.Exp(-7f * Time.unscaledDeltaTime);
+                _avatar.transform.position = Vector3.Lerp(_avatar.transform.position, targetPos, smooth);
+                _avatar.transform.rotation = Quaternion.Slerp(_avatar.transform.rotation, targetRot, smooth);
+            }
+
             if (_leftArm != null) _leftArm.localRotation = Quaternion.Euler(stride * 26f, 0, -10f);
             if (_rightArm != null) _rightArm.localRotation = Quaternion.Euler(-stride * 26f, 0, 10f);
             if (_leftLeg != null) _leftLeg.localRotation = Quaternion.Euler(-stride * 20f, 0, 0);
@@ -789,24 +950,17 @@ namespace SCADNav.CameraPreview
             var shoe = TrackMaterial(MakeMaterial(new Color(0.08f, 0.07f, 0.07f), false));
             var accent = TrackMaterial(MakeMaterial(eleven ? new Color(1f, 0.22f, 0.32f) : new Color(0.95f, 0.74f, 0.22f), true));
 
-            // Glowing base ring under the character so they stand out on indoor floors.
             Part(root, "GuideRing", PrimitiveType.Cylinder, new Vector3(0f, 0.008f, 0f), new Vector3(0.68f, 0.008f, 0.68f), accent);
-
-            // Legs and shoes
             _leftLeg = Part(root, "Left leg", PrimitiveType.Capsule, new Vector3(-0.12f, 0.36f, 0f), new Vector3(0.13f, 0.36f, 0.13f), pants);
             _rightLeg = Part(root, "Right leg", PrimitiveType.Capsule, new Vector3(0.12f, 0.36f, 0f), new Vector3(0.13f, 0.36f, 0.13f), pants);
             Part(root, "Left shoe", PrimitiveType.Cube, new Vector3(-0.12f, 0.05f, 0.05f), new Vector3(0.17f, 0.09f, 0.26f), shoe);
             Part(root, "Right shoe", PrimitiveType.Cube, new Vector3(0.12f, 0.05f, 0.05f), new Vector3(0.17f, 0.09f, 0.26f), shoe);
-
-            // Torso and arms
             Part(root, "Coat", PrimitiveType.Capsule, new Vector3(0f, 0.92f, 0f), new Vector3(0.44f, 0.46f, 0.26f), coat);
             Part(root, "Shirt", PrimitiveType.Capsule, new Vector3(0f, 0.96f, 0.12f), new Vector3(0.24f, 0.35f, 0.09f), shirt);
             _leftArm = Part(root, "Left arm", PrimitiveType.Capsule, new Vector3(-0.29f, 0.94f, 0f), new Vector3(0.12f, 0.33f, 0.12f), coat, new Vector3(0, 0, -10));
             _rightArm = Part(root, "Right arm", PrimitiveType.Capsule, new Vector3(0.29f, 0.94f, 0f), new Vector3(0.12f, 0.33f, 0.12f), coat, new Vector3(0, 0, 10));
             Part(_leftArm, "Left hand", PrimitiveType.Sphere, new Vector3(0f, -0.88f, 0f), new Vector3(0.82f, 0.32f, 0.82f), skin);
             Part(_rightArm, "Right hand", PrimitiveType.Sphere, new Vector3(0f, -0.88f, 0f), new Vector3(0.82f, 0.32f, 0.82f), skin);
-
-            // Head & eyes
             Part(root, "Head", PrimitiveType.Sphere, new Vector3(0f, 1.56f, 0f), new Vector3(0.28f, 0.30f, 0.26f), skin);
             Part(root, "EyeL", PrimitiveType.Sphere, new Vector3(-0.055f, 1.58f, 0.125f), new Vector3(0.036f, 0.036f, 0.025f), hair);
             Part(root, "EyeR", PrimitiveType.Sphere, new Vector3(0.055f, 1.58f, 0.125f), new Vector3(0.036f, 0.036f, 0.025f), hair);
@@ -832,8 +986,9 @@ namespace SCADNav.CameraPreview
 
         void InitArrowMaterials()
         {
-            _arrowMaterial = TrackMaterial(MakeMaterial(new Color(0.08f, 0.78f, 1f, 1f), true, 0.35f));
-            _arrowPulseMaterial = TrackMaterial(MakeMaterial(new Color(1f, 0.24f, 0.34f, 1f), true, 0.55f));
+            _arrowMaterial = TrackMaterial(MakeMaterial(new Color(0.08f, 0.78f, 1f, 1f), true, 0.38f));
+            _arrowPulseMaterial = TrackMaterial(MakeMaterial(new Color(0.45f, 0.94f, 1f, 1f), true, 0.65f));
+            _beaconMaterial = TrackMaterial(MakeMaterial(new Color(0.12f, 0.85f, 1f, 1f), true, 0.55f));
         }
 
         static void CreateRigLight(Transform parent)
@@ -868,15 +1023,56 @@ namespace SCADNav.CameraPreview
             return part.transform;
         }
 
-        static Mesh TriangleArrowHead()
+        /// <summary>
+        /// Extruded upright 3D chevron arrow pointing along +Z (inspired by floating AR navigation chevrons).
+        /// </summary>
+        static Mesh FloatingChevronMesh()
         {
-            var mesh = new Mesh { name = "Extruded Direction Arrow Head" };
-            mesh.vertices = new[]
+            var mesh = new Mesh { name = "Floating 3D Chevron" };
+            const float halfW = 0.24f;
+            const float halfH = 0.14f;
+            const float thick = 0.055f;
+            const float tipZ = 0.13f;
+            const float tailZ = -0.09f;
+            const float innerZ = 0.02f;
+
+            // Front (6 verts) and back (6 verts) of a V-chevron lying vertically in XY with tip forward (+Z)
+            var v = new Vector3[]
             {
-                new Vector3(-0.30f, 0f, 0.22f), new Vector3(0f, 0f, 0.70f), new Vector3(0.30f, 0f, 0.22f),
-                new Vector3(-0.30f, -0.032f, 0.22f), new Vector3(0f, -0.032f, 0.70f), new Vector3(0.30f, -0.032f, 0.22f)
+                // Front face (+thick/2 along Z) -> 0..5
+                new Vector3(0f,      halfH,        tipZ),          // 0 top-outer tip
+                new Vector3(halfW,  -halfH * 0.3f, tailZ),         // 1 right wing outer
+                new Vector3(halfW * 0.68f, -halfH, tailZ - 0.03f), // 2 right wing bottom
+                new Vector3(0f,      0.01f,        innerZ),        // 3 inner apex
+                new Vector3(-halfW * 0.68f,-halfH, tailZ - 0.03f), // 4 left wing bottom
+                new Vector3(-halfW, -halfH * 0.3f, tailZ),         // 5 left wing outer
+
+                // Back face (-thick along Z) -> 6..11
+                new Vector3(0f,      halfH,        tipZ - thick),
+                new Vector3(halfW,  -halfH * 0.3f, tailZ - thick),
+                new Vector3(halfW * 0.68f, -halfH, tailZ - 0.03f - thick),
+                new Vector3(0f,      0.01f,        innerZ - thick),
+                new Vector3(-halfW * 0.68f,-halfH, tailZ - 0.03f - thick),
+                new Vector3(-halfW, -halfH * 0.3f, tailZ - thick),
             };
-            mesh.triangles = new[] { 0, 1, 2, 3, 5, 4, 0, 3, 4, 0, 4, 1, 1, 4, 5, 1, 5, 2, 2, 5, 3, 2, 3, 0 };
+
+            var tris = new List<int>
+            {
+                // Front
+                0, 1, 2,  0, 2, 3,  0, 3, 4,  0, 4, 5,
+                // Back
+                6, 8, 7,  6, 9, 8,  6, 10, 9, 6, 11, 10
+            };
+            // Perimeter side walls
+            for (int i = 0; i < 6; i++)
+            {
+                int ni = (i + 1) % 6;
+                tris.Add(i); tris.Add(ni); tris.Add(ni + 6);
+                tris.Add(i); tris.Add(ni + 6); tris.Add(i + 6);
+            }
+
+            mesh.vertices = v;
+            mesh.triangles = tris.ToArray();
             mesh.RecalculateNormals();
             return mesh;
         }

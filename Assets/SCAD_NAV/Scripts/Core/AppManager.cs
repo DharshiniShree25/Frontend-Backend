@@ -16,7 +16,7 @@ namespace SCADNav.Core
     [DefaultExecutionOrder(-1000)]
     public class AppManager : MonoBehaviour
     {
-        public const string Version = "1.0.36";
+        public const string Version = "1.0.37";
 
         public static AppManager Instance { get; private set; }
 
@@ -156,7 +156,24 @@ namespace SCADNav.Core
                 {
                     Navigation.SetStartPoint(point.id);
                     Screens.SwitchTab(ScreenId.Home);
-                    Overlays.Toast("Checkpoint set: " + point.label, "my_location");
+                    if (point.id == "start_scad_entrance" || point.id == "start_sclas_entrance")
+                    {
+                        string prefix = point.id == "start_scad_entrance" ? "start_scad" : "start_sclas";
+                        var items = new List<Overlays.SheetItem>
+                        {
+                            new Overlays.SheetItem { icon = "arrow_forward", title = "Entrance Slide (Ramp · 4.85 m)",
+                                subtitle = "Start navigation from the entrance slide",
+                                onPick = () => { Navigation.SetStartPoint(prefix + "_slide"); Overlays.Toast("Starting from entrance slide", "my_location"); } },
+                            new Overlays.SheetItem { icon = "stairs", title = "Entrance Steps (1.6 m)",
+                                subtitle = "Start navigation from the entrance steps",
+                                onPick = () => { Navigation.SetStartPoint(prefix + "_steps"); Overlays.Toast("Starting from entrance steps", "my_location"); } },
+                        };
+                        Overlays.Sheet(point.label, items, "Choose whether you are taking the entrance slide or steps.");
+                    }
+                    else
+                    {
+                        Overlays.Toast("Checkpoint set: " + point.label, "my_location");
+                    }
                     return;
                 }
             }

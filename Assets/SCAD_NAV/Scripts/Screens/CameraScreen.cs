@@ -1,3 +1,5 @@
+using System;
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
@@ -11,9 +13,9 @@ using SCADNav.UI;
 namespace SCADNav.UI.Screens
 {
     /// <summary>
-    /// SCREEN 08 — live AR navigation view. Renders ARCore camera + 3D world-space floor arrows and
-    /// Hopper/Eleven guide, and falls back to the Camera2/WebCam feed with a 3D gyro-assisted overlay
-    /// if ARCore is unavailable on the device.
+    /// SCREEN 08 — live AR navigation view. Begins with entrance recognition & slide-or-steps
+    /// confirmation at SCAD/SCLAS entrances, then renders floating 3D chevron arrows, a floating
+    /// destination pin, and Eleven or Hopper walking alongside the student.
     /// </summary>
     public class CameraScreen : ScreenBase
     {
@@ -23,8 +25,12 @@ namespace SCADNav.UI.Screens
         static readonly Color White = new Color(0.957f, 0.973f, 0.988f);
         static readonly Color Muted = new Color(0.78f, 0.84f, 0.88f);
         static readonly Color Cyan = new Color(1f, 0.20f, 0.30f);
-        static readonly Color Glass = new Color(0.035f, 0.012f, 0.025f, 0.86f);
+        static readonly Color Teal = new Color(0.08f, 0.80f, 1f);
+        static readonly Color Glass = new Color(0.035f, 0.012f, 0.025f, 0.88f);
         static readonly Color Red = new Color(1f, 0.20f, 0.30f);
+
+        [Serializable] class TemplateSet { public Template[] templates; }
+        [Serializable] class Template { public string id; public string hash; }
 
         Destination _dest;
         RectTransform _previewHolder;
@@ -34,13 +40,28 @@ namespace SCADNav.UI.Screens
         ARWorldGuide _arWorld;
         bool _usingFallbackCamera;
 
+        // Entrance check-in & slide-vs-steps selection state
+        bool _entrancePromptActive;
+        string _selectedEntrance = "start_scad_entrance";
+        TextMeshProUGUI _entranceDetectStatus;
+        Button _btnScadEnt, _btnSclasEnt;
+        RectTransform _entranceCard;
+        RectTransform _quickRow;
+        Template[] _entranceTemplates;
+        RenderTexture _sampleRt;
+        Texture2D _sampleReadback;
+        float _nextEntranceSampleAt;
+        string _lastVoteEntrance;
+        int _entranceVotes;
+        bool _entranceAutoLocked;
+
         RectTransform _loading;
         TextMeshProUGUI _loadingText;
         RectTransform _error;
         TextMeshProUGUI _errorTitle, _errorText;
         Button _errorPrimary;
         TextMeshProUGUI _errorPrimaryLabel;
-        System.Action _errorAction;
+        Action _errorAction;
         Image _statusDot;
         TextMeshProUGUI _statusText;
         Button _torch;
@@ -60,7 +81,6 @@ namespace SCADNav.UI.Screens
 
         protected override void Build()
         {
-            // Full-bleed backdrop + Camera2 fallback preview + transparent 3D overlay (outside safe area)
             _cameraBackdrop = UIFactory.Image(Root, "Black", ColorRole.Background).Fixed(Color.black);
             _cameraBackdrop.rectTransform.Fill();
             _cameraBackdrop.raycastTarget = false;
@@ -103,11 +123,15 @@ namespace SCADNav.UI.Screens
             FixButton(_torch.transform);
             _torchIcon = _torch.transform.GetChild(0).GetComponent<Image>();
 
-            // Quick AR controls row below top bar: Guide switcher (Eleven / Hopper) + Re-align 3D route
-            var quickRow = UIFactory.Rect(Content, "QuickARControls").TopBar(92f, 176f, Metrics.Margin - 8f, Metrics.Margin - 8f);
-            quickRow.HStack(18f, null, TextAnchor.MiddleCenter);
-            _guidePillLabel = BuildQuickPill(quickRow, "person", "Guide: Eleven", ToggleGuide);
-            BuildQuickPill(quickRow, "refresh", "Re-align 3D", RealignRoute);
+            // Quick AR controls row below top bar
+            _quickRow = UIFactory.Rect(Content, "QuickARControls").TopBar(92f, 176f, Metrics.Margin - 8f, Metrics.Margin - 8f);
+            _quickRow.HStack(14f, null, TextAnchor.MiddleCenter);
+            _guidePillLabel = BuildQuickPill(_quickRow, "person", "Guide: Eleven", ToggleGuide);
+            BuildQuickPill(_quickRow, "refresh", "Re-align 3D", RealignRoute);
+            BuildQuickPill(_quickRow, "stairs", "Slide / Steps", OpenEntranceCheckIn);
+
+            // Entrance check-in & Slide vs Steps card (shown at entrance start)
+            BuildEntranceCard();
 
             // Bottom: instruction panel + destination panel
             var bottom = UIFactory.Rect(Content, "Bottom");
@@ -154,15 +178,50 @@ namespace SCADNav.UI.Screens
             UIFactory.Button(_error, "Close camera", ButtonStyle.Secondary, Close, null, 132f);
         }
 
-        static TextMeshProUGUI BuildQuickPill(RectTransform parent, string icon, string text, System.Action onClick)
+        void BuildEntranceCard()
+        {
+            var card = UIFactory.RoundRect(Content, "EntranceCheckInCard", ColorRole.Background, Metrics.CardRadius).Fixed(Glass);
+            _entranceCard = card.rectTransform;
+            _entranceCard.anchorMin = new Vector2(0f, 0.52f);
+            _entranceCard.anchorMax = new Vector2(1f, 0.52f);
+            _entranceCard.pivot = new Vector2(0.5f, 0.5f);
+            _entranceCard.offsetMin = new Vector2(Metrics.Margin - 8f, 0f);
+            _entranceCard.offsetMax = new Vector2(-(Metrics.Margin - 8f), 0f);
+            _entranceCard.VStack(20f, UIFactory.Pad(42f, 42f, 38f, 38f), TextAnchor.UpperCenter);
+            var csf = card.gameObject.AddComponent<ContentSizeFitter>();
+            csf.verticalFit = ContentSizeFitter.FitMode.PreferredSize;
+
+            UIFactory.Text(_entranceCard, "ENTRANCE CHECK-IN", TextSize.Micro, FontWeight.Bold, ColorRole.Primary, TextAlignmentOptions.Center).Fixed(Teal).SingleLine();
+            UIFactory.Text(_entranceCard, "Point camera at the entrance slide / steps, then choose your entry path:",
+                TextSize.BodySmall, FontWeight.Medium, ColorRole.TextPrimary, TextAlignmentOptions.Center).Fixed(White);
+            _entranceDetectStatus = UIFactory.Text(_entranceCard, "Scanning entrance view…",
+                TextSize.Caption, FontWeight.Regular, ColorRole.TextSecondary, TextAlignmentOptions.Center).Fixed(Muted);
+
+            var entRow = UIFactory.Rect(_entranceCard, "EntranceRow");
+            var eh = entRow.HStack(16f);
+            eh.childForceExpandWidth = true;
+            entRow.Layout(104f);
+            _btnScadEnt = UIFactory.Button(entRow, "SCAD Entrance", ButtonStyle.Secondary, () => SelectEntrance("start_scad_entrance", true), "door_front", 100f);
+            _btnSclasEnt = UIFactory.Button(entRow, "SCLAS Entrance", ButtonStyle.Secondary, () => SelectEntrance("start_sclas_entrance", true), "door_front", 100f);
+
+            UIFactory.Divider(_entranceCard);
+            UIFactory.Text(_entranceCard, "Are you taking the entrance slide or steps?",
+                TextSize.Body, FontWeight.SemiBold, ColorRole.TextPrimary, TextAlignmentOptions.Center).Fixed(White);
+
+            UIFactory.Button(_entranceCard, "Entrance Slide (Ramp · 4.85 m)", ButtonStyle.Primary, () => ChooseSlideOrSteps(true), "arrow_forward", 124f);
+            UIFactory.Button(_entranceCard, "Entrance Steps (1.6 m)", ButtonStyle.Secondary, () => ChooseSlideOrSteps(false), "stairs", 124f);
+            _entranceCard.gameObject.SetActive(false);
+        }
+
+        static TextMeshProUGUI BuildQuickPill(RectTransform parent, string icon, string text, Action onClick)
         {
             var pill = UIFactory.RoundRect(parent, "Pill_" + text, ColorRole.Background, 40f).Fixed(Glass);
-            pill.rectTransform.HStack(12f, UIFactory.Pad(28f, 28f, 0f, 0f), TextAnchor.MiddleCenter);
+            pill.rectTransform.HStack(10f, UIFactory.Pad(22f, 22f, 0f, 0f), TextAnchor.MiddleCenter);
             pill.Layout(84f);
             var csf = pill.gameObject.AddComponent<ContentSizeFitter>();
             csf.horizontalFit = ContentSizeFitter.FitMode.PreferredSize;
-            var ic = UIFactory.Icon(pill.transform, icon, 40f, ColorRole.Primary).Fixed(Cyan);
-            ic.Layout(40f, 40f, 0);
+            var ic = UIFactory.Icon(pill.transform, icon, 36f, ColorRole.Primary).Fixed(Cyan);
+            ic.Layout(36f, 36f, 0);
             var label = UIFactory.Text(pill.transform, text, TextSize.Caption, FontWeight.SemiBold).Fixed(White).SingleLine();
             UIFactory.MakeClickable(pill, onClick, 0.94f);
             return label;
@@ -182,7 +241,12 @@ namespace SCADNav.UI.Screens
             var rt = panel.rectTransform;
             rt.HStack(24f, UIFactory.Pad(28f, 28f, 26f, 26f));
             panel.Layout(-1, -1, -1, -1, 170f);
-            UIFactory.IconButton(rt, "chevron_left", () => { AppManager.Navigation.StepBack(); RenderStep(); }, ColorRole.Background, ColorRole.White, 96f, 0f);
+            UIFactory.IconButton(rt, "chevron_left", () =>
+            {
+                AppManager.Navigation.StepBack();
+                SyncGuideToCurrentStep();
+                RenderStep();
+            }, ColorRole.Background, ColorRole.White, 96f, 0f);
             FixButton(rt.GetChild(rt.childCount - 1));
             var tile = UIFactory.RoundRect(rt, "StepTile", ColorRole.Primary, 30f).Fixed(Cyan);
             tile.Layout(104f, 104f, 0);
@@ -193,7 +257,12 @@ namespace SCADNav.UI.Screens
             texts.Layout(-1, -1, 1);
             _stepCount = UIFactory.Text(texts, "", TextSize.Micro, FontWeight.SemiBold, ColorRole.Primary).Fixed(Cyan).SingleLine();
             _stepText = UIFactory.Text(texts, "", TextSize.Body, FontWeight.SemiBold).Fixed(White);
-            UIFactory.IconButton(rt, "chevron_right", () => { AppManager.Navigation.StepForward(); RenderStep(); }, ColorRole.Background, ColorRole.White, 96f, 0f);
+            UIFactory.IconButton(rt, "chevron_right", () =>
+            {
+                AppManager.Navigation.StepForward();
+                SyncGuideToCurrentStep();
+                RenderStep();
+            }, ColorRole.Background, ColorRole.White, 96f, 0f);
             FixButton(rt.GetChild(rt.childCount - 1));
             return rt;
         }
@@ -247,6 +316,7 @@ namespace SCADNav.UI.Screens
             _arOverlay.gameObject.SetActive(false);
             _shownStatus = (CameraStatus)(-1);
             _usingFallbackCamera = false;
+            _entrancePromptActive = false;
 
             Screen.sleepTimeout = SleepTimeout.NeverSleep;
             if (!AppManager.Permissions.HasCamera)
@@ -254,15 +324,185 @@ namespace SCADNav.UI.Screens
                 ShowPermissionError();
                 return;
             }
+
+            if (ShouldAskEntranceSlideOrSteps())
+                OpenEntranceCheckIn();
+            else
+                StartAR();
+        }
+
+        bool ShouldAskEntranceSlideOrSteps()
+        {
+            var sp = AppManager.Navigation != null ? AppManager.Navigation.CurrentStartPoint : null;
+            if (sp == null) return true;
+            return sp.id == "start_scad_entrance" || sp.id == "start_sclas_entrance";
+        }
+
+        void OpenEntranceCheckIn()
+        {
+            _entrancePromptActive = true;
+            _usingFallbackCamera = false;
+            _entranceAutoLocked = false;
+            _entranceVotes = 0;
+            _lastVoteEntrance = null;
+            if (_arWorld != null) _arWorld.Stop();
+
+            var sp = AppManager.Navigation != null ? AppManager.Navigation.CurrentStartPoint : null;
+            string currentId = sp != null ? sp.id : "start_scad_entrance";
+            _selectedEntrance = currentId.StartsWith("start_sclas", StringComparison.Ordinal)
+                ? "start_sclas_entrance"
+                : "start_scad_entrance";
+            SelectEntrance(_selectedEntrance, false);
+
+            LoadEntranceTemplates();
+            _cameraBackdrop.color = Color.black;
+            _previewHolder.gameObject.SetActive(true);
+            _arOverlay.texture = null;
+            _arOverlay.gameObject.SetActive(false);
+            _entranceCard.gameObject.SetActive(true);
+            if (_quickRow != null) _quickRow.gameObject.SetActive(false);
+            _error.gameObject.SetActive(false);
+            _loading.gameObject.SetActive(false);
+            _statusText.text = CampusLocalization.T("Recognising entrance…");
+            _statusDot.color = Teal;
+
+            AppManager.Camera.StartRear();
+            _nextEntranceSampleAt = Time.unscaledTime + 0.6f;
+        }
+
+        void LoadEntranceTemplates()
+        {
+            if (_entranceTemplates != null) return;
+            var asset = Resources.Load<TextAsset>("Data/start_landmark_hashes");
+            if (asset == null) return;
+            try
+            {
+                var set = JsonUtility.FromJson<TemplateSet>(asset.text);
+                if (set != null && set.templates != null)
+                {
+                    var list = new List<Template>();
+                    foreach (var t in set.templates)
+                    {
+                        if (t != null && (t.id == "start_scad_entrance" || t.id == "start_sclas_entrance"))
+                            list.Add(t);
+                    }
+                    _entranceTemplates = list.ToArray();
+                }
+            }
+            catch (Exception e) { Debug.LogWarning("[SCAD NAV] Entrance templates load failed: " + e.Message); }
+        }
+
+        void SelectEntrance(string entranceId, bool manual)
+        {
+            _selectedEntrance = entranceId == "start_sclas_entrance" ? "start_sclas_entrance" : "start_scad_entrance";
+            if (manual) _entranceAutoLocked = true;
+            if (_entranceDetectStatus != null)
+            {
+                string label = _selectedEntrance == "start_sclas_entrance" ? "SCLAS Entrance" : "SCAD Entrance";
+                _entranceDetectStatus.text = manual
+                    ? "Selected: " + label + " · choose slide or steps below"
+                    : "Detected / active: " + label;
+            }
+            HighlightEntranceButton(_btnScadEnt, _selectedEntrance == "start_scad_entrance");
+            HighlightEntranceButton(_btnSclasEnt, _selectedEntrance == "start_sclas_entrance");
+        }
+
+        static void HighlightEntranceButton(Button btn, bool active)
+        {
+            if (btn == null) return;
+            var bg = btn.GetComponent<Image>();
+            if (bg != null) bg.color = active ? new Color(0.08f, 0.72f, 0.95f, 0.35f) : new Color(0.16f, 0.16f, 0.20f, 0.85f);
+        }
+
+        void ChooseSlideOrSteps(bool useSlide)
+        {
+            string prefix = _selectedEntrance == "start_sclas_entrance" ? "start_sclas" : "start_scad";
+            string chosenId = prefix + (useSlide ? "_slide" : "_steps");
+
+            _entrancePromptActive = false;
+            _entranceCard.gameObject.SetActive(false);
+            if (_quickRow != null) _quickRow.gameObject.SetActive(true);
+
+            AppManager.Navigation.SetStartPoint(chosenId);
+            if (AppManager.Navigation.Current != null)
+                AppManager.Navigation.Current.currentStep = 0;
+
+            _instructions.gameObject.SetActive(AppManager.Settings.CameraDirections && AppManager.Navigation.Current != null
+                                               && AppManager.Navigation.Current.HasRoute);
+            RenderStep();
+
+            var sp = AppManager.Map.GetStartPoint(chosenId);
+            if (sp != null) Overlays.Toast("Starting from " + sp.label, "my_location");
             StartAR();
+        }
+
+        void TrySampleEntranceFrame()
+        {
+            if (_entranceAutoLocked || _entranceTemplates == null || _entranceTemplates.Length == 0) return;
+            if (AppManager.Camera.Status != CameraStatus.Running || AppManager.Camera.Texture == null) return;
+            if (Time.unscaledTime < _nextEntranceSampleAt) return;
+            _nextEntranceSampleAt = Time.unscaledTime + 0.75f;
+
+            try
+            {
+                if (_sampleRt == null) _sampleRt = new RenderTexture(32, 32, 0, RenderTextureFormat.ARGB32);
+                if (_sampleReadback == null) _sampleReadback = new Texture2D(32, 32, TextureFormat.RGB24, false);
+                Graphics.Blit(AppManager.Camera.Texture, _sampleRt, AppManager.Camera.Material);
+                var prev = RenderTexture.active;
+                RenderTexture.active = _sampleRt;
+                _sampleReadback.ReadPixels(new Rect(0, 0, 32, 32), 0, 0, false);
+                _sampleReadback.Apply(false, false);
+                RenderTexture.active = prev;
+
+                ulong hash = StartPointRecognitionScreen.PerceptualHash(_sampleReadback.GetPixels32());
+                int bestScad = 64, bestSclas = 64;
+                for (int i = 0; i < _entranceTemplates.Length; i++)
+                {
+                    var t = _entranceTemplates[i];
+                    ulong reference;
+                    try { reference = Convert.ToUInt64(t.hash, 2); } catch { continue; }
+                    int dist = StartPointRecognitionScreen.BestOrientationDistance(hash, reference);
+                    if (t.id == "start_scad_entrance" && dist < bestScad) bestScad = dist;
+                    else if (t.id == "start_sclas_entrance" && dist < bestSclas) bestSclas = dist;
+                }
+
+                int minDist = Mathf.Min(bestScad, bestSclas);
+                int gap = Mathf.Abs(bestScad - bestSclas);
+                if (minDist <= 20 && gap >= 6)
+                {
+                    string match = bestScad < bestSclas ? "start_scad_entrance" : "start_sclas_entrance";
+                    if (_lastVoteEntrance == match) _entranceVotes++;
+                    else { _lastVoteEntrance = match; _entranceVotes = 1; }
+
+                    if (_entranceVotes >= 2)
+                    {
+                        SelectEntrance(match, false);
+                        if (_entranceDetectStatus != null)
+                        {
+                            _entranceDetectStatus.text = "Recognised: " + (match == "start_sclas_entrance" ? "SCLAS Entrance" : "SCAD Entrance") + " (camera match)";
+                        }
+                    }
+                }
+            }
+            catch (Exception e)
+            {
+                Debug.LogWarning("[SCAD NAV] Entrance check-in sampling failed: " + e.Message);
+            }
         }
 
         public override void OnHide()
         {
             GuideSpeech.Stop();
             AppManager.Camera.StopPreview();
-            if (_arWorld != null) _arWorld.RouteDeviationDetected -= ReportWrongTurn;
-            if (_arWorld != null) _arWorld.Stop();
+            if (_arWorld != null)
+            {
+                _arWorld.RouteDeviationDetected -= ReportWrongTurn;
+                _arWorld.AutoStepIndexChanged -= OnAutoStepIndex;
+                _arWorld.Stop();
+            }
+            if (_sampleRt != null) { _sampleRt.Release(); Destroy(_sampleRt); _sampleRt = null; }
+            if (_sampleReadback != null) { Destroy(_sampleReadback); _sampleReadback = null; }
+            _entrancePromptActive = false;
             _usingFallbackCamera = false;
             Screen.sleepTimeout = SleepTimeout.SystemSetting;
             if (_cameraBackdrop != null) _cameraBackdrop.color = Color.black;
@@ -274,12 +514,34 @@ namespace SCADNav.UI.Screens
 
         public override void OnFocusRegained()
         {
-            if (AppManager.Permissions.HasCamera && ((_arWorld == null && !_usingFallbackCamera) || (_arWorld != null && _arWorld.HasError)))
-                StartAR();
+            if (AppManager.Permissions.HasCamera && !_entrancePromptActive &&
+                ((_arWorld == null && !_usingFallbackCamera) || (_arWorld != null && _arWorld.HasError)))
+            {
+                if (ShouldAskEntranceSlideOrSteps()) OpenEntranceCheckIn();
+                else StartAR();
+            }
         }
 
         void Update()
         {
+            if (_entrancePromptActive)
+            {
+                if (AppManager.Camera.IsActive)
+                {
+                    RefreshStatus(false);
+                    if (AppManager.Camera.Status == CameraStatus.Running)
+                    {
+                        FitPreview();
+                        TrySampleEntranceFrame();
+                    }
+                }
+                _loading.gameObject.SetActive(false);
+                _error.gameObject.SetActive(false);
+                if (_pathCue != null) _pathCue.gameObject.SetActive(false);
+                if (_guideRoot != null) _guideRoot.gameObject.SetActive(false);
+                return;
+            }
+
             if (!_usingFallbackCamera && _arWorld != null)
             {
                 if (_arWorld.HasError)
@@ -328,6 +590,9 @@ namespace SCADNav.UI.Screens
         void StartAR()
         {
             if (!AppManager.Permissions.HasCamera) { ShowPermissionError(); return; }
+            _entrancePromptActive = false;
+            if (_entranceCard != null) _entranceCard.gameObject.SetActive(false);
+            if (_quickRow != null) _quickRow.gameObject.SetActive(true);
             _usingFallbackCamera = false;
             AppManager.Camera.StopPreview();
             _cameraBackdrop.color = new Color(0f, 0f, 0f, 0f);
@@ -343,6 +608,8 @@ namespace SCADNav.UI.Screens
             if (_arWorld == null) _arWorld = GetComponent<ARWorldGuide>() ?? gameObject.AddComponent<ARWorldGuide>();
             _arWorld.RouteDeviationDetected -= ReportWrongTurn;
             _arWorld.RouteDeviationDetected += ReportWrongTurn;
+            _arWorld.AutoStepIndexChanged -= OnAutoStepIndex;
+            _arWorld.AutoStepIndexChanged += OnAutoStepIndex;
             _arWorld.Begin(AppManager.Settings.GuideCharacter);
         }
 
@@ -362,6 +629,23 @@ namespace SCADNav.UI.Screens
             RefreshStatus(true);
         }
 
+        void OnAutoStepIndex(int stepIndex)
+        {
+            var s = AppManager.Navigation != null ? AppManager.Navigation.Current : null;
+            if (s == null || !s.HasRoute || stepIndex <= s.currentStep) return;
+            s.currentStep = Mathf.Clamp(stepIndex, 0, s.route.steps.Count - 1);
+            RenderStep();
+            AppManager.Haptics.Tap();
+        }
+
+        void SyncGuideToCurrentStep()
+        {
+            var s = AppManager.Navigation != null ? AppManager.Navigation.Current : null;
+            var step = s != null ? s.CurrentStep : null;
+            if (step != null && _arWorld != null)
+                _arWorld.SyncToStep(step.pathIndex);
+        }
+
         void ToggleGuide()
         {
             string next = AppManager.Settings.GuideCharacter == "Hopper" ? "Eleven" : "Hopper";
@@ -370,7 +654,7 @@ namespace SCADNav.UI.Screens
             UpdateGuidePill();
             if (_arWorld != null) _arWorld.SetGuide(next);
             RenderStep();
-            Overlays.Toast(next + " is now guiding you", "person");
+            Overlays.Toast(next + " is now walking with you", "person");
         }
 
         void UpdateGuidePill()
@@ -393,22 +677,24 @@ namespace SCADNav.UI.Screens
             var s = AppManager.Camera.Status;
             if (!force && s == _shownStatus) return;
             _shownStatus = s;
-            _loading.gameObject.SetActive(s == CameraStatus.Starting || s == CameraStatus.Idle);
-            _error.gameObject.SetActive(s == CameraStatus.Error);
-            bool has3DOverlay = _usingFallbackCamera && _arWorld != null && _arWorld.FallbackOverlayTexture != null;
+            _loading.gameObject.SetActive(!_entrancePromptActive && (s == CameraStatus.Starting || s == CameraStatus.Idle));
+            _error.gameObject.SetActive(!_entrancePromptActive && s == CameraStatus.Error);
+            bool has3DOverlay = !_entrancePromptActive && _usingFallbackCamera && _arWorld != null && _arWorld.FallbackOverlayTexture != null;
             if (_arOverlay != null)
                 _arOverlay.gameObject.SetActive(s == CameraStatus.Running && has3DOverlay);
             if (_pathCue != null)
-                _pathCue.gameObject.SetActive(!has3DOverlay && s == CameraStatus.Running
+                _pathCue.gameObject.SetActive(!_entrancePromptActive && !has3DOverlay && s == CameraStatus.Running
                     && AppManager.Navigation.Current != null && AppManager.Navigation.Current.HasRoute);
             if (_guideRoot != null)
-                _guideRoot.gameObject.SetActive(!has3DOverlay && s == CameraStatus.Running
+                _guideRoot.gameObject.SetActive(!_entrancePromptActive && !has3DOverlay && s == CameraStatus.Running
                     && AppManager.Navigation.Current != null && AppManager.Navigation.Current.HasRoute);
             switch (s)
             {
                 case CameraStatus.Running:
-                    _statusText.text = has3DOverlay ? (AppManager.Settings.GuideCharacter + " guiding · Live Camera") : "Camera Active";
-                    _statusDot.color = new Color(0.24f, 0.86f, 0.59f);
+                    _statusText.text = _entrancePromptActive
+                        ? "Recognising entrance…"
+                        : (has3DOverlay ? (AppManager.Settings.GuideCharacter + " guiding · Live Camera") : "Camera Active");
+                    _statusDot.color = _entrancePromptActive ? Teal : new Color(0.24f, 0.86f, 0.59f);
                     _preview.texture = AppManager.Camera.Texture;
                     _preview.material = AppManager.Camera.Material;
                     _preview.enabled = true;
@@ -449,7 +735,6 @@ namespace SCADNav.UI.Screens
             _errorAction = () => AppManager.Permissions.OpenAppSettings();
         }
 
-        /// <summary>Aspect-fill the rotated camera frame over the whole screen.</summary>
         void FitPreview()
         {
             var size = AppManager.Camera.FrameSize;
@@ -493,7 +778,7 @@ namespace SCADNav.UI.Screens
             _stepCount.text = AppManager.Settings.GuideCharacter.ToUpperInvariant() + " · STEP " + (s.currentStep + 1) + " OF " + s.route.steps.Count;
             _stepIcon.sprite = SpriteFactory.Icon(RouteMapScreen.StepIcon(step.kind));
             UpdatePathCue(step.kind);
-            GuideSpeech.Speak(step.text);
+            if (!_entrancePromptActive) GuideSpeech.Speak(step.text);
         }
 
         void BuildPathCue()
